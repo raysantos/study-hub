@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="hub-subject" content="words">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write & Draw Roots Vocab Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../testkit.css">
+<style>.rt{font-weight:500;font-size:20px;color:var(--acc)}.big2{font-size:22px;color:var(--acc)}.read{background:var(--card);border-radius:16px;padding:16px 20px;margin:0 0 16px;line-height:1.6}.read p{margin:10px 0 0}</style>
+</head><body>
+<script>
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f=n=>n.toLocaleString("en-US");
+const ch=(q,opts,right,why)=>{const o=shuf(opts);return {t:"choice",q,opts:o,ans:o.indexOf(opts[right]),why}};
+
+const MEAN=[["graph / gram","Greek root","to write or draw"],["scrib / script","Latin root","to write"]];
+const SENT=[["Mom wants to","to a cooking magazine that comes every month.","subscribe"],["Good","helps people understand your writing.","grammar"],["We labeled a","of a plant’s roots, stem and leaves.","diagram"],["I read a","of Harriet Tubman for my book report.","biography"],["Grandma keeps an old","of her school on the fridge.","photograph"],["Long ago, news traveled across the country by","","telegraph"],["Our class made a","of everyone’s favorite fruit.","graph"],["The author signed her","inside my book.","autograph"],["I practiced my lines from the","for the school play.","script"],["Can you","what your new puppy looks like?","describe"],["The doctor wrote a","and we picked up the medicine.","prescription"],["The museum showed a","that was hundreds of years old.","manuscript"]];
+const WORDS=SENT.map(s=>s[2]);
+const DEF=[["autograph","A famous person’s signature, written by their own hand"],["biography","A true story of a person’s life, written by someone else"],["diagram","A drawing that shows the parts of something or how it works"],["manuscript","Something written by hand, or a writer’s draft of a book"],["prescription","A doctor’s written order for medicine"],["telegraph","An old machine that sent messages far away with a code of dots and dashes"]];
+window.TEST={key:"writeroots-attempts",title:"Write & Draw Roots Vocab Test",sub:"Words with graph, gram, scrib and script.",parts:()=>[
+ {title:"Part A: What does it mean?",qs:MEAN.map(m=>({t:"choice",q:`<span class="rt">${m[0]}</span> <span class="hint">(${m[1]})</span> means…`,opts:["to write or draw","to write","to read","to speak"],ans:["to write or draw","to write"].indexOf(m[2])}))},
+ {title:"Part B: Fill in the blank",hint:"Pick the word that fits. Each word is used once.",qs:shuf(SENT).map(s=>({t:"pick",pre:s[0],post:s[1]||".",ans:s[2],bank:WORDS}))},
+ {title:"Part C: Match the meaning",hint:"Tap the blank and pick the word.",qs:shuf(DEF).map(d=>({t:"pick",pre:d[1]+":",post:"",ans:d[0],bank:DEF.map(x=>x[0])}))},
+ {title:"Part D: Find the root",qs:shuf([["subscribe","scrib / script"],["grammar","graph / gram"],["describe","scrib / script"],["photograph","graph / gram"],["script","scrib / script"],["diagram","graph / gram"]]).slice(0,4).map(w=>{const o=["graph / gram","scrib / script"];return {t:"choice",q:`Which root is in <b>${w[0]}</b>?`,opts:o,ans:o.indexOf(w[1])}})}
+]};
+
+</script>
+<script src="../../testkit.js"></script>
+<script src="../../hub.js"></script>
+</body></html>

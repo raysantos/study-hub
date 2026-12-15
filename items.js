@@ -10,6 +10,10 @@ window.HUB = {
     "spanish": {"icon": "translate", "name": "Spanish", "tint": "#cff0ec", "ink": "#00796b"}
   },
   "items": [
+    {"id": "adding-test", "title": "Adding Greater Numbers Practice Test", "subject": "math", "kind": "Test", "tag": "Topic 2", "date": "2026-12-15", "url": "pages/adding-test/", "scoreKey": "add-attempts", "score": {"tries": 0}},
+    {"id": "races-test", "title": "RACES Practice Test", "subject": "writing", "kind": "Test", "tag": "Written answers", "date": "2026-12-15", "url": "pages/races-test/", "scoreKey": "races-attempts", "score": {"tries": 0}},
+    {"id": "space-test", "title": "Space Roots Vocab Test", "subject": "words", "kind": "Test", "tag": "astr · sol · luna", "date": "2026-12-15", "url": "pages/space-test/", "scoreKey": "space-attempts", "score": {"tries": 0}},
+    {"id": "write-roots-test", "title": "Write & Draw Roots Vocab Test", "subject": "words", "kind": "Test", "tag": "graph · scrib", "date": "2026-12-15", "url": "pages/write-roots-test/", "scoreKey": "writeroots-attempts", "score": {"tries": 0}},
     {"id": "long-division", "title": "Long Division Practice Test", "subject": "math", "kind": "Test", "tag": "Topic 5", "date": "2026-12-14", "testDate": "2026-12-18", "url": "pages/long-division/", "score": {"tries": 0}, "thumb": "pages/long-division/thumb.png", "scoreKey": "t5-attempts"},
     {"id": "map-skills", "title": "Map Skills Test", "subject": "social", "kind": "Test", "tag": "Lesson 1", "date": "2026-12-14", "url": "pages/map-skills/", "score": {"best": 27, "last": 27, "total": 27, "tries": 4, "lastDate": "2026-12-14"}, "thumb": "pages/map-skills/thumb.jpg", "scoreKey": "ss1-attempts"},
     {"id": "geography-review", "title": "Geography Review Practice Test", "subject": "social", "kind": "Printable", "tag": "Lesson 1", "date": "2026-12-13", "url": "pages/geography-review/"},
@@ -22,7 +26,7 @@ window.HUB = {
     {"id": "space-roots", "title": "Space Is the Place Flash Cards", "subject": "words", "kind": "Flash cards", "tag": "astr · sol · luna", "date": "2026-11-17", "url": "pages/space-roots/"},
     {"id": "lenape-test", "title": "Lenape Practice Test", "subject": "social", "kind": "Test", "tag": "Chapter 3", "date": "2026-10-18", "url": "pages/lenape-test/", "scoreKey": "lenape-attempts", "score": {"tries": 0}},
     {"id": "lenape-guide", "title": "Lenni Lenape Study Guide", "subject": "social", "kind": "Study guide", "tag": "Chapter 3", "date": "2026-10-18", "url": "pages/lenape-guide/"},
-    {"id": "capital-quest", "title": "Capital Quest", "subject": "writing", "kind": "Game", "tag": "Capital letters", "date": "2026-10-17", "url": "pages/capital-quest/"},
+    {"id": "capital-quest", "title": "Capital Letters Quiz", "subject": "writing", "kind": "Test", "tag": "Lesson 43", "date": "2026-10-17", "url": "pages/capital-quest/", "scoreKey": "cap43-attempts", "score": {"tries": 0}},
     {"id": "adding-guide", "title": "Adding Greater Numbers Study Guide", "subject": "math", "kind": "Study guide", "tag": "Topic 2", "date": "2026-10-15", "url": "pages/adding-guide/"},
     {"id": "adding-practice", "title": "Adding Greater Numbers Practice", "subject": "math", "kind": "Practice", "tag": "Topic 2", "date": "2026-10-14", "url": "pages/adding-practice/"},
     {"id": "write-roots", "title": "Words That Write & Draw Flash Cards", "subject": "words", "kind": "Flash cards", "tag": "graph · scrib", "date": "2026-10-14", "url": "pages/write-roots/"},

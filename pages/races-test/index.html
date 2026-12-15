@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="hub-subject" content="writing">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RACES Practice Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../testkit.css">
+<style>.rt{font-weight:500;font-size:20px;color:var(--acc)}.big2{font-size:22px;color:var(--acc)}.read{background:var(--card);border-radius:16px;padding:16px 20px;margin:0 0 16px;line-height:1.6}.read p{margin:10px 0 0}</style>
+</head><body>
+<script>
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f=n=>n.toLocaleString("en-US");
+const ch=(q,opts,right,why)=>{const o=shuf(opts);return {t:"choice",q,opts:o,ans:o.indexOf(opts[right]),why}};
+
+const STEPS=["Restate","Answer","Cite","Explain","Summarize"];
+const LET=[["R","Restate"],["A","Answer"],["C","Cite"],["E","Explain"],["S","Summarize"]];
+const WHICH=[["“Leo is a hardworking and caring person.”","Restate + Answer"],["“In the text, it says that Leo ‘woke up early on Saturday to bake three dozen cookies.’”","Cite"],["“This shows that Leo is hardworking because baking that many cookies takes a lot of time and effort.”","Explain"],["“In conclusion, Leo’s actions show that he works hard and cares about others.”","Summarize"],["“According to the story, Leo held an umbrella over the table for two hours.”","Cite"],["“This proves that he cared more about helping the animals than staying dry.”","Explain"],["“Overall, Leo is someone who helps others even when it is hard.”","Summarize"]];
+const BANK=["Restate + Answer","Cite","Explain","Summarize"];
+const BEE=`<div class="read"><b>Read this.</b> Honeybees are small, but they are very important. Bees carry pollen from flower to flower, which helps plants make fruits and seeds. Scientists say that about one out of every three bites of food we eat depends on bees and other pollinators. Apples, almonds, and blueberries all need bees to grow. Without bees, many farms would not be able to grow enough food.<p><b>Question:</b> Why are honeybees important to people? Use evidence from the text.</p></div>`;
+window.TEST={key:"races-attempts",title:"RACES Practice Test",sub:"How to write a strong answer about something you read.",parts:()=>[
+ {title:"Part A: What does each letter stand for?",hint:"Tap the blank and pick the step.",qs:LET.map(l=>({t:"pick",pre:`<b class="big2">${l[0]}</b> stands for`,post:"",ans:l[1],bank:STEPS}))},
+ {title:"Part B: Which step is it?",hint:"These sentences answer: “What kind of person is Leo?” Pick the RACES step each one is.",qs:shuf(WHICH).map(w=>({t:"pick",pre:w[0],post:"",ans:w[1],bank:BANK}))},
+ {title:"Part C: Your turn",html:BEE,hint:"Pick the best sentence for each step.",qs:[
+  ch("Which sentence is the best <b>Restate + Answer</b>?",["Honeybees are important to people because they help plants grow much of the food we eat.","Because they make honey.","Yes, they are important.","I like bees a lot."],0,"It reuses the question’s words and answers it."),
+  ch("Which sentence is the best <b>Cite</b>?",["In the text, it says that “about one out of every three bites of food we eat depends on bees.”","My uncle keeps bees in his backyard.","Bees are yellow and black.","I think bees are cool."],0,"Evidence has to come from the text, not your own life."),
+  ch("Which sentence is the best <b>Explain</b>?",["This shows that without bees, people would have a lot less food to eat.","Apples are red.","In conclusion, bees are important.","Bees can sting you."],0,"Explain tells how the evidence proves your answer."),
+  ch("Which sentence is the best <b>Summarize</b>?",["In conclusion, honeybees matter to people because they help grow the food we need.","Also, some bees live in hives in trees.","Because bees.","Bees carry pollen."],0,"Summarize says your answer again in new words and adds no new idea.")]},
+ {title:"Part D: True or False",qs:[
+  {t:"tf",q:"Your evidence can come from your own life.",ans:false,why:"Evidence must come from the text."},
+  {t:"tf",q:"A good answer starts with “Because…”",ans:false,why:"Restate the question instead, so the reader knows what was asked."},
+  {t:"tf",q:"Some questions ask two things, so you need to answer every part.",ans:true,why:""},
+  {t:"tf",q:"The Explain step tells how your evidence proves your answer.",ans:true,why:""},
+  {t:"tf",q:"The Summarize step is the place to add a brand-new idea.",ans:false,why:"Summarize wraps up. Don’t add a new idea there."}]}
+]};
+
+</script>
+<script src="../../testkit.js"></script>
+<script src="../../hub.js"></script>
+</body></html>

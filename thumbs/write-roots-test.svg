@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#ebe0ff"/>
+<g transform="rotate(-6 150 190)"><rect x="60" y="90" width="190" height="200" fill="#fff4dc" stroke="#8a5a2b" stroke-width="3"/><rect x="50" y="78" width="210" height="22" rx="11" fill="#c9a26a"/><rect x="50" y="280" width="210" height="22" rx="11" fill="#c9a26a"/>
+<g stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M85 140h140M85 170h120M85 200h140M85 230h100"/></g>
+<text x="155" y="130" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="28" fill="#6a3fd2" text-anchor="middle">scrib</text></g>
+<g transform="translate(300 110)"><rect width="140" height="100" rx="16" fill="#3c4043"/><rect x="30" y="-16" width="44" height="22" rx="6" fill="#3c4043"/><circle cx="70" cy="52" r="34" fill="#9aa0a6"/><circle cx="70" cy="52" r="22" fill="#6a3fd2"/><circle cx="62" cy="44" r="6" fill="#fff" opacity=".8"/><circle cx="118" cy="18" r="6" fill="#fbbc04"/></g>
+<text x="370" y="262" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="30" fill="#6a3fd2" text-anchor="middle">graph</text></svg>

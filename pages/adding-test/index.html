@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="hub-subject" content="math">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adding Greater Numbers Practice Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../testkit.css">
+<style>.rt{font-weight:500;font-size:20px;color:var(--acc)}.big2{font-size:22px;color:var(--acc)}.read{background:var(--card);border-radius:16px;padding:16px 20px;margin:0 0 16px;line-height:1.6}.read p{margin:10px 0 0}</style>
+</head><body>
+<script>
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f=n=>n.toLocaleString("en-US");
+const ch=(q,opts,right,why)=>{const o=shuf(opts);return {t:"choice",q,opts:o,ans:o.indexOf(opts[right]),why}};
+
+const KW=[["The value of a digit based on where it sits","place value"],["The step-by-step way to add: stack the numbers, then add each column from right to left","standard algorithm"],["Trade 10 of one place for 1 of the next place (carry the 1)","regroup"],["A close, rounded guess you use to check your answer","estimate"],["The answer to an addition problem","sum"]];
+const PL=[["ones",1],["tens",10],["hundreds",100],["thousands",1000],["ten thousands",10000]];
+function pv(){const n=R(11111,98999),s=String(n),pos=R(1,4),d=+s[4-pos];if(!d)return pv();const v=d*10**pos;
+ const opts=[d,d*10,d*100,d*1000,d*10000].map(f);return ch(`In <b>${f(n)}</b>, what is the value of the digit <b>${d}</b> in the ${PL[pos][0]} place?`,opts,pos,`The ${d} is in the ${PL[pos][0]} place, so it means ${f(v)}.`)}
+function carryPair(){let a,b;do{a=R(12000,69999);b=R(10000,39999)}while(a%10+b%10<10||a+b>99999);return [a,b]}
+const add=(a,b)=>({t:"write",num:true,w:"7em",pre:`${f(a)} + ${f(b)} =`,ans:f(a+b),why:`Line up the places and add from the ones. Estimate: ${f(Math.round(a/1000)*1000)} + ${f(Math.round(b/1000)*1000)} = ${f(Math.round(a/1000)*1000+Math.round(b/1000)*1000)}.`});
+window.TEST={key:"add-attempts",title:"Adding Greater Numbers Practice Test",sub:"Topic 2 · Lessons 2-4. Line up the places, add from the right and regroup. New numbers every time you try again.",parts:()=>{
+ const p=[0,1,2,3].map(carryPair),t=[R(10000,29999),R(5000,9999),R(1000,4999)];
+ const e1=carryPair(),r1=Math.round(e1[0]/1000)*1000+Math.round(e1[1]/1000)*1000;
+ const m=carryPair(),good=m[0]+m[1],bad=good-10000;
+ const m2=carryPair(),g2=m2[0]+m2[1];
+ const seats=R(21000,39999),more=R(10000,19999),fans=R(2000,8999),fans2=R(2000,8999);
+ return [
+ {title:"Part A: Key words",hint:"Tap the blank and pick the word that matches. Each word is used once.",qs:shuf(KW).map(k=>({t:"pick",pre:k[0]+":",post:"",ans:k[1],bank:KW.map(x=>x[1])}))},
+ {title:"Part B: Place value",hint:"Tap the right answer.",qs:[pv(),pv(),pv()]},
+ {title:"Part C: Add with the standard algorithm",hint:"Work it out on paper, then type the sum. Commas are OK.",qs:[...p.map(x=>add(x[0],x[1])),{t:"write",num:true,w:"7em",pre:`${f(t[0])} + ${f(t[1])} + ${f(t[2])} =`,ans:f(t[0]+t[1]+t[2]),why:"Line up all three numbers by place value, then add each column."}]},
+ {title:"Part D: Estimate to check",qs:[
+  ch(`Round each number to the nearest thousand. Which is the best estimate for <b>${f(e1[0])} + ${f(e1[1])}</b>?`,[f(r1),f(r1+10000),f(r1-10000),f(r1+1000)],0,`${f(Math.round(e1[0]/1000)*1000)} + ${f(Math.round(e1[1]/1000)*1000)} = ${f(r1)}.`),
+  {t:"tf",q:`Mia says ${f(m[0])} + ${f(m[1])} = <b>${f(bad)}</b>. Use an estimate. Is her answer reasonable?`,ans:false,why:`The estimate is about ${f(Math.round(m[0]/1000)*1000+Math.round(m[1]/1000)*1000)}, so ${f(bad)} is too far off. The real sum is ${f(good)}.`},
+  {t:"tf",q:`Leo says ${f(m2[0])} + ${f(m2[1])} = <b>${f(g2)}</b>. Use an estimate. Is his answer reasonable?`,ans:true,why:`The estimate is about ${f(Math.round(m2[0]/1000)*1000+Math.round(m2[1]/1000)*1000)}, which is close to ${f(g2)}.`}]},
+ {title:"Part E: Word problems",qs:[
+  {t:"write",num:true,w:"7em",pre:`A stadium has ${f(seats)} seats. It adds ${f(more)} more seats. How many seats does it have now?`,post:"seats",ans:f(seats+more),why:`${f(seats)} + ${f(more)} = ${f(seats+more)}.`},
+  {t:"write",num:true,w:"7em",pre:`On Saturday, ${f(fans)} fans came to the game. On Sunday, ${f(fans2)} fans came. How many fans came in all?`,post:"fans",ans:f(fans+fans2),why:`"In all" means add: ${f(fans)} + ${f(fans2)} = ${f(fans+fans2)}.`}]}
+ ]}};
+
+</script>
+<script src="../../testkit.js"></script>
+<script src="../../hub.js"></script>
+</body></html>

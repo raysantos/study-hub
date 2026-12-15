@@ -80,12 +80,16 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .ld .dd{border-top:3px solid var(--ink);color:var(--dvd)}
 .ld .dd.first{border-left:3px solid var(--ink);border-top-left-radius:14px}
 .ld .sign{color:var(--mut);justify-content:flex-end;padding-right:4px;font-size:22px}
-.ld .fld.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);min-width:0;padding:0;height:100%;min-height:0;border-radius:6px 6px 0 0;border-bottom-width:2px}
+.ld .fld.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:stretch;gap:4px;min-width:0;padding:0 2px;height:100%;min-height:0;background:transparent!important;border:0!important;border-radius:0}
 .ld .fld.cells:empty::before{content:none}
-.ld .fld.cells i{font-style:normal;display:flex;align-items:center;justify-content:center}
-.ld .fld.prod{border-bottom:3px solid var(--ink)}
-.ld .fld.quo{background:var(--pc);border-bottom-color:var(--acc);color:var(--quo)}
-.ld .fld.quo.act{outline:2px solid var(--acc)}
+.ld .fld.cells i{font-style:normal;display:flex;align-items:center;justify-content:center;background:var(--card);border-bottom:2px solid var(--out);border-radius:6px 6px 0 0;min-width:0;cursor:pointer}
+.ld .fld.cells i.on{background:var(--pc);border-bottom-color:var(--acc);outline:2px solid var(--acc);outline-offset:-2px}
+.ld .fld.act:not(.cells){outline:2px solid var(--acc)}
+.ld .fld.cells.ok i{background:var(--okc);border-bottom-color:var(--ok)}.ld .fld.cells.bad i{background:var(--badc);border-bottom-color:var(--bad)}
+.ld .fld.cells.off i{cursor:default}
+.ld .fld.prod{box-shadow:0 3px 0 var(--ink)}
+.ld .fld.quo{color:var(--quo)}.ld .fld.quo i{background:var(--pc)}
+
 .ld .rbox{display:flex;align-items:center;gap:6px;padding-left:10px;font-size:20px;color:var(--rem);white-space:nowrap}
 .ld .rbox .fld{min-width:2.4em;min-height:42px;font-size:22px;padding:0 6px}
 .fld.ok{background:var(--okc)!important;border-bottom-color:var(--ok)!important}
@@ -370,10 +374,10 @@ const fresh_=n=>({...makeTest(n),ans:{},checked:false});
 let S=fresh_(SIZE);
 const total=()=>S.qs.length;
 const save=()=>{try{localStorage.setItem(PK,JSON.stringify(S))}catch(e){}};
-const restore=()=>{try{const d=JSON.parse(localStorage.getItem(PK));if(d&&Array.isArray(d.qs)&&Array.isArray(d.parts)&&d.parts.reduce((a,p)=>a+p[2],0)===d.qs.length&&!d.checked&&Object.values(d.ans).some(v=>v!=='')){S=d;return true}}catch(e){}return false};
+const restore=()=>{try{const d=JSON.parse(localStorage.getItem(PK));if(d&&Array.isArray(d.qs)&&Array.isArray(d.parts)&&d.parts.reduce((a,p)=>a+p[2],0)===d.qs.length&&!d.checked&&Object.values(d.ans).some(v=>T(v)!=='')){S=d;return true}}catch(e){}return false};
 
 function paint(el){const v=S.ans[el.dataset.k]||'';
-  if(el.classList.contains('cells')){const n=+el.dataset.n,s=el.dataset.al==='r'?v.padStart(n):v.padEnd(n);el.innerHTML=s.split('').map(c=>`<i>${c.trim()}</i>`).join('')}
+  if(el.classList.contains('cells')){const n=+el.dataset.n,s=v.length>=n?v.slice(0,n):(el.dataset.al==='r'?v.padStart(n):v.padEnd(n));el.innerHTML=s.split('').map((c,j)=>`<i data-pos="${j}" class="${el===cur&&j===curPos?'on':''}">${c.trim()}</i>`).join('')}
   else el.textContent=v}
 function render(){
   let i=0;
@@ -386,50 +390,56 @@ function render(){
     return `<div class="q" id="q${n}"><div class="qt"><span class="n">${n+1}.</span>${q.q}</div>${q.vis||''}${body}<div class="fb"></div></div>`}).join('')).join('');
   document.querySelectorAll('#test .fld').forEach(paint);
 }
-const answered=i=>!!S.ans[i];
+const T=v=>String(v??'').trim();
+const answered=i=>!!T(S.ans[i]);
 function count(){const n=S.qs.filter((_,i)=>answered(i)).length;if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
 $('test').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b||S.checked)return;const i=b.dataset.i;S.ans[i]=S.ans[i]===b.dataset.v?'':b.dataset.v;
   b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===S.ans[i]));save();count()});
 
 /* number pad */
-const pad=$('pad');let cur=null;
+const pad=$('pad');let cur=null,curPos=0;
+const cellsOf=el=>{const n=+el.dataset.n,v=S.ans[el.dataset.k]||'';return (v.length>=n?v.slice(0,n):(el.dataset.al==='r'?v.padStart(n):v.padEnd(n))).split('')};
 const flds=()=>[...document.querySelectorAll('#test .fld:not(.off)')];
 const byKey=k=>document.querySelector(`#test .fld[data-k="${k}"]`);
-function padOpen(el){if(!el||el.classList.contains('off'))return;const dock=matchMedia('(max-width:599px)').matches,bh=dock?0:document.querySelector('.bar').offsetHeight;pad.style.bottom=dock?'':(bh+16)+'px';
-  if(cur)cur.classList.remove('act');cur=el;el.classList.add('act');pad.classList.add('on');document.body.classList.add('padon');
+function padOpen(el,pos){if(!el||el.classList.contains('off'))return;
+  if(el.classList.contains('cells')){const c=cellsOf(el),e=c.indexOf(' ');curPos=pos!=null?pos:(e<0?c.length-1:e)}const dock=matchMedia('(max-width:599px)').matches,bh=dock?0:document.querySelector('.bar').offsetHeight;pad.style.bottom=dock?'':(bh+16)+'px';
+  const was=cur;if(cur)cur.classList.remove('act');cur=el;el.classList.add('act');if(was&&was!==el)paint(was);paint(el);pad.classList.add('on');document.body.classList.add('padon');
   pad.querySelector('.k-go').textContent=nextOf(el)?'Next':'Done';
   requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),ph=pad.offsetHeight,lim=innerHeight-ph-(dock?0:bh+16)-24;if(r.bottom>lim||r.top<60)window.scrollBy({top:r.bottom>lim?r.bottom-lim+24:r.top-120,behavior:'smooth'})})}
-function padClose(){if(cur)cur.classList.remove('act');cur=null;pad.classList.remove('on');document.body.classList.remove('padon')}
+function padClose(){const was=cur;if(cur)cur.classList.remove('act');cur=null;if(was)paint(was);pad.classList.remove('on');document.body.classList.remove('padon')}
 /* long division: Next goes quotient → multiply → subtract → quotient … → remainder */
 function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)(p|d)?(\d+)?(r)?$/),i=+m[1],q=S.qs[i];
   if(q.kind==='ld'){const steps=ldSteps(q.N,q.d).st.length;
-    if(!m[2]&&!m[4]){const done=(S.ans[i]||'').length;const k2=Math.max(0,Math.min(steps-1,done-1));return byKey(`${i}p${k2}`)}
+    if(!m[2]&&!m[4]){const done=T(S.ans[i]).length;const k2=Math.max(0,Math.min(steps-1,done-1));return byKey(`${i}p${k2}`)}
     if(m[2]==='p')return byKey(`${i}d${m[3]}`);
-    if(m[2]==='d'){const k2=+m[3];if(k2===steps-1)return byKey(`${i}r`);if((S.ans[i]||'').length>k2+1)return byKey(`${i}p${k2+1}`);return byKey(String(i))}
+    if(m[2]==='d'){const k2=+m[3];if(k2===steps-1)return byKey(`${i}r`);if(T(S.ans[i]).length>k2+1)return byKey(`${i}p${k2+1}`);return byKey(String(i))}
   }
   const all=flds(),ix=all.indexOf(el);
   if(q.kind==='ld'){for(let j=ix+1;j<all.length;j++)if(!all[j].dataset.k.startsWith(i+''))return all[j];return null}
   return all[ix+1]||null}
-$('test').addEventListener('click',e=>{const t=e.target.closest('.fld');if(t)padOpen(t)});
+$('test').addEventListener('click',e=>{const t=e.target.closest('.fld');if(!t)return;const d=e.target.closest('i[data-pos]');padOpen(t,d&&t.classList.contains('cells')?+d.dataset.pos:null)});
 $('test').addEventListener('keydown',e=>{const t=e.target.closest('.fld');if(t&&!cur&&(e.key==='Enter'||e.key===' ')){e.preventDefault();padOpen(t)}});
-document.addEventListener('click',e=>{if(cur&&!e.target.closest('#pad')&&!e.target.closest('.fld'))padClose()});
+document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld'))padClose()});
 pad.addEventListener('pointerdown',e=>e.preventDefault());
 pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
   if(k==='go'){const nx=nextOf(cur);if(nx)padOpen(nx);else padClose();return}
+  if(cur.classList.contains('cells')){const c=cellsOf(cur),n=c.length;
+    if(k==='del'){if(c[curPos]===' '&&curPos>0)curPos--;c[curPos]=' '}else{c[curPos]=k;if(curPos<n-1)curPos++}
+    S.ans[cur.dataset.k]=c.join('');paint(cur);save();count();pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done';return}
   let v=S.ans[cur.dataset.k]||'';const mx=+cur.dataset.max||4;v=k==='del'?v.slice(0,-1):(v.length<mx?v+k:v);S.ans[cur.dataset.k]=v;paint(cur);save();count();
   pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done'});
-document.addEventListener('keydown',e=>{if(!cur)return;if(/^\d$/.test(e.key)){e.preventDefault();pad.querySelector('[data-k="'+e.key+'"]').click()}else if(e.key==='Backspace'){e.preventDefault();pad.querySelector('[data-k="del"]').click()}else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();pad.querySelector('.k-go').click()}else if(e.key==='Escape')padClose()});
+document.addEventListener('keydown',e=>{if(!cur)return;if(/^\d$/.test(e.key)){e.preventDefault();pad.querySelector('[data-k="'+e.key+'"]').click()}else if(e.key==='Backspace'){e.preventDefault();pad.querySelector('[data-k="del"]').click()}else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();pad.querySelector('.k-go').click()}else if(e.key==='Escape')padClose();else if(cur.classList.contains('cells')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();curPos=Math.max(0,Math.min(+cur.dataset.n-1,curPos+(e.key==='ArrowLeft'?-1:1)));paint(cur)}});
 
 /* checking */
 const score=$('score'),check=$('check'),reset=$('reset'),fresh=$('fresh'),saved=$('saved');
 let lastWrong=[];
-const same=(a,b)=>a!==''&&a!=null&&Number(a)===Number(b);
+const same=(a,b)=>{a=T(a);return a!==''&&!/\s/.test(a)&&Number(a)===Number(b)};
 function lock(on){if(on)padClose();document.querySelectorAll('#test .fld').forEach(x=>x.classList.toggle('off',on));document.querySelectorAll('#test .chips button').forEach(x=>x.disabled=on)}
 function stepMsg(i,q){const {st}=ldSteps(q.N,q.d),qv=S.ans[i]||'';
   for(let k=0;k<st.length;k++){const s=st[k];
-    if(qv[k]!==undefined&&+qv[k]!==s.q)return `Look at step ${k+1}: how many ${q.d}s fit in ${s.cur}? ${s.q}, because ${s.q} × ${q.d} = ${s.prod}${s.q<9?` and ${s.q+1} × ${q.d} = ${(s.q+1)*q.d} is too big`:''}.`;
-    const pv=S.ans[`${i}p${k}`];if(pv&&+pv!==s.prod)return `Look at step ${k+1}, multiply: ${s.q} × ${q.d} = ${s.prod}.`;
-    const dv=S.ans[`${i}d${k}`];if(dv&&+dv!==s.next)return `Look at step ${k+1}, subtract: ${s.cur} − ${s.prod} = ${s.rem}.${s.last?'':` Then bring down the ${s.bd} to make ${s.next}.`}`}
+    if(qv[k]!==undefined&&qv[k]!==' '&&+qv[k]!==s.q)return `Look at step ${k+1}: how many ${q.d}s fit in ${s.cur}? ${s.q}, because ${s.q} × ${q.d} = ${s.prod}${s.q<9?` and ${s.q+1} × ${q.d} = ${(s.q+1)*q.d} is too big`:''}.`;
+    const pv=T(S.ans[`${i}p${k}`]);if(pv&&!same(pv,s.prod))return `Look at step ${k+1}, multiply: ${s.q} × ${q.d} = ${s.prod}.`;
+    const dv=T(S.ans[`${i}d${k}`]);if(dv&&!same(dv,s.next))return `Look at step ${k+1}, subtract: ${s.cur} − ${s.prod} = ${s.rem}.${s.last?'':` Then bring down the ${s.bd} to make ${s.next}.`}`}
   return ''}
 function doCheck(){
   S.checked=true;let right=0;const wrong=[];
@@ -439,7 +449,7 @@ function doCheck(){
     if(ok)right++;else wrong.push(i+1);el.className='q '+(ok?'ok':'bad');const fb=el.querySelector('.fb');
     let why=q.why||'';
     if(q.kind==='ld'){why=ldWhy(q.N,q.d);const {st}=ldSteps(q.N,q.d);
-      st.forEach((s,k)=>{[['p',s.prod],['d',s.next]].forEach(([t,v])=>{const x=byKey(`${i}${t}${k}`),u=S.ans[`${i}${t}${k}`];if(x&&u)x.classList.add(+u===v?'ok':'bad')})})}
+      st.forEach((s,k)=>{[['p',s.prod],['d',s.next]].forEach(([t,v])=>{const x=byKey(`${i}${t}${k}`),u=T(S.ans[`${i}${t}${k}`]);if(x&&u)x.classList.add(same(u,v)?'ok':'bad')})})}
     const fq=byKey(String(i)),fr=byKey(i+'r');if(fq){fq.classList.add(same(a,q.ans)?'ok':'bad')}if(fr){fr.classList.add(Number(S.ans[i+'r']||0)===Number(q.rans)?'ok':'bad')}
     const ansTxt=q.rans!=null?`${f(q.ans)}${q.rans!=='0'?` R ${q.rans}`:''}`:(q.kind==='num'?f(q.ans):q.ans);
     const sm=!ok&&q.kind==='ld'?stepMsg(i,q):'';
@@ -472,7 +482,7 @@ reset.addEventListener('click',()=>restart(false));
 function sizeShow(){document.querySelectorAll('#size button').forEach(b=>b.classList.toggle('on',+b.dataset.n===(S.n||S.qs.length)))}
 $('size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(n===(S.n||S.qs.length))return;
   const go=()=>{SIZE=n;try{localStorage.setItem('t5-size',n)}catch(err){}restart(true)};
-  if(!S.checked&&Object.values(S.ans).some(v=>v)){dlgAct=go;openDlg(`Switch to ${n} questions?`,'You get new questions and your answers so far are cleared.',[],'Switch','Keep going')}else go()});
+  if(!S.checked&&Object.values(S.ans).some(v=>T(v))){dlgAct=go;openDlg(`Switch to ${n} questions?`,'You get new questions and your answers so far are cleared.',[],'Switch','Keep going')}else go()});
 fresh.addEventListener('click',()=>restart(true));
 
 /* words to know: labeled house and step-by-step example */
