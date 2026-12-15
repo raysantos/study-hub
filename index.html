@@ -57,7 +57,9 @@ section,#next{scroll-margin-top:140px}
 .chip .ms{font-size:18px;vertical-align:0;display:none}
 .chip[aria-pressed=true]{background:var(--t,var(--pc));border-color:var(--t,var(--pc));color:var(--c,var(--onpc));padding-left:10px}
 .chip[aria-pressed=true] .ms{display:inline-block}
-.chip{padding-left:10px}.chip .ms.ic2{display:inline-block;color:var(--c,var(--mut))}.chip[aria-pressed=true] .ms.ic2{display:none}
+.chip{width:56px;min-height:48px;padding:0!important;justify-content:center;border-radius:16px}.chip .ms.ic2{display:inline-block;font-size:26px;color:var(--c,var(--mut))}
+.chip[aria-pressed=true]{border-color:var(--t,var(--pc))}
+@media(max-width:420px){.chip{width:50px}}.chip[aria-pressed=true] .ms.ic2{color:var(--c,var(--onpc))}
 
 /* up next */
 .next{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;align-items:center;gap:20px;margin:24px 0 0;padding:12px 20px 12px 12px;border-radius:28px;background:var(--pc);color:var(--onpc);text-decoration:none}
@@ -248,8 +250,8 @@ section{margin-top:40px}
 
   // Chips filter the sections; the choice is remembered on this device
   const chips = $("#chips");
-  chips.innerHTML = `<button class="chip" data-k="all"><span class="ms" aria-hidden="true">check</span><span class="ms ic2" aria-hidden="true">apps</span>All</button>` +
-    order.map(k => `<button class="chip" data-k="${k}" style="--c:${subjects[k].ink};--t:${subjects[k].tint}"><span class="ms" aria-hidden="true">check</span><span class="ms ic2" aria-hidden="true">${esc(subjects[k].icon || "school")}</span>${esc(subjects[k].name)}</button>`).join("");
+  chips.innerHTML = `<button class="chip" data-k="all" aria-label="All subjects" title="All subjects"><span class="ms ic2" aria-hidden="true">apps</span></button>` +
+    order.map(k => `<button class="chip" data-k="${k}" aria-label="${esc(subjects[k].name)}" title="${esc(subjects[k].name)}" style="--c:${subjects[k].ink};--t:${subjects[k].tint}"><span class="ms ic2" aria-hidden="true">${esc(subjects[k].icon || "school")}</span></button>`).join("");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const topEl = $("#top"), stick = () => topEl.classList.toggle("stuck", scrollY > 30);
   addEventListener("scroll", stick, { passive: true }); stick();
