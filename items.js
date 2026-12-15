@@ -5,7 +5,7 @@ window.HUB = {
     "math": {"icon": "calculate", "name": "Math", "tint": "#dce8ff", "ink": "#0b57d0"},
     "science": {"icon": "science", "name": "Science", "tint": "#d3f1dc", "ink": "#137333"},
     "social": {"icon": "public", "name": "Social Studies", "tint": "#ffe3c9", "ink": "#b5530b"},
-    "words": {"icon": "menu_book", "name": "Words", "tint": "#ebe0ff", "ink": "#6a3fd2"},
+    "words": {"icon": "menu_book", "name": "Vocabulary", "tint": "#ebe0ff", "ink": "#6a3fd2"},
     "writing": {"icon": "edit", "name": "Writing", "tint": "#ffdbea", "ink": "#b3165c"},
     "spanish": {"icon": "translate", "name": "Spanish", "tint": "#cff0ec", "ink": "#00796b"}
   },
