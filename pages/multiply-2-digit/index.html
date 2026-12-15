@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 4 Practice Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly 4th-grade worksheet, calm and clear
+   IDEA: the printed Topic 4 test sheet, graded in pink pen
+   PICTURE: the worksheet itself, with fill-in area models
+   COLOUR and TYPE: white paper on a wood-grey desk, pencil-grey answers, one pink teacher pen; Atkinson Hyperlegible, Patrick Hand for answers, Caveat for pen marks
+   LAYOUT: one sheet, two columns of questions on wide screens, one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#e9e6df,#16181c);--paper:light-dark(#fff,#23272e);--ink:light-dark(#1d1d1f,#eceef2);--soft:light-dark(#6b6b70,#a3a8b2);--line:light-dark(#2a2a2e,#8b919c);--rule:light-dark(#d8d5ce,#3a3f48);--pen:light-dark(#d81b74,#ff5fa8);--ok:light-dark(#1f7a4d,#5fd39a);--cell:light-dark(#fafaf8,#1c2026);--hi:light-dark(#fff0f6,#3a2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.sheet{max-width:1000px;margin:clamp(12px,3vw,40px) auto;background:var(--paper);padding:clamp(18px,4vw,48px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.12);position:relative}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end;border-bottom:2px solid var(--line);padding-bottom:16px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--soft);margin:0}
+.name{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-weight:700}
+.name input{border:0;border-bottom:2px solid var(--line);font:24px "Patrick Hand",cursive;padding:2px 4px;width:min(320px,100%);background:transparent;color:var(--ink)}
+.badge{border:2px solid var(--line);border-top:0;padding:10px 18px;text-align:center;font-size:14px;line-height:1.3;align-self:start}
+.badge b{font-size:26px;display:block}
+.score{position:absolute;right:clamp(16px,6vw,150px);top:clamp(70px,9vw,96px);font:700 52px/1 Caveat,cursive;color:var(--pen);border:3px solid var(--pen);border-radius:50%;width:104px;height:92px;display:grid;place-items:center;transform:rotate(-6deg);opacity:0;transition:opacity .4s}
+.score.on{opacity:1}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button.main{background:var(--pen);border-color:var(--pen);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.q{border-bottom:1.5px solid var(--rule);padding:22px 0 20px;position:relative}
+.q p{margin:0 0 10px}
+.num{font-weight:700;margin-right:6px}
+.wide{grid-column:1/-1}
+.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin-top:8px}
+.mc label,.ck label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;padding:0 8px;border-radius:8px}
+.mc label:hover,.ck label:hover{background:var(--hi)}
+.mc input,.ck input{width:22px;height:22px;accent-color:var(--pen)}
+.ck{display:grid;gap:2px}
+input.n{font:22px "Patrick Hand",cursive;width:96px;height:44px;text-align:center;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink)}
+input.n.sm{width:70px}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important}
+.bad{color:var(--pen)!important;border-color:var(--pen)!important;background:var(--hi)!important}
+.am{display:grid;gap:0;margin:10px 0;max-width:340px}
+.am .t,.am .s{font:22px "Patrick Hand",cursive;text-align:center;color:var(--soft);padding:2px 8px}
+.am .s{display:grid;place-items:center}
+.am input{font:22px "Patrick Hand",cursive;height:64px;width:100%;text-align:center;border:2px solid var(--line);margin:-1px 0 0 -1px;background:var(--cell);color:var(--ink);border-radius:0}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.lab{font-size:15px;color:var(--soft);margin:6px 0 0}
+table{border-collapse:collapse;margin:8px 0}
+td,th{border:2px solid var(--line);padding:4px 12px;text-align:center}
+th{font-size:15px;line-height:1.2}
+td input.n{width:80px;border:0}
+.bank{display:inline-flex;flex-direction:column;border:2px solid var(--line);padding:6px 14px;margin-right:14px;vertical-align:top;font-size:16px}
+.qtools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.qtools button{min-height:40px;font-size:15px;padding:0 14px}
+.mark{position:absolute;left:-34px;top:12px;font:700 30px/1 Caveat,cursive;color:var(--pen);width:40px;height:40px;border:2.5px solid var(--pen);border-radius:50%;display:none;place-items:center}
+.mark.on{display:grid}
+.mark.good{color:var(--ok);border-color:var(--ok)}
+.note{font:700 22px/1.25 Caveat,cursive;color:var(--pen);margin-top:8px;display:none}
+.note.on{display:block}
+.key{font-size:15px;margin-top:8px;padding:10px 12px;border-left:4px solid var(--pen);background:var(--hi);display:none}
+.key.on{display:block}
+.eq{font-size:15px;color:var(--soft)}
+.foot{color:var(--soft);font-size:14px;margin:20px 0 0;text-align:center}
+@media(max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}.mark{left:auto;right:0}.score{position:static;margin:12px 0 0 auto}}
+@media(max-width:600px){header{grid-template-columns:minmax(0,1fr)}.badge{display:none}.mc{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.score{transition:none}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Multiplying 2-digit numbers</h1>
+      <p class="sub">Practice test. Fill in the area models, then check each answer or grade the whole test.</p>
+      <div class="name"><span>Name</span><input id="nm" value="" placeholder="Your name" aria-label="Name"></div>
+    </div>
+    <div class="badge">Topic <b>4</b>Practice</div>
+  </header>
+  <div class="score" id="score" aria-live="polite"></div>
+  <div class="tools">
+    <button class="main" id="grade">Grade my test</button>
+    <button id="fresh">New numbers</button>
+    <button id="clear">Start over</button>
+  </div>
+  <section class="qs" id="qs"></section>
+  <p class="foot">Key words: <b>total, in all, altogether</b> → add. <b>Difference, how much more</b> → subtract. Count your zeros: 20 × 40 → 2 × 4 = 8, add 2 zeros → 800.</p>
+</main>
+<script>
+{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const odd=(a,b)=>{let n;do n=R(a,b);while(n%10===0);return n};
+const parts=n=>[Math.floor(n/10)*10,n%10].filter(x=>x>0);
+const f=n=>n.toLocaleString('en-US');
+const num=s=>{const v=String(s).replace(/[,$\s]/g,'');return v===''?NaN:Number(v)};
+const inp=(v,cls='')=>`<input class="n ${cls}" inputmode="numeric" autocomplete="off" data-v="${v}" aria-label="answer">`;
+const am=(a,b,final=true,label='')=>{const A=parts(a),B=parts(b);let h=`${label?`<p class="lab">${label}</p>`:''}<div class="am" style="grid-template-columns:44px repeat(${A.length},minmax(0,1fr))"><span></span>${A.map(x=>`<span class="t">${x}</span>`).join('')}`;
+  B.forEach(y=>{h+=`<span class="s">${y}</span>`+A.map(x=>`<input inputmode="numeric" autocomplete="off" data-v="${x*y}" data-p="1" aria-label="${x} times ${y}">`).join('')});
+  h+='</div>';if(final)h+=`<div class="row"><span class="eq">${a} × ${b} =</span>${inp(a*b,'fin')}</div>`;return h};
+const mc=(name,opts,correct)=>`<div class="mc">${shuf(opts).map((o,i)=>`<label><input type="radio" name="${name}" value="${o}"> ${o}</label>`).join('')}</div>`;
+const uniq=(c,list)=>{const s=[c];for(const x of list)if(!s.includes(x)&&s.length<4)s.push(x);let k=1;while(s.length<4)s.push(c+'?'.repeat(k++));return s};
+
+let Q=[];
+function build(){
+  Q=[];
+  // 1 rounding
+  {const h=pick([12,13,14,17,18,19,21,22,23,27,28,29,31,32]),w=pick([38,41,42,48,49,51,52,58,59,61]);const rh=Math.round(h/10)*10,rw=Math.round(w/10)*10;
+   const c=`${rh} × ${rw}`;const o=uniq(c,[`${rh===10?20:rh-10} × ${rw}`,`${rh} × ${rw+10}`,`${h} × ${rw+10}`,`10 × ${rw}`]);
+   Q.push({body:`<p>Max works ${h} hours a week. Which expression shows a good way to use rounding to estimate how many hours Max will work in ${w} weeks?</p>${mc('q1',o,c)}`,
+     key:`Round each number to the nearest ten: ${h} → ${rh}, ${w} → ${rw}. So ${c}.`,
+     check:el=>{const v=el.querySelector('input:checked')?.value;return{s:v===c?1:0,tip:v?'Round each number to the nearest ten first.':'Pick an answer.'}}})}
+  // 2 product tens
+  {const a=odd(21,49),b=pick([20,30,40,50,60]);
+   Q.push({body:`<p>Find the product ${a} × ${b}. Show your work.</p>${am(a,b)}`,key:`${parts(a).map(x=>`${x} × ${b} = ${f(x*b)}`).join(', ')}. Add them: ${f(a*b)}.`,check:std})}
+  // 3 missing factor
+  {const g=pick([20,30,40,50,60,70,80]),k=pick([20,30,40,50,60].filter(x=>x!==g)),p=g*k;const c=String(k);
+   const o=uniq(c,[String(k*10),String(k*2),String(k+10),String(k/2)]);
+   Q.push({body:`<p>The product of two factors is ${f(p)}. One of the factors is ${g}. What is the other factor?</p>${mc('q3',o,c)}`,key:`Think ${g} × ? = ${f(p)}. ${g/10} × ${k/10} = ${g*k/100}, then add the zeros: ${g} × ${k} = ${f(p)}.`,
+     check:el=>{const v=el.querySelector('input:checked')?.value;return{s:v===c?1:0,tip:'Try each choice: does '+g+' × it make '+f(p)+'? Count the zeros.'}}})}
+  // 4 two months total
+  {const nm=pick(['Margo','Leo','Ava','Sam']);const m1=R(11,15),t1=R(11,15);let m2,t2;do{m2=R(11,16);t2=R(11,16)}while(m2*t2===m1*t1);
+   const p1=m1*t1,p2=m2*t2;
+   Q.push({wide:1,body:`<p>${nm} hiked ${m1} miles ${t1} times last month. ${nm} hiked ${m2} miles ${t2} times this month.<br>Use area models to find the number of miles ${nm} hiked <b>during the past two months</b>.</p>
+     <div class="models"><div>${am(m1,t1,true,'Last month')}</div><div>${am(m2,t2,true,'This month')}</div></div><div class="row"><span>${nm} hiked</span>${inp(p1+p2,'fin main')}<span>miles in all.</span></div>`,
+     key:`Last month ${m1} × ${t1} = ${p1}. This month ${m2} × ${t2} = ${p2}. "Past two months" means the total, so add: ${p1} + ${p2} = ${p1+p2}.`,
+     check:el=>{const r=std(el);const v=num(el.querySelector('.main').value);if(v===Math.abs(p1-p2))r.tip='You subtracted. "During the past two months" means both months together, so add!';return r}})}
+  // 5 two expressions
+  {const x=R(11,19),N=x*20;const good=[`${x} × 20`,`10 × 20 + ${x-10} × 20`],bad=[`${x+10} × 10`,`20 × 10 + ${x-10} × 10`,`1 × 20 + ${x-10} × 20`];
+   Q.push({body:`<p>Which <b>two expressions</b> are equal to ${N}?</p><div class="ck">${shuf([...good,...bad]).map(o=>`<label><input type="checkbox" value="${o}"> ${o}</label>`).join('')}</div>`,
+     key:`${x} × 20 = ${N}, and splitting ${x} into 10 + ${x-10} gives 10 × 20 + ${x-10} × 20 = ${10*20} + ${(x-10)*20} = ${N}.`,
+     check:el=>{const v=[...el.querySelectorAll('input:checked')].map(i=>i.value);const hit=v.filter(o=>good.includes(o)).length,miss=v.length-hit;
+       return{s:hit===2&&!miss?1:hit>=1&&miss<=1?.5:0,tip:v.length!==2?'Choose exactly two.':'Work out each one. Watch for × 10 vs × 20.'}}})}
+  // 6 table
+  {const k=pick([12,15,25]),n2=R(2,6)*10;let n3;do n3=R(2,6)*10;while(n3===n2);
+   const bank=shuf([...new Set([10*k,n2*k,n3,n2*k/2,n3*2,n3/2])]);
+   Q.push({body:`<p>Liz makes necklaces. Each has ${k} beads. Complete the table.</p>
+     <span class="bank" aria-label="number box">${bank.map(f).join('<br>')}</span><table><tr><th>Number of<br>Necklaces</th><th>Number<br>of Beads</th></tr>
+     <tr><td>10</td><td>${inp(10*k,'sm fin')}</td></tr><tr><td>${n2}</td><td>${inp(n2*k,'sm fin')}</td></tr><tr><td>${inp(n3,'sm fin')}</td><td>${f(n3*k)}</td></tr></table>`,
+     key:`10 × ${k} = ${10*k}. ${n2} × ${k}: ${n2/10} × ${k} = ${n2/10*k}, add a zero → ${f(n2*k)}. For ${f(n3*k)} beads, ask ? × ${k} = ${f(n3*k)} → ${n3} necklaces.`,
+     check:el=>{const r=chk(el);return{s:r.okF===3?1:r.okF===2?.5:0,tip:r.zero?'Count your zeros!':'Multiply necklaces × '+k+'. For the last row, think ? × '+k+'.'}}})}
+  // 7 properties
+  {const a=odd(21,49),b=odd(11,19);const [a1,a0]=[Math.floor(a/10)*10,a%10],[b1,b0]=[10,b%10];const c=`(${a1} + ${a0}) × (${b1} + ${b0})`;
+   const o=[c,`${a1} + ${a0} + ${b1} + ${b0}`,`${a1} × ${a0} × ${b1} × ${b0}`,`${a} + ${b}`];
+   Q.push({body:`<p>Which of the following uses properties of operations to help find ${a} × ${b}?</p>${mc('q7',o,c)}`,key:`Break each number into tens and ones but keep the ×: ${c}.`,
+     check:el=>{const v=el.querySelector('input:checked')?.value;return{s:v===c?1:0,tip:'You still need to multiply. Split each number into tens + ones.'}}})}
+  // 8 donuts
+  {const b=odd(21,39),c=odd(21,49);
+   Q.push({body:`<p>A bakery has ${b} bins of donuts. Each bin is filled with ${c} donuts. Find the total number of donuts.</p>${am(c,b)}`,key:`Partial products: ${parts(c).flatMap(x=>parts(b).map(y=>x*y)).join(' + ')} = ${f(b*c)}.`,check:std})}
+  // 9 trees
+  {const p=R(41,89),d1=R(11,19),d2=R(21,29);
+   const eq=(d,id)=>`<div class="row"><span class="eq">${d}:</span><input class="n sm" data-f="${id}a" inputmode="numeric" aria-label="factor"> × <input class="n sm" data-f="${id}b" inputmode="numeric" aria-label="factor"> = ${inp(p*(id==='t'?d1:d2))}</div>`;
+   Q.push({wide:1,body:`<p>Jack's landscape service charges $${p} to plant a tree. What is the total cost to plant ${d1} trees on Tuesday and ${d2} trees on Wednesday? <b>Write and solve equations.</b></p>
+     ${eq('Tuesday','t')}${eq('Wednesday','w')}<div class="row"><span>The total cost is $</span>${inp(p*(d1+d2),'fin main')}</div>`,
+     key:`Cost = price × trees. Tuesday: ${p} × ${d1} = ${f(p*d1)}. Wednesday: ${p} × ${d2} = ${f(p*d2)}. Total: $${f(p*(d1+d2))}. Shortcut: ${d1} + ${d2} = ${d1+d2} trees, ${p} × ${d1+d2}.`,
+     check:el=>{const r=chk(el);const g=id=>[num(el.querySelector(`[data-f=${id}a]`).value),num(el.querySelector(`[data-f=${id}b]`).value)].sort((x,y)=>x-y).join();
+       const fOk=g('t')===[p,d1].sort((x,y)=>x-y).join()&&g('w')===[p,d2].sort((x,y)=>x-y).join();
+       el.querySelectorAll('[data-f]').forEach(i=>{i.classList.toggle('ok',fOk);i.classList.toggle('bad',!fOk)});
+       const v=num(el.querySelector('.main').value);let tip='Each day: price × number of trees. Then add the two days.';if(v===d1*d2)tip=`You multiplied trees × trees. Use the price: $${p} × each day's trees.`;
+       return{s:r.okF===1?1:fOk?.5:0,tip}}})}
+  // 10 partial products
+  {const a=odd(11,19),b=odd(11,19);const x=a%10,y=b%10;const L=[['A',10,10],['B',x,10],['C',10,y],['D',x,y]];
+   Q.push({body:`<p>Lorin drew an area model to find ${a} × ${b}. Write the partial product for each rectangle.</p>
+     <div class="am" style="grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)"><span></span><span class="t">10</span><span class="t">${x}</span><span class="s">10</span><span class="s" style="border:2px solid var(--line)">A</span><span class="s" style="border:2px solid var(--line)">B</span><span class="s">${y}</span><span class="s" style="border:2px solid var(--line)">C</span><span class="s" style="border:2px solid var(--line)">D</span></div>
+     ${L.map(([l,m,n])=>`<div class="row"><b>${l}</b><span class="eq">${m===10&&n===10?'10 × 10':m===10?'10 × '+n:m+' × '+n} =</span>${inp(m*n,'sm fin')}</div>`).join('')}`,
+     key:L.map(([l,m,n])=>`${l}: ${m} × ${n} = ${m*n}`).join(', ')+`. Total ${a*b}.`,
+     check:el=>{const r=chk(el);return{s:r.okF===4?1:r.okF>=2?.5:0,tip:'Multiply the number on top by the number on the side for each box.'}}})}
+  // 11 difference
+  {const L=odd(21,39),W=odd(21,29),l=odd(11,19),w=odd(11,19);const A1=L*W,A2=l*w;
+   Q.push({wide:1,body:`<p>The biggest painting in an art show is ${L} inches long and ${W} inches wide. The smallest painting is ${l} inches long and ${w} inches wide. What is the <b>difference</b> between the areas of the two paintings?</p>
+     <div class="models"><div>${am(L,W,true,'Biggest painting')}</div><div>${am(l,w,true,'Smallest painting')}</div></div><div class="row">${inp(A1-A2,'fin main')}<span>square inches</span></div>`,
+     key:`Biggest: ${L} × ${W} = ${f(A1)}. Smallest: ${l} × ${w} = ${A2}. "Difference" means subtract: ${f(A1)} − ${A2} = ${f(A1-A2)}.`,
+     check:el=>{const r=std(el);const v=num(el.querySelector('.main').value);if(v===A1+A2)r.tip='You added. "Difference" means subtract the smaller area from the bigger one!';return r}})}
+  render();
+}
+function chk(el){let ok=0,all=0,okF=0,zero=false;el.querySelectorAll('input[data-v]').forEach(i=>{const v=num(i.value),c=+i.dataset.v,g=v===c;all++;if(g){ok++;if(i.classList.contains('fin'))okF++}
+  i.classList.toggle('ok',g);i.classList.toggle('bad',!g);if(!g&&v&&(v*10===c||v*100===c||v===c*10))zero=true});return{ok,all,okF,zero}}
+function std(el){const r=chk(el);const finals=el.querySelectorAll('.main').length?el.querySelectorAll('.main'):el.querySelectorAll('.fin');
+  const fOk=[...finals].every(i=>num(i.value)===+i.dataset.v);const s=fOk?1:r.ok/r.all>=.5?.5:0;
+  return{s,tip:r.zero?'Count your zeros! 20 × 40 → 2 × 4 = 8, then add 2 zeros → 800.':'Check each box: top number × side number, then add all the boxes.'}}
+function render(){document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q${q.wide?' wide':''}" data-i="${i}"><span class="mark"></span><p><span class="num">${i+1}.</span></p>${q.body}
+  <div class="qtools"><button data-a="check">Check</button><button data-a="show">Show me how</button></div><div class="note"></div><div class="key">${q.key}</div></div>`).join('').replace(/<p><span class="num">(\d+)\.<\/span><\/p><p>/g,'<p><span class="num">$1.</span>');
+  document.getElementById('score').classList.remove('on')}
+function grade(i){const el=document.querySelector(`.q[data-i="${i}"]`);const r=Q[i].check(el);const m=el.querySelector('.mark'),n=el.querySelector('.note');
+  m.textContent=r.s===1?'✓':r.s===.5?'½':'✗';m.className='mark on'+(r.s===1?' good':'');n.textContent=r.s===1?'':r.tip;n.classList.toggle('on',r.s<1);return r.s}
+document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.q').dataset.i;
+  if(b.dataset.a==='check')grade(i);else b.closest('.q').querySelector('.key').classList.toggle('on')});
+document.getElementById('grade').addEventListener('click',()=>{let t=0;Q.forEach((_,i)=>t+=grade(i));const pct=Math.round(t/Q.length*100);window.HubScore&&HubScore.save('t4-attempts',t,Q.length);const s=document.getElementById('score');s.textContent=pct;s.classList.add('on');s.setAttribute('aria-label',`Score ${t} out of ${Q.length}, ${pct} percent`);window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('fresh').addEventListener('click',build);
+document.getElementById('clear').addEventListener('click',render);
+build();
+}
+</script>
+<script src="../../hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lenape Test Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one column study tool — tabs (Cards / Quiz / Notes), big tap targets for a 4th grader */
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --ink:#1d2b2a; --muted:#5b6b69;
+  --river:#1f5f5b; --wampum:#5b3a8c; --wampum-soft:#ece5f6; --line:#d3dedb;
+  --good:#2e7d4f; --good-soft:#e2f2e8; --bad:#b23b3b; --bad-soft:#f8e3e3;
+  --display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121a19; --surface:#1b2524; --ink:#e6eeec; --muted:#9aaba8;
+  --river:#6cc2b9; --wampum:#b79cf0; --wampum-soft:#2b2340; --line:#2e3c3a;
+  --good:#6fd39a; --good-soft:#1d3327; --bad:#f08a8a; --bad-soft:#3a2222; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a19; --surface:#1b2524; --ink:#e6eeec; --muted:#9aaba8;
+  --river:#6cc2b9; --wampum:#b79cf0; --wampum-soft:#2b2340; --line:#2e3c3a;
+  --good:#6fd39a; --good-soft:#1d3327; --bad:#f08a8a; --bad-soft:#3a2222; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1.1;margin:0;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted)}
+.beads{display:flex;gap:4px;margin-top:10px}
+.beads i{width:14px;height:8px;border-radius:4px;background:var(--wampum)}
+.beads i:nth-child(3n){background:var(--line)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
+nav button{font:700 1rem var(--body);border:0;border-radius:10px;padding:11px 6px;background:transparent;color:var(--muted);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--river);color:var(--surface)}
+button:focus-visible{outline:3px solid var(--wampum);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.meta{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.card{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card-in{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:24px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;border:1px solid var(--line)}
+.front{background:var(--surface)}
+.back{background:var(--wampum-soft);transform:rotateY(180deg)}
+.tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--wampum);font-weight:700}
+.term{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.15;text-wrap:balance}
+.def{font-size:1.15rem;max-width:30ch}
+.hint{color:var(--muted);font-size:.85rem}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:700 1rem var(--body);padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.again{border-color:var(--bad);color:var(--bad)}
+.btn.got{border-color:var(--good);background:var(--good);color:var(--surface)}
+.btn.primary{background:var(--river);border-color:var(--river);color:var(--surface)}
+.btn.small{padding:8px 12px;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--good);transition:width .3s}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.q h2{font-family:var(--display);font-weight:600;font-size:1.35rem;line-height:1.25;margin:0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font:400 1.05rem var(--body);padding:13px 15px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--good);background:var(--good-soft);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.why{padding:12px 14px;border-radius:12px;background:var(--wampum-soft);font-size:.98rem}
+.score{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:var(--river);font-variant-numeric:tabular-nums}
+.notes{display:flex;flex-direction:column;gap:12px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 6px;color:var(--river)}
+.note ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.done{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+footer{color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.card-in,.bar b{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Lenape Test Prep</h1>
+    <p>The Lenni-Lenape, New Jersey's first people</p>
+    <div class="beads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <nav role="tablist">
+    <button id="t-cards" role="tab" aria-selected="true" data-tab="cards">Flashcards</button>
+    <button id="t-quiz" role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
+    <button id="t-notes" role="tab" aria-selected="false" data-tab="notes">Notes</button>
+  </nav>
+
+  <section id="cards" role="tabpanel"></section>
+  <section id="quiz" role="tabpanel" hidden></section>
+  <section id="notes" role="tabpanel" hidden class="notes"></section>
+
+  <footer>Covers the usual 4th-grade NJ Lenape unit. If the teacher sent a study guide, check it against these cards.</footer>
+</div>
+
+<script>
+const CARDS=[
+ ["Lenni-Lenape","Means \"the original people\" or \"true people.\"","Name"],
+ ["Delaware","The name Europeans gave the Lenape, after the Delaware River.","Name"],
+ ["Lenapehoking","The Lenape homeland: New Jersey, eastern Pennsylvania, southern New York and northern Delaware.","Land"],
+ ["Wigwam","A dome-shaped home made of bent young trees (saplings) covered with bark or woven mats.","Homes"],
+ ["Longhouse","A long, bigger home where several related families lived together.","Homes"],
+ ["Three Sisters","Corn, beans and squash, grown together in the same field.","Food"],
+ ["Wampum","Beads made from clam and whelk shells. Used for belts, ceremonies, keeping records and trade.","Culture"],
+ ["Dugout canoe","A boat made by burning and scraping out the inside of a big log.","Tools"],
+ ["Sachem","A leader or chief of a Lenape village or group.","Government"],
+ ["Clans","Three clans: Turtle, Turkey and Wolf.","Family"],
+ ["Matrilineal","Family and clan were passed down through the mother.","Family"],
+ ["Munsee & Unami","The two main Lenape language groups. Munsee in the north, Unami in the south.","Language"],
+ ["Women's jobs","Farming the Three Sisters, gathering plants, cooking, making clothes and caring for children.","Daily life"],
+ ["Men's jobs","Hunting, fishing, clearing fields, building homes and canoes, and protecting the village.","Daily life"],
+ ["Deer","The most important animal: meat for food, skin for clothes, bones and antlers for tools.","Food"],
+ ["Clothing","Made from deerskin: breechcloths, leggings, skirts, and moccasins on the feet.","Daily life"],
+ ["Seasonal moves","Summer camps near rivers and the shore for fishing; winter camps inland for hunting.","Land"],
+ ["Big House Ceremony","A yearly fall ceremony to give thanks to the Creator for the harvest.","Culture"],
+ ["Turtle Island","The Lenape creation story says the world was built on the back of a giant turtle.","Culture"],
+ ["Henry Hudson","Explorer who sailed into Lenape land in 1609. The Dutch soon came to trade.","Europeans"],
+ ["Trade","Lenape traded furs for European metal tools, pots, cloth and guns.","Europeans"],
+ ["Disease","European illnesses like smallpox killed many Lenape because their bodies had no protection.","Europeans"],
+ ["Land loss","The Lenape believed land was shared, not owned. Europeans used treaties and sales to take it.","Europeans"],
+ ["Brotherton","New Jersey's first reservation (1758), in today's Indian Mills.","History"],
+ ["Lenape today","Many live in Oklahoma, Wisconsin and Ontario, Canada. Groups like the Ramapough and Nanticoke Lenni-Lenape still live in NJ.","Today"]
+];
+
+const QUIZ=[
+ ["What does \"Lenni-Lenape\" mean?",["The original people","River travelers","People of the forest","Corn growers"],0,"Lenni-Lenape means the original or true people."],
+ ["What name did Europeans give the Lenape?",["Iroquois","Delaware","Mohawk","Hudson"],1,"They were called Delaware, after the Delaware River."],
+ ["What were the Three Sisters?",["Wolf, Turtle, Turkey","Corn, beans, squash","Deer, fish, birds","Wheat, rice, oats"],1,"Corn, beans and squash grow well together."],
+ ["What were wigwams covered with?",["Stone","Bricks","Bark or woven mats","Snow"],2,"Bent saplings made the frame, then bark or mats covered it."],
+ ["What were the three Lenape clans?",["Bear, Eagle, Fox","Turtle, Turkey, Wolf","Deer, Fish, Hawk","Wolf, Bear, Owl"],1,"Turtle, Turkey and Wolf."],
+ ["Clans were passed down through the...",["Father","Sachem","Mother","Oldest son"],2,"The Lenape were matrilineal: clan came from the mother."],
+ ["What was wampum made from?",["Clay","Shells","Wood","Copper"],1,"Purple and white beads made from clam and whelk shells."],
+ ["Who did most of the farming?",["Women","Men","Sachems","Children only"],0,"Women farmed; men hunted and fished."],
+ ["What is a sachem?",["A canoe","A leader or chief","A type of bead","A winter camp"],1,"A sachem led a village or group."],
+ ["How was a dugout canoe made?",["Sewing bark","Weaving reeds","Burning and scraping out a log","Stretching deerskin"],2,"Fire softened the wood, then tools scraped it out."],
+ ["Which animal gave the Lenape food, clothes and tools?",["Horse","Cow","Deer","Sheep"],2,"Deer meat, skin, bones and antlers were all used."],
+ ["Why did the Lenape move with the seasons?",["To follow food","To visit Europe","To build new cities","To escape snow only"],0,"Fishing near water in summer, hunting inland in winter."],
+ ["What land was Lenapehoking?",["Florida and Georgia","NJ, eastern PA, southern NY, northern DE","California","Canada only"],1,"The Lenape homeland centered on New Jersey."],
+ ["What happened when Europeans arrived?",["Nothing changed","Diseases and land loss hurt the Lenape","The Lenape moved to Europe","The Lenape stopped trading"],1,"Smallpox and treaties cost the Lenape lives and land."],
+ ["How did the Lenape think about land?",["One person owns it","It is shared by everyone","Only the sachem owns it","It belongs to Europe"],1,"That idea was very different from how Europeans saw land."],
+ ["Which explorer reached Lenape land in 1609?",["Columbus","Henry Hudson","Magellan","Lewis & Clark"],1,"Henry Hudson sailed for the Dutch."],
+ ["What were the two Lenape language groups?",["Munsee and Unami","Dutch and English","Wolf and Turtle","Sachem and Wigwam"],0,"Munsee in the north, Unami in the south."],
+ ["What was the Big House Ceremony for?",["Picking a sachem","Giving thanks for the harvest","Trading with the Dutch","Building wigwams"],1,"A fall thanksgiving ceremony."],
+ ["Where do many Lenape live today?",["Only Hawaii","Oklahoma, Wisconsin, Ontario and NJ","Nowhere","Mexico only"],1,"The Lenape are still here today."],
+ ["What was New Jersey's first reservation?",["Brotherton","Lenapehoking","Mannahatta","Trenton"],0,"Brotherton, started in 1758 in today's Indian Mills."]
+];
+
+const NOTES=[
+ ["Who they are",["Lenni-Lenape = \"original people\"","Europeans called them the Delaware","Homeland: Lenapehoking (NJ, eastern PA, southern NY, northern DE)","Languages: Munsee (north), Unami (south)"]],
+ ["Family & leaders",["Three clans: Turtle, Turkey, Wolf","Matrilineal: clan comes from the mother","Sachem = leader or chief"]],
+ ["Homes",["Wigwam: dome of bent saplings, covered with bark or mats","Longhouse: long home for several families"]],
+ ["Food & jobs",["Three Sisters: corn, beans, squash","Women: farming, gathering, cooking, clothes","Men: hunting, fishing, building, protecting","Deer gave food, clothes and tools","Summer by the water, winter inland"]],
+ ["Culture",["Wampum: shell beads for records, ceremonies, trade","Big House Ceremony: fall thanks for the harvest","Turtle Island: the world on a turtle's back","Dugout canoes from burned-out logs"]],
+ ["Europeans arrive",["Henry Hudson, 1609; Dutch traders followed","Furs traded for metal tools, cloth, guns","Smallpox and other diseases killed many","Land was shared to the Lenape; Europeans bought and took it","Brotherton (1758): NJ's first reservation"]],
+ ["Lenape today",["Oklahoma, Wisconsin, Ontario (Canada)","Still in NJ: Ramapough and Nanticoke Lenni-Lenape"]]
+];
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["cards","quiz","notes"].forEach(id=>$("#"+id).hidden=id!==b.dataset.tab);
+});
+
+/* Flashcards: "Study again" cards go back into the pile */
+let known=new Set(store.get("lenape-known",[])), deck=[], flipped=false;
+function newDeck(){deck=shuffle(CARDS.map((_,i)=>i).filter(i=>!known.has(i)));flipped=false;drawCard()}
+function drawCard(){
+  const el=$("#cards"), pct=Math.round(known.size/CARDS.length*100);
+  const head=`<div class="row"><span class="meta">${known.size} of ${CARDS.length} learned</span><button class="btn small" id="reset">Start over</button></div><div class="bar"><b style="width:${pct}%"></b></div>`;
+  if(!deck.length){
+    el.innerHTML=head+`<div class="done" style="margin-top:14px"><div class="score">${known.size}/${CARDS.length}</div><p>You learned every card. Try the quiz next.</p><button class="btn primary" id="goquiz">Take the quiz</button></div>`;
+    $("#goquiz").onclick=()=>$("#t-quiz").click();
+  } else {
+    const [t,d,tag]=CARDS[deck[0]];
+    el.innerHTML=head+`<div class="card${flipped?" flip":""}" id="card" tabindex="0" role="button" aria-label="Flip card" style="margin-top:14px">
+      <div class="card-in"><div class="face front"><span class="tag">${tag}</span><div class="term">${esc(t)}</div><span class="hint">Tap to see the answer</span></div>
+      <div class="face back"><span class="tag">${esc(t)}</span><div class="def">${esc(d)}</div></div></div></div>
+      <div class="btns" style="margin-top:12px"><button class="btn again" id="again">Study again</button><button class="btn got" id="got">I know it</button></div>
+      <p class="meta" style="text-align:center;margin:8px 0 0">${deck.length} left in this round</p>`;
+    const card=$("#card");
+    const flip=()=>{flipped=!flipped;card.classList.toggle("flip",flipped)};
+    card.onclick=flip; card.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
+    $("#got").onclick=()=>{known.add(deck.shift());store.set("lenape-known",[...known]);flipped=false;drawCard()};
+    $("#again").onclick=()=>{const i=deck.shift();deck.splice(Math.min(3,deck.length),0,i);flipped=false;drawCard()};
+  }
+  $("#reset").onclick=()=>{known.clear();store.set("lenape-known",[]);newDeck()};
+}
+
+/* Quiz */
+let qs=[],qi=0,score=0,missed=[];
+function startQuiz(){qs=shuffle(QUIZ).map(([q,o,a,w])=>{const order=shuffle(o.map((_,i)=>i));return{q,w,opts:order.map(i=>o[i]),ans:order.indexOf(a)}});qi=0;score=0;missed=[];drawQ()}
+function drawQ(){
+  const el=$("#quiz");
+  if(qi>=qs.length){
+    window.HubScore&&HubScore.save("lenape-attempts",score,qs.length);const best=Math.max(store.get("lenape-best",0),score);store.set("lenape-best",best);
+    const msg=score>=18?"Excellent! You're ready.":score>=14?"Nice work. Review the ones you missed.":"Keep going. Flip through the cards again, then retry.";
+    el.innerHTML=`<div class="done"><div class="score">${score}/${qs.length}</div><p><strong>${msg}</strong></p><p class="meta">Best score: ${best}/${qs.length}</p>
+      ${missed.length?`<div class="notes" style="width:100%;text-align:left"><div class="note"><h3>Review these</h3><ul>${missed.map(m=>`<li><strong>${esc(m.q)}</strong><br>${esc(m.opts[m.ans])}</li>`).join("")}</ul></div></div>`:""}
+      <button class="btn primary" id="retry">Try again</button></div>`;
+    $("#retry").onclick=startQuiz;return;
+  }
+  const c=qs[qi];
+  el.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="meta">Question ${qi+1} of ${qs.length}</span><span class="meta">Score ${score}</span></div>
+   <div class="bar" style="margin-bottom:14px"><b style="width:${qi/qs.length*100}%"></b></div>
+   <div class="q"><h2>${esc(c.q)}</h2><div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i, ok=i===c.ans;
+    el.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.ans)x.classList.add("right")});
+    if(ok)score++;else{b.classList.add("wrong");missed.push(c)}
+    $("#fb").innerHTML=`<div class="why"><strong>${ok?"Correct!":"Not quite."}</strong> ${esc(c.w)}</div><button class="btn primary" id="next" style="width:100%;margin-top:12px">${qi+1<qs.length?"Next question":"See my score"}</button>`;
+    $("#next").onclick=()=>{qi++;drawQ()};$("#next").focus();
+  });
+}
+
+$("#notes").innerHTML=NOTES.map(([h,l])=>`<div class="note"><h3>${h}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+newDeck();startQuiz();
+</script>
+
+<script src="../../hub.js"></script>
+</body></html>

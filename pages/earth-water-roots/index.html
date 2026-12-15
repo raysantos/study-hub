@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back to Earth Vocab Test</title>
+<meta name="claude:search" content="An interactive kid-friendly vocabulary practice test on Latin and Greek roots about earth and water: geo, terr, hydr, aqua, and the prefixes de- and extra-. Students match roots to meanings, pick words for fill-in-the-blank sentences, and tap True or False, then check their answers to see a score, the right answers, and a shared list of past tries that everyone who opens the test can see.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, encouraging, for a 4th grader
+   IDEA: a vocabulary worksheet that checks itself, matching the flash cards
+   PICTURE: the questions themselves, big tap targets, roots colored like the cards
+   COLOUR/TYPE: white cards on pale aqua; earth green, water blue, prefix orange; Nunito
+   LAYOUT: one calm column, sticky score bar at the end */
+:root{color-scheme:light dark;--bg:light-dark(#eaf6f6,#0f1a1c);--card:light-dark(#fff,#1a2a2d);--ink:light-dark(#1d2433,#e9f3f3);--mut:light-dark(#5f6b75,#9db3b6);--acc:#1d78c1;--earth:#2f8f4e;--water:#1d78c1;--pre:#e3761b;--ok:#17a589;--bad:#d63031;--line:light-dark(#cfe6e6,#2f4549)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 130px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance}
+h1 .e{color:var(--earth)}h1 .w{color:var(--water)}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:20px;font-weight:900;margin:28px 0 4px;color:var(--acc)}
+.hint{color:var(--mut);font-size:15px;margin:0 0 10px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.q .n{font-weight:900;color:var(--acc);margin-right:6px}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.rt{font-weight:900;font-size:22px}.rt.earth{color:var(--earth)}.rt.water{color:var(--water)}.rt.pre{color:var(--pre)}
+.bl{font:800 17px Nunito,sans-serif;color:var(--acc);background:transparent;border:0;border-bottom:3px solid var(--acc);padding:4px 6px;min-height:40px;min-width:6.5em;cursor:pointer;border-radius:6px 6px 0 0}
+.bl.empty{color:var(--mut);font-weight:600}.bl.open{background:light-dark(#e3f1fb,#1c2c40)}.bl:disabled{cursor:default}
+.chips{display:none;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:2px dashed var(--line)}.q.pick .chips{display:flex}
+.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:800 16px Nunito,sans-serif;cursor:pointer}
+.chips button.on{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tf{display:flex;gap:10px;margin-top:10px}
+.tf button{flex:1;max-width:160px;min-height:46px;font:900 17px Nunito,sans-serif;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tf button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fb{margin-top:8px;font-size:15px;display:none}
+.q.ok .fb,.q.bad .fb{display:block}.q.ok .fb{color:var(--ok)}.q.bad .fb{color:var(--bad)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:12px 16px}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border-radius:24px;border:0;font:900 17px Nunito,sans-serif;cursor:pointer;background:var(--acc);color:#fff}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+#score{font-weight:900;font-size:19px;flex:1}
+.big{font-size:28px}
+.who{display:inline-flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px}
+.who input{font:800 17px Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 10px;width:12em;min-height:44px}
+.hist ol{list-style:none;padding:0;margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.hist li{display:flex;gap:12px;padding:9px 14px;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.hist li:first-child{border-top:0}.hist .s{font-weight:900;color:var(--acc);min-width:4.5em}.hist .w{color:var(--mut);flex:1;text-align:right;white-space:nowrap}
+#saved{font-size:14px;color:var(--mut);width:100%}
+@media(prefers-reduced-motion:no-preference){.q{transition:border-color .3s}}
+</style></head><body>
+<div class="wrap">
+<h1>Back to <span class="e">Earth</span> &amp; <span class="w">Water</span> Vocab Test</h1>
+<p class="sub">Chapter 5 words. Pick the answer for each blank, and tap True or False. Press <b>Check my answers</b> when you're done!</p>
+<label class="who">Name: <input id="who" value="" placeholder="Your name" maxlength="30" autocomplete="off"></label>
+<section class="hist" id="hist" hidden><h2>Past tries</h2><p class="hint">Everyone who opens this test sees these scores.</p><ol id="hlist"></ol></section>
+<h2>Part A: What does it mean?</h2><p class="hint">Tap the blank and pick the meaning of each root or prefix.</p><div id="partA"></div>
+<h2>Part B: Fill in the blank</h2><p class="hint">Pick the word that fits each sentence. Each word is used once.</p><div id="partB"></div>
+<h2>Part C: True or False</h2><div id="tf"></div>
+</div>
+<div class="bar"><div class="in"><span id="score">0 of 23 answered</span><button class="btn" id="check">Check my answers</button><button class="btn alt" id="reset" hidden>Try again</button><span id="saved"></span></div></div>
+<script>
+{
+const MEAN=["earth","land or earth","water","away from or opposite of","outside or outside of"];
+const A=[["geo","earth","Greek root","earth"],["terr / terra","earth","Latin root","land or earth"],["hydr / hydros","water","Greek root","water"],
+["aqua","water","Latin root","water"],["de-","pre","prefix","away from or opposite of"],["extra-","pre","prefix","outside or outside of"]];
+const WORDS=["geography","geometry","terrain","territory","extraterrestrial","hydrogen","hydrant","hydrate","dehydrate","aquarium","aquamarine"];
+const B=[["My dog needed to","with a big bowl of water after our long walk.","hydrate"],
+["The fire truck parked right next to the",".","hydrant"],
+["We saw sharks and jellyfish in a giant tank at the",".","aquarium"],
+["The bumpy, muddy","made it hard to ride our bikes.","terrain"],
+["In","class, we learned the names of all seven continents.","geography"],
+["Stars are mostly made of a gas called",".","hydrogen"],
+["Squares, circles and triangles are part of",".","geometry"],
+["A wolf pack will chase other wolves out of its",".","territory"],
+["In the story, an","landed its spaceship in our backyard.","extraterrestrial"],
+["If you don't drink water on a hot day, you might","and feel sick.","dehydrate"],
+["Mom's ring has a light blue-green","stone in it.","aquamarine"]];
+const TF=[["Geo and terra both mean “earth.”",true,""],
+["Hydros and aqua both mean “fire.”",false,"Hydros and aqua both mean “water.”"],
+["The prefix de- means “away from” or “opposite of.”",true,""],
+["An extraterrestrial comes from inside Earth.",false,"Extra- means outside, so an extraterrestrial comes from outside Earth."],
+["Hydrogen joins with oxygen to make water.",true,""],
+["Dehydrate means to take in water.",false,"Hydrate means to take in water. Dehydrate means to lose water."]];
+const SECT=[{el:'partA',items:A.map(a=>({pre:`<span class="rt ${a[1]}">${a[0]}</span> <span class="hint">(${a[2]})</span> means`,post:'',ans:a[3],bank:MEAN}))},
+ {el:'partB',items:B.map(b=>({pre:b[0],post:b[1],ans:b[2],bank:WORDS}))}];
+const nFill=A.length+B.length,total=nFill+TF.length;let checked=false;const fAns={},tfAns={};
+const score=document.getElementById('score'),check=document.getElementById('check'),reset=document.getElementById('reset'),tf=document.getElementById('tf');
+const items=[];SECT.forEach(s=>s.items.forEach(it=>items.push(it)));
+function render(){let k=0;
+ SECT.forEach(s=>{document.getElementById(s.el).innerHTML=s.items.map(it=>{const i=k++;
+  return `<div class="q" id="f${i}"><span class="n">${i+1}.</span>${it.pre} <button class="bl empty" data-b="${i}" aria-label="Blank ${i+1}: tap to pick">tap to pick</button>${it.post&&it.post[0]!=='.'?' ':''}${it.post}<div class="chips">${it.bank.map(w=>`<button data-i="${i}" data-w="${w}">${w}</button>`).join('')}</div><div class="fb"></div></div>`}).join('')});
+ tf.innerHTML=TF.map((t,i)=>`<div class="q" id="t${i}"><span class="n">${nFill+i+1}.</span>${t[0]}<div class="tf"><button data-i="${i}" data-v="1">True</button><button data-i="${i}" data-v="0">False</button></div><div class="fb"></div></div>`).join('');
+}
+function count(){const n=Object.keys(fAns).length+Object.keys(tfAns).length;if(!checked)score.textContent=`${n} of ${total} answered`}
+function onFill(e){if(checked)return;const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.b!==undefined){const q=b.closest('.q'),was=q.classList.contains('pick');
+  document.querySelectorAll('.q.pick').forEach(x=>{x.classList.remove('pick');x.querySelector('.bl').classList.remove('open')});
+  if(!was){q.classList.add('pick');b.classList.add('open')}return}
+ if(b.dataset.w){const i=+b.dataset.i,q=b.closest('.q'),bl=q.querySelector('.bl');fAns[i]=b.dataset.w;bl.textContent=b.textContent;bl.classList.remove('empty','open');
+  q.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));q.classList.remove('pick');
+  const nx=document.querySelector(`#f${i+1} .bl.empty`);if(nx)nx.click();count()}}
+document.getElementById('partA').addEventListener('click',onFill);document.getElementById('partB').addEventListener('click',onFill);
+tf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||checked)return;tfAns[b.dataset.i]=b.dataset.v==='1';
+ b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));count()});
+check.addEventListener('click',()=>{checked=true;let right=0;const wrong=[];
+ items.forEach((it,i)=>{const el=document.getElementById('f'+i),ok=fAns[i]===it.ans;el.querySelector('.bl').disabled=true;
+  el.className='q '+(ok?'ok':'bad');el.querySelector('.fb').textContent=ok?'✓ Correct!':`✗ The answer is “${it.ans}.”`;if(ok)right++;else wrong.push(i+1)});
+ TF.forEach((t,i)=>{const el=document.getElementById('t'+i),ok=tfAns[i]===t[1];
+  el.className='q '+(ok?'ok':'bad');el.querySelector('.fb').textContent=ok?'✓ Correct!':`✗ The answer is ${t[1]?'True':'False'}.${t[2]?' '+t[2]:''}`;if(ok)right++;else wrong.push(nFill+i+1)});
+ const pct=right/total;score.innerHTML=`<span class="big">${right} / ${total}</span> ${pct===1?'Perfect! \u{1F389}':pct>=.8?'Great job!':pct>=.6?'Good try! Look at the red ones.':'Keep practicing! Look at the red ones.'}`;
+ check.hidden=true;reset.hidden=false;
+ window.__saveAttempt&&window.__saveAttempt({name:(document.getElementById('who').value||'').slice(0,30),score:right,total,at:Date.now(),missed:wrong.join(', ')});window.scrollTo({top:0,behavior:'smooth'})});
+reset.addEventListener('click',()=>{checked=false;for(const k in tfAns)delete tfAns[k];for(const k in fAns)delete fAns[k];render();count();check.hidden=false;reset.hidden=true;document.getElementById('saved').textContent='';window.scrollTo({top:0})});
+render();count();
+const who=document.getElementById('who'),hist=document.getElementById('hist'),hlist=document.getElementById('hlist'),saved=document.getElementById('saved');
+try{const n=localStorage.getItem('v5-who');if(n)who.value=n}catch(e){}
+who.addEventListener('change',()=>{try{localStorage.setItem('v5-who',who.value)}catch(e){}});
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showHist(rows){if(!rows.length){hist.hidden=true;return}hist.hidden=false;
+ hlist.innerHTML=rows.slice(0,15).map(r=>{const d=new Date(r.at);return `<li><span class="s">${esc(r.score)} / ${esc(r.total)}</span><span>${esc(r.name||'')}${r.missed?' · missed #'+esc(r.missed):' · all right!'}</span><span class="w">${esc(d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} ${esc(d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}</span></li>`}).join('')}
+let db=null,local=[];
+try{local=JSON.parse(localStorage.getItem('v5-attempts')||'[]')}catch(e){}
+showHist(local);
+let uid=null;
+const flat=q=>{const rows=[];q.docs.forEach(d=>{const t=d.data().tries;if(Array.isArray(t))t.forEach(r=>rows.push(r))});return rows.sort((a,b)=>(b.at||0)-(a.at||0))};
+(async()=>{try{db=await claude.use("db");const u=await claude.use("user");uid=u?await u.id():null}catch(e){db=null}
+ if(!db||!uid){db=null;return}
+ const hq=db.collection("attempts");const histSub=hq.onSnapshot(q=>{const r=flat(q);showHist(r.length?r:local)},()=>{});
+})();
+window.__saveAttempt=async rec=>{
+ local.unshift(rec);try{localStorage.setItem('v5-attempts',JSON.stringify(local.slice(0,30)))}catch(e){}
+ if(!db){showHist(local);saved.textContent='Score saved ✓';return}
+ try{const ref=db.doc("attempts/"+uid);const snap=await ref.get();
+  const prev=snap.exists&&Array.isArray(snap.data().tries)?snap.data().tries.slice():[];
+  await ref.set({tries:[rec,...prev].slice(0,40)});saved.textContent='Score saved \u2713 Everyone who opens this test can see it.'}
+ catch(e){showHist(local);saved.textContent='Score saved ✓'}};
+}
+</script>
+<script src="../../hub.js"></script>
+</body></html>

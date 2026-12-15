@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic 5: Long Division Practice Test</title>
+
+<meta name="claude:search" content="An interactive fourth-grade math practice test on dividing by 1-digit numbers: mental math with zeros, estimating quotients with compatible numbers, remainders and what they mean in word problems, partial quotients, and step-by-step long division with 3- and 4-digit dividends on an on-screen number pad. Includes a Words to know section with labeled diagrams of dividend, divisor, quotient and remainder and a step-by-step long division example, then checks answers for a score, shows where each long division went wrong, and keeps a shared list of past tries.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#f0f4f9;--ink:#1f1f1f;--mut:#444746;--acc:#0b57d0;--onacc:#fff;--pc:#d3e3fd;--onpc:#041e49;--line:#c4c7c5;--out:#747775;--ok:#146c2e;--bad:#b3261e;--okc:#c4eed0;--badc:#f9dedc;
+  --dvd:#a1470f;--dvs:#6f43c0;--quo:#0b57d0;--rem:#00696b;--new:#fdf0c8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--mut:#c4c7c5;--acc:#a8c7fa;--onacc:#062e6f;--pc:#0842a0;--onpc:#d3e3fd;--line:#444746;--out:#8e918f;--ok:#6dd58c;--bad:#f2b8b5;--okc:#0f5223;--badc:#8c1d18;
+  --dvd:#ffb68a;--dvs:#d0bcff;--quo:#a8c7fa;--rem:#4fd8eb;--new:#4a4226}}
+:root[data-mode=light]{color-scheme:light;--bg:#fff;--card:#f0f4f9;--ink:#1f1f1f;--mut:#444746;--acc:#0b57d0;--onacc:#fff;--pc:#d3e3fd;--onpc:#041e49;--line:#c4c7c5;--out:#747775;--ok:#146c2e;--bad:#b3261e;--okc:#c4eed0;--badc:#f9dedc;
+  --dvd:#a1470f;--dvs:#6f43c0;--quo:#0b57d0;--rem:#00696b;--new:#fdf0c8}
+:root[data-mode=dark]{color-scheme:dark;--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--mut:#c4c7c5;--acc:#a8c7fa;--onacc:#062e6f;--pc:#0842a0;--onpc:#d3e3fd;--line:#444746;--out:#8e918f;--ok:#6dd58c;--bad:#f2b8b5;--okc:#0f5223;--badc:#8c1d18;
+  --dvd:#ffb68a;--dvs:#d0bcff;--quo:#a8c7fa;--rem:#4fd8eb;--new:#4a4226}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;overflow-x:clip}
+button{font-family:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 200px}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.hbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border-radius:20px;border:0;background:var(--pc);color:var(--onpc);font-size:14px;font-weight:500;cursor:pointer}
+.hbtn svg{width:20px;height:20px;fill:currentColor}
+.helpl{border:0;background:transparent;color:var(--acc);font:inherit;font-weight:500;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.scrim{position:fixed;inset:0;background:#0005;z-index:40}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--card);z-index:41;overflow-y:auto;overscroll-behavior:contain;transform:translateX(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,0,0,1),visibility 0s .28s;border-radius:28px 0 0 28px;box-shadow:0 8px 32px #0004;padding:0 20px calc(28px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,0,0,1)}
+@media(max-width:599px){.sheet{border-radius:0}}
+.shead{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px}
+.shead h2{margin:0;font-size:22px}
+.xbtn{width:48px;height:48px;margin-right:-8px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}.xbtn:hover{background:var(--bg)}.xbtn svg{width:24px;height:24px;fill:currentColor}
+.stabs{position:sticky;top:68px;z-index:2;background:var(--card);display:flex;border-bottom:1px solid var(--line);margin:0 -20px 8px;padding:0 20px}
+.stabs button{flex:1;min-height:48px;border:0;background:transparent;color:var(--mut);font-size:15px;font-weight:500;cursor:pointer;border-bottom:3px solid transparent}
+.stabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+body.sheeton{overflow:hidden}
+
+#mode{width:48px;height:48px;padding:0;border-radius:50%;border:0;background:transparent;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}#mode:hover{background:var(--card)}#mode svg{width:24px;height:24px;fill:currentColor}
+
+.eyebrow{margin:8px 0 0;font-size:14px;font-weight:500;color:var(--acc)}
+.eyebrow+h1{margin-top:2px}
+h1{font-size:clamp(28px,6vw,36px);line-height:1.2;margin:8px 0 12px;font-weight:400;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 20px;line-height:1.6}
+h2{font-size:22px;font-weight:400;margin:44px 0 6px}
+h3{font-size:18px;font-weight:500;margin:28px 0 8px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 8px;line-height:1.55}
+.q{border-bottom:1px solid var(--line);padding:40px 0}
+.qt{font-size:18px;line-height:1.5}
+.q .n{color:var(--mut);margin-right:4px}
+.q.ok .n{color:var(--ok)}.q.bad .n{color:var(--bad)}
+.big{font-size:clamp(28px,7.5vw,38px);font-weight:500;text-align:center;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.blank{display:inline-block;width:1.6em;border-bottom:3px solid var(--out);margin:0 .12em;height:.85em;vertical-align:-.05em}
+.ansrow{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.unit{font-size:18px;color:var(--mut)}
+/* answer boxes (typed with the number pad) */
+.fld{display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;color:var(--ink);background:var(--card);border-bottom:2px solid var(--out);border-radius:4px 4px 0 0;padding:0 12px;min-height:52px;min-width:6.5em;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.fld.sm{min-width:3.2em}
+.fld:empty::before{content:"?";color:var(--mut);font-weight:400}
+.fld.act{border-bottom-color:var(--acc);background:var(--pc)}
+.fld.off{cursor:default}
+.fld:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.size{display:flex;gap:0;margin:28px 0 0;border:1px solid var(--out);border-radius:20px;width:max-content;overflow:hidden}
+.size button{min-height:40px;padding:0 18px;border:0;background:transparent;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.size button+button{border-left:1px solid var(--out)}
+.size button.on{background:var(--pc);color:var(--onpc)}
+.size button.on::before{content:"✓ "}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips button{min-height:48px;min-width:64px;padding:0 18px;border-radius:8px;border:1px solid var(--out);background:transparent;color:var(--ink);font-size:18px;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums}
+.chips button.on{background:var(--pc);color:var(--onpc);border-color:var(--pc)}
+.chips button.on::before{content:"✓ ";font-size:14px}
+.chips button:disabled{cursor:default}
+.fb{margin-top:14px;font-size:15px;display:none;line-height:1.55}
+.q.ok .fb,.q.bad .fb{display:block}.q.ok .fb{color:var(--ok)}.q.bad .fb{color:var(--bad)}
+.fb .why{display:block;color:var(--ink);margin-top:4px}
+.fb .stepmsg{display:block;margin-top:6px;padding:10px 12px;border-radius:8px;background:var(--badc);color:var(--ink)}
+.fb ol{margin:6px 0 0;padding-left:22px;color:var(--ink)}.fb li{margin:2px 0}
+/* long division house */
+.ldw{display:flex;justify-content:center;margin:18px 0 4px;overflow-x:auto}
+.ld{--cw:42px;display:grid;grid-auto-rows:46px;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;align-items:center;row-gap:4px}
+.ld>.c{display:flex;align-items:center;justify-content:center;height:100%}
+.ld .dv{justify-content:flex-end;padding-right:10px;color:var(--dvs)}
+.ld .dd{border-top:3px solid var(--ink);color:var(--dvd)}
+.ld .dd.first{border-left:3px solid var(--ink);border-top-left-radius:14px}
+.ld .sign{color:var(--mut);justify-content:flex-end;padding-right:4px;font-size:22px}
+.ld .fld.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);min-width:0;padding:0;height:100%;min-height:0;border-radius:6px 6px 0 0;border-bottom-width:2px}
+.ld .fld.cells:empty::before{content:none}
+.ld .fld.cells i{font-style:normal;display:flex;align-items:center;justify-content:center}
+.ld .fld.prod{border-bottom:3px solid var(--ink)}
+.ld .fld.quo{background:var(--pc);border-bottom-color:var(--acc);color:var(--quo)}
+.ld .fld.quo.act{outline:2px solid var(--acc)}
+.ld .rbox{display:flex;align-items:center;gap:6px;padding-left:10px;font-size:20px;color:var(--rem);white-space:nowrap}
+.ld .rbox .fld{min-width:2.4em;min-height:42px;font-size:22px;padding:0 6px}
+.fld.ok{background:var(--okc)!important;border-bottom-color:var(--ok)!important}
+.fld.bad{background:var(--badc)!important;border-bottom-color:var(--bad)!important}
+.ldhint{text-align:center;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:13px;color:var(--mut)}
+.ldhint b{font-weight:500;color:var(--ink)}
+/* words to know */
+.lbody{padding:0 0 20px}
+.lbody h3:first-child{margin-top:4px}
+.pstage{position:relative;height:250px;overflow:hidden}
+.pin{position:absolute;left:50%;top:0;width:320px;height:250px;transform-origin:top center;transform:translateX(-50%) scale(var(--sc,1))}
+.pin .e{position:absolute;transform:translate(-50%,-50%) scale(var(--k,1));font-size:32px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;transition:left .9s cubic-bezier(.3,0,.2,1),top .9s cubic-bezier(.3,0,.2,1),opacity .4s,transform .4s,font-size .9s}
+.pin .e.lab{font-size:14px;font-weight:500}
+.pin .e.dim{opacity:.25}.pin .e.gone{opacity:0}.pin .e.pop{--k:1.25}
+.pin svg{position:absolute;left:0;top:0;width:320px;height:250px;overflow:visible}
+.pin path{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset .8s ease .5s}
+.pin path.on{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.pin .e,.pin path{transition:none}}
+.cDvd{color:var(--dvd)}.cDvs{color:var(--dvs)}.cQuo{color:var(--quo)}.cRem{color:var(--rem)}
+.bg{background:var(--bg);border-radius:16px;padding:16px 12px;margin:10px 0}
+.terms{margin:0;display:grid;gap:12px}
+.terms div{display:grid;grid-template-columns:8.5em 1fr;gap:12px;font-size:15px;line-height:1.5}
+.terms dt{font-weight:500}.terms dd{margin:0;color:var(--mut)}
+.terms dd b{color:var(--ink);font-weight:500}
+@media(max-width:520px){.terms div{grid-template-columns:1fr;gap:0}}
+.cubes{display:grid;gap:8px;margin:10px 0}
+.cubes div{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:12px;padding:8px 12px;border:2px solid transparent;transition:background .2s,border-color .2s}
+.cubes b{font-size:26px;font-weight:700;color:var(--acc);width:1.2em;text-align:center}
+.cubes span{font-size:16px}
+.cubes div.on{border-color:var(--acc);background:var(--pc);color:var(--onpc)}
+.wp{font-size:20px;line-height:2.1;margin:4px 6px 8px}
+.wp .n,.wp .kw{position:relative;padding:0 3px}
+.wp .n::after,.wp .kw::after{content:"";position:absolute;inset:-2px -1px;border:2.5px solid var(--acc);border-radius:999px;clip-path:inset(0 100% 0 0);transition:clip-path .7s ease;pointer-events:none}
+.wp .kw::after{border-color:var(--dvs);border-radius:5px}
+.wp .n.on::after,.wp .kw.on::after{clip-path:inset(0 0 0 0)}
+.wp .n.d2::after,.wp .kw.d2::after{transition-delay:.45s}
+.wp .qq{background:linear-gradient(var(--dvd),var(--dvd)) no-repeat 0 100%/0% 3px;padding-bottom:3px;transition:background-size 1.1s ease}
+.wp .qq.on{background-size:100% 3px}
+.wwork>*{animation:rise .5s both}.wwork>*:nth-child(2){animation-delay:.35s}.wwork>*:nth-child(3){animation-delay:.9s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.cubes div.on b{animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.wp .n::after,.wp .kw::after,.wp .qq{transition:none}.wwork>*,.cubes div.on b{animation:none}}
+.wwork{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;text-align:center}
+.wwork small{font-size:14px;color:var(--mut);font-weight:400}
+.kwl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kwl span{background:var(--bg);border-radius:8px;padding:6px 12px;font-size:15px;font-weight:500}
+.rrule{display:grid;gap:8px}
+.rrule div{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:2px;font-size:15px}
+.rrule em{font-style:normal;color:var(--mut);font-size:14px}
+.hint a{color:var(--acc)}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.steps4 div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;color:var(--mut);line-height:1.3;border:2px solid transparent}
+.steps4 div b{display:block;font-size:17px;color:var(--ink);font-weight:500}
+.steps4 div.on{border-color:var(--acc);background:var(--pc);color:var(--onpc)}.steps4 div.on b{color:var(--onpc)}
+.demo .ld{--cw:40px}
+.demo .ld .s{display:flex;align-items:center;justify-content:center;height:100%;transition:opacity .25s}
+.demo .ld .s.hide{opacity:0}
+.demo .ld .s.new{background:var(--new);border-radius:6px}
+.demo .ld .s.ul{border-bottom:3px solid var(--ink)}
+.demo .ld .s.cq{color:var(--quo)}
+.cap{min-height:3.2em;text-align:center;font-size:16px;margin:10px 0 12px}
+.dbtns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+/* bottom bar, dialog, history (test layout) */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:20px 20px calc(18px + env(safe-area-inset-bottom));z-index:5}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 24px;border-radius:22px;border:0;font-size:14px;font-weight:500;cursor:pointer;background:var(--acc);color:var(--onacc)}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--out)}
+.btn:disabled{opacity:.38;cursor:default}
+#score{font-size:16px;flex:1}
+#score .pct{font-size:28px}
+.tab{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:transparent;color:var(--acc);font-size:14px;font-weight:500;cursor:pointer}
+.tab:hover,.tab.on{background:var(--pc);color:var(--onpc)}
+.hist ol{list-style:none;padding:0;margin:0}
+.hist li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap;align-items:flex-start}
+.hist li:first-child{border-top:0}.hist .s{font-weight:500;color:var(--acc);min-width:4.5em}.hist .t{color:var(--mut);flex:1;text-align:right;white-space:nowrap}
+.hist details,.hist .row1{flex:1}.hist summary{display:flex;gap:16px;cursor:pointer;list-style:none;min-height:28px;align-items:center}.hist summary::-webkit-details-marker{display:none}
+.hist summary::after{content:"Tap to see";margin-left:auto;font-size:12px;color:var(--acc)}.hist details[open] summary::after{content:"Hide"}.hist .row1{display:flex;gap:16px}
+.miss{color:var(--bad);font-size:14px;padding:6px 0 2px}
+.rm{border:0;background:transparent;color:var(--mut);width:40px;height:40px;margin:-10px -8px -10px 0;border-radius:50%;cursor:pointer;font-size:14px}.rm:hover{background:var(--card);color:var(--bad)}
+.bar .hist{max-height:min(50vh,420px);overflow:auto;margin:-20px -20px 16px;padding:18px 20px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.hin{max-width:720px;margin:0 auto}.bar .hist h2{margin:0 0 4px;font-size:18px}
+#saved{font-size:12px;color:var(--mut);width:100%}
+.dlg{position:fixed;inset:0;z-index:60;background:#0006;display:flex;align-items:center;justify-content:center;padding:20px}.dlg[hidden]{display:none}
+.dbox{background:var(--bg);color:var(--ink);border-radius:28px;padding:24px;max-width:400px;width:100%;box-shadow:0 8px 24px #0005}
+.dbox h2{margin:0 0 12px;font-size:24px}.dbox p{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.5}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.dl:empty{display:none}
+.dl button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--out);background:transparent;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}.dl button:hover{background:var(--pc);color:var(--onpc)}
+.dact{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
+.flash{background:var(--pc)!important;border-radius:8px;transition:background .3s}
+.seew{border:0;background:transparent;color:var(--acc);font-size:14px;font-weight:500;cursor:pointer;padding:8px 6px;text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){.chips button{transition:background .2s}}
+.pad{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;width:min(380px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.12);border-radius:28px;padding:16px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .22s ease,visibility 0s .22s;touch-action:manipulation}
+.pad.on{transform:translate(-50%,0);visibility:visible;transition:transform .22s ease}
+.pad .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{height:60px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font-size:28px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.pad button:active{background:var(--pc);color:var(--onpc)}
+.pad .k-del svg{width:28px;height:28px;fill:currentColor}
+.pad .k-go{background:var(--acc);color:var(--onacc);font-size:19px}
+.pad .k-go:active{background:var(--acc);color:var(--onacc);opacity:.85}
+body.padon .wrap{padding-bottom:460px}
+.bar:not(.end):not(.hopen) .in>button,.bar:not(.end):not(.hopen) #saved{display:none}
+.bar:not(.end):not(.hopen) #score{text-align:center}
+@media(max-width:599px){.pad{left:0;bottom:0;width:100%;border:0;border-top:1px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:20px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px))}.pad.on{transform:none}}
+@media(max-width:380px){.ld{--cw:38px;font-size:24px}}
+</style></head><body>
+<div class="wrap">
+<div class="top"><button class="hbtn" id="helpbtn" type="button" data-help="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>Help</button><button id="mode" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
+<p class="eyebrow">Topic 5</p>
+<h1>Long Division Practice Test</h1>
+<p class="sub">Dividing by 1-digit numbers. Take your time and check your work.</p>
+
+
+
+<div class="size" id="size" role="group" aria-label="Test length"><button type="button" data-n="20">20 questions</button><button type="button" data-n="5">Quick 5</button></div>
+<div id="test"></div>
+</div>
+<div class="bar"><div class="hist" id="hist" hidden><div class="hin"><h2>Past tries</h2><p class="hint" id="hnone">No scores yet.</p><ol id="hlist"></ol></div></div>
+<div class="in"><div id="score">0 of 20 answered</div><button class="tab" id="htab" type="button" aria-expanded="false">Past tries</button><button class="btn" id="check" type="button">Check answers</button><button class="btn alt" id="reset" type="button" hidden>Try again</button><button class="btn" id="fresh" type="button" hidden>New questions</button><div id="saved"></div></div></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" aria-hidden="true" aria-label="Help">
+<div class="shead"><h2>Help</h2><button class="xbtn" id="sclose" type="button" aria-label="Close help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+<div class="stabs" role="tablist"><button type="button" role="tab" data-tab="w">Words to know</button><button type="button" role="tab" data-tab="p">Word problems</button></div>
+<div class="spanel" id="tab-w">
+<h3>The parts of a division problem</h3>
+<div class="bg">
+<div class="pstage" id="pst"><div class="pin" id="pin"></div></div>
+<p class="cap" id="pcap" aria-live="polite"></p>
+<div class="dbtns"><button class="btn" id="pplay" type="button">Play</button></div>
+</div>
+<dl class="terms">
+ <div><dt class="cDvd">Dividend</dt><dd>The number you are dividing up. <b>The total.</b> It goes inside the long division "house."</dd></div>
+ <div><dt class="cDvs">Divisor</dt><dd>The number you divide by: <b>how many groups</b>, or <b>how many in each group</b>. It goes outside the house.</dd></div>
+ <div><dt class="cQuo">Quotient</dt><dd><b>The answer</b> to a division problem. It goes on the roof of the house.</dd></div>
+ <div><dt class="cRem">Remainder</dt><dd>What is <b>left over</b> when things can't be shared equally. Written with an R. It must be <b>smaller than the divisor</b>, or you could have made one more group.</dd></div>
+ <div><dt>Estimate</dt><dd>A close answer you can find in your head, to see if your real answer makes sense.</dd></div>
+ <div><dt>Compatible numbers</dt><dd>Numbers that are easy to divide in your head. To estimate <b>283 ÷ 7</b>, change 283 to <b>280</b>, because 28 ÷ 7 = 4. So 280 ÷ 7 = 40.</dd></div>
+ <div><dt>Partial quotients</dt><dd>Divide in easy chunks, then add the chunks. 156 ÷ 4: 4 × <b>30</b> = 120, 156 − 120 = 36. 4 × <b>9</b> = 36. So 30 + 9 = <b>39</b>.</dd></div>
+ <div><dt>Check your answer</dt><dd><b>quotient × divisor + remainder = dividend.</b> 214 × 4 = 856, and 856 + 1 = 857 ✓</dd></div>
+</dl>
+<h3>Long division, step by step</h3>
+<p class="hint">Do these 4 steps again and again until there are no more digits to bring down. <b>D</b>oes <b>M</b>cDonald's <b>S</b>erve <b>B</b>urgers?</p>
+<div class="steps4" id="s4"><div data-s="0"><b>Divide</b>How many fit?</div><div data-s="1"><b>Multiply</b>Answer × divisor</div><div data-s="2"><b>Subtract</b>Find what's left</div><div data-s="3"><b>Bring down</b>The next digit</div></div>
+<div class="bg demo"><div class="ldw" id="demo"></div><p class="cap" id="cap" aria-live="polite"></p>
+<div class="dbtns"><button class="btn alt" id="dback" type="button">Back</button><button class="btn" id="dnext" type="button">Next step</button><button class="tab" id="dnew" type="button">New example</button></div></div>
+</div>
+<div class="spanel" id="tab-p" hidden>
+<h3>Remember CUBES</h3>
+<p class="hint">Say it every time, in order. It works for any word problem.</p>
+<div class="cubes" id="cubes">
+ <div data-s="1"><b>C</b><span>Circle the numbers</span></div>
+ <div data-s="2"><b>U</b><span>Underline the question</span></div>
+ <div data-s="3"><b>B</b><span>Box the key words</span></div>
+ <div data-s="4"><b>E</b><span>Evaluate: pick ÷ × + or −</span></div>
+ <div data-s="5"><b>S</b><span>Solve and check</span></div>
+</div>
+<h3>Watch it work</h3>
+<div class="bg">
+<p class="wp" id="wp"><span class="n">58</span> kids are going on a field trip. <span class="kw">Each</span> van holds <span class="n d2">8</span> kids. <span class="qq">How many vans do they <span class="kw d2">need</span>?</span></p>
+<div class="wwork" id="wwork"></div>
+<p class="cap" id="wcap" aria-live="polite"></p>
+<div class="dbtns"><button class="tab" id="wback" type="button">Back</button><button class="btn" id="wplay" type="button">Play</button><button class="tab" id="wnext" type="button">Next</button></div>
+</div>
+<h3>Is it division?</h3>
+<p class="hint">Ask: do I know the <b>total</b>? If the problem gives the total and asks about each group, or how many groups, it's <b>÷</b>. If it gives the groups and asks for the total, it's <b>×</b>.</p>
+<div class="kwl">
+ <span>each</span><span>per</span><span>share equally</span><span>split</span><span>divide among</span><span>equal groups</span><span>how many groups</span><span>in each row</span><span>how many bags / boxes / vans</span>
+</div>
+<h3>What do I do with the remainder?</h3>
+<div class="rrule">
+ <div><b>"How many are left over?"</b><span>The answer is the <b class="cRem">remainder</b>.</span><em>75 ÷ 8 = 9 R 3 → <b>3</b> left over</em></div>
+ <div><b>"How many can she fill?" / "full"</b><span>Use just the <b class="cQuo">quotient</b>. Drop the remainder.</span><em>75 ÷ 8 = 9 R 3 → <b>9</b> full bags</em></div>
+ <div><b>"How many are needed?" / "so everyone fits"</b><span><b>Round up:</b> quotient + 1.</span><em>58 ÷ 8 = 7 R 2 → <b>8</b> vans</em></div>
+</div>
+<h3>Before you're done</h3>
+<p class="hint">Read the question one more time. Does your answer make sense? Did you write the label, like <b>vans</b> or <b>cookies</b>?</p>
+</div>
+</aside>
+<div class="dlg" id="dlg" hidden><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p id="dm"></p><div class="dl" id="dl"></div><div class="dact"><button class="btn alt" id="dno" type="button"></button><button class="btn" id="dok" type="button"></button></div></div></div>
+<div class="pad" id="pad" aria-hidden="true"><div class="g"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="k-del" data-k="del" aria-label="Delete"><svg viewBox="0 0 24 24"><path d="M22 3H7c-.7 0-1.2.3-1.6.9L0 12l5.4 8.1c.4.5.9.9 1.6.9h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.6L17.6 17 14 13.4 10.4 17 9 15.6 12.6 12 9 8.4 10.4 7 14 10.6 17.6 7 19 8.4 15.4 12 19 15.6z"/></svg></button><button type="button" data-k="0">0</button><button type="button" class="k-go" data-k="go">Next</button></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=n=>Number(n).toLocaleString('en-US');
+const names=['Max','Maya','Leo','Ava','Sam','Kai','Noah','Mia','Ben','Lily'];
+const uniq=(c,list,k=4)=>{const s=[String(c)];for(const x of list){const v=String(x);if(!s.includes(v)&&s.length<k&&!/^-|NaN/.test(v))s.push(v)}return s};
+
+/* long division math */
+function ldSteps(N,d){
+  const dig=String(N).split('').map(Number),n=dig.length;
+  // start at the first column where the number so far is at least the divisor
+  let cur=0;let p0=0;for(;p0<n;p0++){cur=cur*10+dig[p0];if(cur>=d)break}
+  const st=[];for(let p=p0;p<n;p++){const q=Math.floor(cur/d),prod=q*d,rem=cur-prod,last=p===n-1,next=last?rem:rem*10+dig[p+1];
+    st.push({p,cur,q,prod,rem,next,last,L:String(cur).length,bd:last?null:dig[p+1]});cur=next}
+  return {dig,n,p0,st,Q:Math.floor(N/d),r:N%d};
+}
+function ldWhy(N,d){
+  const {dig,p0,st,Q,r}=ldSteps(N,d),out=[];
+  if(p0>0)out.push(`${d} is bigger than ${dig.slice(0,p0).join('')}, so start with the first ${p0+1} digits: ${st[0].cur}.`);
+  st.forEach(s=>out.push(`${s.cur} ÷ ${d} = ${s.q}. Multiply: ${s.q} × ${d} = ${s.prod}. Subtract: ${s.cur} − ${s.prod} = ${s.rem}.${s.last?'':` Bring down the ${s.bd} to make ${s.next}.`}`));
+  out.push(`So ${f(N)} ÷ ${d} = ${f(Q)}${r?` R ${r}`:''}. Check: ${f(Q)} × ${d}${r?` + ${r}`:''} = ${f(N)}.`);
+  return '<ol>'+out.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+}
+/* the house: mode 'test' (answer boxes) */
+const G=p=>p+2; // grid column for dividend digit p (column 1 is the divisor)
+function ldGrid(i,N,d){
+  const {dig,n,p0,st}=ldSteps(N,d);let h=`<div class="ld" style="grid-template-columns:var(--cw) repeat(${n},var(--cw)) auto">`;
+  h+=`<span class="fld cells quo" data-k="${i}" data-n="${n-p0}" data-al="l" data-max="${n-p0}" role="textbox" tabindex="0" aria-label="Quotient" style="--n:${n-p0};grid-row:1;grid-column:${G(p0)}/${G(n-1)+1}"></span>`;
+  h+=`<span class="c rbox" style="grid-row:1;grid-column:${G(n-1)+1}">R <span class="fld" data-k="${i}r" data-max="1" role="textbox" tabindex="0" aria-label="Remainder"></span></span>`;
+  h+=`<span class="c dv" style="grid-row:2;grid-column:1">${d}</span>`+dig.map((x,p)=>`<span class="c dd${p===0?' first':''}" style="grid-row:2;grid-column:${G(p)}">${x}</span>`).join('');
+  st.forEach((s,k)=>{const r1=3+2*k,r2=4+2*k,a=G(s.p)-s.L+1;
+    h+=`<span class="c sign" style="grid-row:${r1};grid-column:${a-1}">−</span>`;
+    h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
+    const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
+    h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
+  return `<div class="ldw">${h}</div></div><div class="ldhint"><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span></div>`;
+}
+
+/* question makers: plain data so a test can be saved and restored */
+const Gen={
+zeros(){const d=R(3,9),q=R(2,9),s=pick([10,100]),N=d*q*s,z=s===10?1:2;
+  return {q:'Use a basic fact to divide.',vis:`<div class="big">${f(N)} ÷ ${d}</div>`,kind:'num',ans:q*s,why:`Basic fact: ${d*q} ÷ ${d} = ${q}. ${f(N)} is ${d*q} with ${z} more zero${z>1?'s':''}, so the quotient gets ${z} more zero${z>1?'s':''}: ${f(q*s)}.`}},
+missDiv(){const d=R(3,9),q=R(2,9)*100,N=d*q;
+  return {q:'What number goes in the blank?',vis:`<div class="big">${f(N)} ÷ <span class="blank"></span> = ${q}</div>`,kind:'num',ans:d,why:`Think multiplication: ? × ${q} = ${f(N)}. Cover the zeros: ? × ${q/100} = ${N/100}. ${d} × ${q/100} = ${N/100}, so the blank is ${d}.`}},
+est(){let d,m,N;do{d=R(3,9);m=R(2,9);const c=d*m*10;N=c+pick([-4,-3,-2,-1,1,2,3,4])}while(N<100||N>999||d*m*10>999);
+  const c=d*m*10,ans=m*10;
+  return {q:`Which is the <b>best estimate</b> for ${N} ÷ ${d}?`,kind:'choice',choices:shuf(uniq(ans,[m,m*100,(m+1)*10,(m-1)*10])),ans,why:`Find a compatible number close to ${N} that ${d} divides easily: ${c}, because ${d*m} ÷ ${d} = ${m}. So ${c} ÷ ${d} = ${ans}.`}},
+between(){let d,h,Q,N;do{d=R(3,9);h=R(1,8);Q=h*100+R(20,80);N=Q*d+R(0,d-1)}while(N<1000||N>9999);
+  const lo=h*100,ch=[[lo-100,lo],[lo,lo+100],[lo+100,lo+200],[lo+200,lo+300]].filter(x=>x[0]>=0).slice(0,4).map(x=>`${x[0]} and ${x[1]}`);
+  return {q:`The quotient of ${f(N)} ÷ ${d} is between which two numbers?`,kind:'choice',choices:ch,ans:`${lo} and ${lo+100}`,why:`${d} × ${lo} = ${f(d*lo)} and ${d} × ${lo+100} = ${f(d*(lo+100))}. ${f(N)} is between them, so the quotient is between ${lo} and ${lo+100}.`}},
+qr(){let d,q,r,N;do{d=R(3,9);r=R(1,d-1);q=R(4,12);N=q*d+r}while(N>99||N<20);
+  return {q:'Divide. Write the quotient and the remainder.',vis:`<div class="big">${N} ÷ ${d}</div>`,kind:'qr',ans:q,rans:r,why:`Count by ${d}s without going over ${N}: ${d} × ${q} = ${q*d}. ${N} − ${q*d} = ${r} left over. So ${N} ÷ ${d} = ${q} R ${r}.`}},
+up(){let k,P;do{k=R(4,8);P=R(25,70)}while(P%k===0);const q=Math.floor(P/k),r=P%k,who=pick([['kids are going on a field trip','van','vans','kids'],['people are going to a party','table','tables','people'],['books need to go on shelves','shelf','shelves','books']]);
+  return {q:`${P} ${who[0]}. Each ${who[1]} holds ${k} ${who[3]}. How many ${who[2]} are needed?`,kind:'num',unit:who[2],ans:q+1,why:`${P} ÷ ${k} = ${q} R ${r}. ${q} ${who[2]} hold ${q*k} ${who[3]}, but ${r} ${who[3]} are still left, so you need one more: ${q+1} ${who[2]}. When everything has to fit, round <b>up</b>.`}},
+left(){let d,N;do{d=R(3,9);N=R(30,99)}while(N%d===0);const q=Math.floor(N/d),r=N%d,p=pick(names),it=pick(['stickers','cards','marbles','beads']);
+  if(Math.random()<.5)return {q:`${p} has ${N} ${it}. ${p} puts ${d} ${it} in each bag. How many bags can ${p} <b>fill</b>?`,kind:'num',unit:'bags',ans:q,why:`${N} ÷ ${d} = ${q} R ${r}. Only ${q} bags are full. The ${r} left over can't fill a bag, so the answer is just the quotient: ${q}.`};
+  return {q:`${p} shares ${N} ${it} equally among ${d} friends. How many ${it} are <b>left over</b>?`,kind:'num',unit:it,ans:r,why:`${N} ÷ ${d} = ${q} R ${r}. Each friend gets ${q}, and ${r} ${it} are left over. The question asks for the remainder: ${r}.`}},
+pq(){let d,t,o;do{d=R(3,9);t=R(2,4);o=R(2,9)}while(d*(t*10+o)>999||d*(t*10+o)<100);const q=t*10+o,N=d*q;
+  return {q:`Ben used partial quotients to find ${N} ÷ ${d}. Which two partial quotients could he add to get the answer?`,kind:'choice',choices:shuf(uniq(`${t*10} and ${o}`,[`${t} and ${o}`,`${t*10} and ${o*10}`,`${t*10} and ${o+1}`,`${(t+1)*10} and ${o}`])),ans:`${t*10} and ${o}`,why:`${d} × ${t*10} = ${d*t*10}. ${N} − ${d*t*10} = ${d*o}. ${d} × ${o} = ${d*o}. So ${t*10} + ${o} = ${q}.`}},
+pqLeft(){let d,N;do{d=R(3,9);N=R(150,999)}while(Math.floor(N/d)<20);const t=Math.floor(Math.floor(N/d)/10)*10,P=d*t;
+  return {q:`To find ${N} ÷ ${d}, Ava starts with ${d} × ${t} = ${P}. How much is <b>left to divide</b> after that?`,kind:'num',ans:N-P,why:`Subtract the part she already divided: ${N} − ${P} = ${N-P}. Then she keeps going: ${N-P} ÷ ${d} = ${Math.floor((N-P)/d)}${(N-P)%d?` R ${(N-P)%d}`:''}.`}},
+ld(v){let d,N,s,ok;const t=Date.now();do{
+    const four=v==='e'||v==='f';d=v==='a'?R(2,5):v==='g'?R(6,9):R(3,9);N=four?R(1000,9999):R(100,999);s=ldSteps(N,d);const qs=String(s.Q);
+    ok=(v==='a'?Math.floor(N/100)>=d&&s.r===0:v==='b'?Math.floor(N/100)<d&&s.r===0:v==='c'?s.r>0&&Math.floor(N/100)>=d:v==='d'?/0/.test(qs.slice(1))&&qs.length===3:v==='e'?s.r===0&&qs.length>=3:v==='f'?s.r>0&&qs.length>=3:Math.floor(N/100)<d&&s.r>0)&&!/0/.test(String(N).slice(-1)+'x')}while(!ok&&Date.now()-t<200);
+  return {q:'Use long division.',kind:'ld',N,d,ans:s.Q,rans:s.r}},
+eggs(){const per=pick([6,8,4]),Q=R(150,320),N=per*Q,it=pick([['A farm packs','eggs','cartons'],['A store packs','apples','bags'],['A factory packs','crayons','boxes']]);
+  return {q:`${it[0]} ${f(N)} ${it[1]} into ${it[2]} of ${per}. How many ${it[2]} does it fill?`,kind:'num',unit:it[2],ans:Q,why:`Divide the total by the number in each: ${f(N)} ÷ ${per} = ${Q}.`+ldWhy(N,per)}},
+multi(){let b,fr,m,k;do{b=R(3,5);fr=R(3,8);m=R(10,60);k=fr*m}while(k<100||k>250||fr===b);const p=pick(names);
+  return {q:`${p} has ${b} boxes of beads. Each box has ${k} beads. ${p} shares all the beads equally among ${fr} friends. How many beads does each friend get?`,kind:'num',unit:'beads',ans:b*m,why:`Step 1, find the total: ${b} × ${k} = ${f(b*k)} beads. Step 2, share it: ${f(b*k)} ÷ ${fr} = ${b*m}.`}},
+checkIt(){let d,q,r,N;do{d=R(3,9);q=R(21,99);r=R(1,d-1);N=q*d+r}while(N>999);
+  const c=`${q} × ${d} + ${r}`;
+  return {q:`Max found ${N} ÷ ${d} = ${q} R ${r}. Which can he use to <b>check</b> his answer?`,kind:'choice',choices:shuf(uniq(c,[`${q} × ${r} + ${d}`,`${q} + ${d} + ${r}`,`${N} × ${d} + ${r}`,`${q} × ${d} − ${r}`])),ans:c,why:`quotient × divisor + remainder = dividend. ${q} × ${d} = ${q*d}, and ${q*d} + ${r} = ${N} ✓`}},
+pages(){const d=pick([4,5,6,7,8,9]),q=R(21,99),P=d*q,it=pick([['reads','pages','days'],['runs','laps','weeks'],['saves','dollars','months']]);const p=pick(names);
+  return {q:`${p} ${it[0]} ${P} ${it[1]} in ${d} ${it[2]}, the same amount each time. How many ${it[1]} is that each ${it[2].slice(0,-1)}?`,kind:'num',unit:it[1],ans:q,why:`Share the total equally: ${P} ÷ ${d} = ${q}.`+ldWhy(P,d)}}
+};
+const PARTS=[
+ ['Part A: Mental math & estimating','Use basic facts and zeros. Tap a box to type with the number pad.',[['zeros'],['missDiv'],['est'],['between']],true],
+ ['Part B: Remainders','Read carefully: does the question want the quotient, the remainder, or one more?',[['qr'],['up'],['left']],true],
+ ['Part C: Partial quotients','',[['pq'],['pqLeft']],true],
+ ['Part D: Long division','Divide, Multiply, Subtract, Bring down. Put 0 in the R box if nothing is left over (or leave it empty). <button type="button" class="helpl" data-help="w">Long division help</button>',[['ld','a'],['ld','b'],['ld','c'],['ld','d'],['ld','g'],['ld','e'],['ld','f']],false],
+ ['Part E: Word problems','Stuck? Use CUBES. <button type="button" class="helpl" data-help="p">Word problem help</button>',[['eggs'],['multi'],['checkIt'],['pages']],true]];
+const mk=([k,v])=>{const q=Gen[k](v);q.ans=String(q.ans);if(q.rans!=null)q.rans=String(q.rans);return q};
+const LETTERS='ABCDE';
+function makeTest(n){
+  let sel;
+  if(n===5){ // quick 5: 3 long division + 2 from the other parts, all random
+    const ldp=PARTS[3][2],ldPick=shuf(ldp.map((_,i)=>i)).slice(0,3).sort((a,b)=>a-b);
+    const others=shuf(PARTS.flatMap((p,pi)=>pi===3?[]:p[2].map(x=>[pi,x]))).slice(0,2);
+    sel=PARTS.map((p,pi)=>[p,pi===3?ldPick.map(i=>ldp[i]):others.filter(o=>o[0]===pi).map(o=>o[1])]);
+  } else sel=PARTS.map(p=>[p,p[3]?shuf(p[2]):p[2]]);
+  sel=sel.filter(x=>x[1].length);
+  return {qs:sel.flatMap(x=>x[1].map(mk)),parts:sel.map(([p,l],i)=>['Part '+LETTERS[i]+p[0].slice(6),p[1],l.length]),n};
+}
+/* state */
+const PK='t5-prog';
+let SIZE=20;try{SIZE=+localStorage.getItem('t5-size')===5?5:20}catch(e){}
+const fresh_=n=>({...makeTest(n),ans:{},checked:false});
+let S=fresh_(SIZE);
+const total=()=>S.qs.length;
+const save=()=>{try{localStorage.setItem(PK,JSON.stringify(S))}catch(e){}};
+const restore=()=>{try{const d=JSON.parse(localStorage.getItem(PK));if(d&&Array.isArray(d.qs)&&Array.isArray(d.parts)&&d.parts.reduce((a,p)=>a+p[2],0)===d.qs.length&&!d.checked&&Object.values(d.ans).some(v=>v!=='')){S=d;return true}}catch(e){}return false};
+
+function paint(el){const v=S.ans[el.dataset.k]||'';
+  if(el.classList.contains('cells')){const n=+el.dataset.n,s=el.dataset.al==='r'?v.padStart(n):v.padEnd(n);el.innerHTML=s.split('').map(c=>`<i>${c.trim()}</i>`).join('')}
+  else el.textContent=v}
+function render(){
+  let i=0;
+  $('test').innerHTML=S.parts.map(p=>`<h2>${p[0]}</h2>${p[1]?`<p class="hint">${p[1]}</p>`:''}`+[...Array(p[2])].map(()=>{const n=i++,q=S.qs[n],a=S.ans[n]??'';
+    let body='';
+    if(q.kind==='num')body=`<div class="ansrow"><span class="fld" data-k="${n}" data-max="4" role="textbox" tabindex="0" aria-label="Answer to question ${n+1}"></span>${q.unit?`<span class="unit">${q.unit}</span>`:''}</div>`;
+    else if(q.kind==='qr')body=`<div class="ansrow"><span class="fld sm" data-k="${n}" data-max="3" role="textbox" tabindex="0" aria-label="Quotient"></span><span class="unit">R</span><span class="fld sm" data-k="${n}r" data-max="1" role="textbox" tabindex="0" aria-label="Remainder"></span></div>`;
+    else if(q.kind==='ld')body=`<div class="big">${f(q.N)} ÷ ${q.d}</div>`+ldGrid(n,q.N,q.d);
+    else body=`<div class="chips">${q.choices.map(c=>`<button type="button" data-i="${n}" data-v="${c}" class="${a===c?'on':''}">${c}</button>`).join('')}</div>`;
+    return `<div class="q" id="q${n}"><div class="qt"><span class="n">${n+1}.</span>${q.q}</div>${q.vis||''}${body}<div class="fb"></div></div>`}).join('')).join('');
+  document.querySelectorAll('#test .fld').forEach(paint);
+}
+const answered=i=>!!S.ans[i];
+function count(){const n=S.qs.filter((_,i)=>answered(i)).length;if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
+$('test').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b||S.checked)return;const i=b.dataset.i;S.ans[i]=S.ans[i]===b.dataset.v?'':b.dataset.v;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===S.ans[i]));save();count()});
+
+/* number pad */
+const pad=$('pad');let cur=null;
+const flds=()=>[...document.querySelectorAll('#test .fld:not(.off)')];
+const byKey=k=>document.querySelector(`#test .fld[data-k="${k}"]`);
+function padOpen(el){if(!el||el.classList.contains('off'))return;const dock=matchMedia('(max-width:599px)').matches,bh=dock?0:document.querySelector('.bar').offsetHeight;pad.style.bottom=dock?'':(bh+16)+'px';
+  if(cur)cur.classList.remove('act');cur=el;el.classList.add('act');pad.classList.add('on');document.body.classList.add('padon');
+  pad.querySelector('.k-go').textContent=nextOf(el)?'Next':'Done';
+  requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),ph=pad.offsetHeight,lim=innerHeight-ph-(dock?0:bh+16)-24;if(r.bottom>lim||r.top<60)window.scrollBy({top:r.bottom>lim?r.bottom-lim+24:r.top-120,behavior:'smooth'})})}
+function padClose(){if(cur)cur.classList.remove('act');cur=null;pad.classList.remove('on');document.body.classList.remove('padon')}
+/* long division: Next goes quotient → multiply → subtract → quotient … → remainder */
+function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)(p|d)?(\d+)?(r)?$/),i=+m[1],q=S.qs[i];
+  if(q.kind==='ld'){const steps=ldSteps(q.N,q.d).st.length;
+    if(!m[2]&&!m[4]){const done=(S.ans[i]||'').length;const k2=Math.max(0,Math.min(steps-1,done-1));return byKey(`${i}p${k2}`)}
+    if(m[2]==='p')return byKey(`${i}d${m[3]}`);
+    if(m[2]==='d'){const k2=+m[3];if(k2===steps-1)return byKey(`${i}r`);if((S.ans[i]||'').length>k2+1)return byKey(`${i}p${k2+1}`);return byKey(String(i))}
+  }
+  const all=flds(),ix=all.indexOf(el);
+  if(q.kind==='ld'){for(let j=ix+1;j<all.length;j++)if(!all[j].dataset.k.startsWith(i+''))return all[j];return null}
+  return all[ix+1]||null}
+$('test').addEventListener('click',e=>{const t=e.target.closest('.fld');if(t)padOpen(t)});
+$('test').addEventListener('keydown',e=>{const t=e.target.closest('.fld');if(t&&!cur&&(e.key==='Enter'||e.key===' ')){e.preventDefault();padOpen(t)}});
+document.addEventListener('click',e=>{if(cur&&!e.target.closest('#pad')&&!e.target.closest('.fld'))padClose()});
+pad.addEventListener('pointerdown',e=>e.preventDefault());
+pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
+  if(k==='go'){const nx=nextOf(cur);if(nx)padOpen(nx);else padClose();return}
+  let v=S.ans[cur.dataset.k]||'';const mx=+cur.dataset.max||4;v=k==='del'?v.slice(0,-1):(v.length<mx?v+k:v);S.ans[cur.dataset.k]=v;paint(cur);save();count();
+  pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done'});
+document.addEventListener('keydown',e=>{if(!cur)return;if(/^\d$/.test(e.key)){e.preventDefault();pad.querySelector('[data-k="'+e.key+'"]').click()}else if(e.key==='Backspace'){e.preventDefault();pad.querySelector('[data-k="del"]').click()}else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();pad.querySelector('.k-go').click()}else if(e.key==='Escape')padClose()});
+
+/* checking */
+const score=$('score'),check=$('check'),reset=$('reset'),fresh=$('fresh'),saved=$('saved');
+let lastWrong=[];
+const same=(a,b)=>a!==''&&a!=null&&Number(a)===Number(b);
+function lock(on){if(on)padClose();document.querySelectorAll('#test .fld').forEach(x=>x.classList.toggle('off',on));document.querySelectorAll('#test .chips button').forEach(x=>x.disabled=on)}
+function stepMsg(i,q){const {st}=ldSteps(q.N,q.d),qv=S.ans[i]||'';
+  for(let k=0;k<st.length;k++){const s=st[k];
+    if(qv[k]!==undefined&&+qv[k]!==s.q)return `Look at step ${k+1}: how many ${q.d}s fit in ${s.cur}? ${s.q}, because ${s.q} × ${q.d} = ${s.prod}${s.q<9?` and ${s.q+1} × ${q.d} = ${(s.q+1)*q.d} is too big`:''}.`;
+    const pv=S.ans[`${i}p${k}`];if(pv&&+pv!==s.prod)return `Look at step ${k+1}, multiply: ${s.q} × ${q.d} = ${s.prod}.`;
+    const dv=S.ans[`${i}d${k}`];if(dv&&+dv!==s.next)return `Look at step ${k+1}, subtract: ${s.cur} − ${s.prod} = ${s.rem}.${s.last?'':` Then bring down the ${s.bd} to make ${s.next}.`}`}
+  return ''}
+function doCheck(){
+  S.checked=true;let right=0;const wrong=[];
+  S.qs.forEach((q,i)=>{const el=$('q'+i),a=S.ans[i]||'';let ok;
+    if(q.kind==='qr'||q.kind==='ld')ok=same(a,q.ans)&&Number(S.ans[i+'r']||0)===Number(q.rans);
+    else if(q.kind==='num')ok=same(a,q.ans);else ok=a===q.ans;
+    if(ok)right++;else wrong.push(i+1);el.className='q '+(ok?'ok':'bad');const fb=el.querySelector('.fb');
+    let why=q.why||'';
+    if(q.kind==='ld'){why=ldWhy(q.N,q.d);const {st}=ldSteps(q.N,q.d);
+      st.forEach((s,k)=>{[['p',s.prod],['d',s.next]].forEach(([t,v])=>{const x=byKey(`${i}${t}${k}`),u=S.ans[`${i}${t}${k}`];if(x&&u)x.classList.add(+u===v?'ok':'bad')})})}
+    const fq=byKey(String(i)),fr=byKey(i+'r');if(fq){fq.classList.add(same(a,q.ans)?'ok':'bad')}if(fr){fr.classList.add(Number(S.ans[i+'r']||0)===Number(q.rans)?'ok':'bad')}
+    const ansTxt=q.rans!=null?`${f(q.ans)}${q.rans!=='0'?` R ${q.rans}`:''}`:(q.kind==='num'?f(q.ans):q.ans);
+    const sm=!ok&&q.kind==='ld'?stepMsg(i,q):'';
+    fb.innerHTML=ok?`✓ Correct!${q.kind==='ld'?`<span class="why">${why}</span>`:''}`:`✗ The answer is ${ansTxt}${q.unit&&q.kind==='num'?' '+q.unit:''}.${sm?`<span class="stepmsg">${sm}</span>`:''}<span class="why">${why}</span>`});
+  showScore(right,wrong);lock(true);check.hidden=true;reset.hidden=false;fresh.hidden=false;save();
+  window.__saveAttempt&&window.__saveAttempt({score:right,total:total(),at:Date.now(),missed:wrong.join(', ')});window.scrollTo({top:0,behavior:'smooth'});
+}
+function showScore(right,wrong){const pct=right/total(),pp=Math.round(pct*100);lastWrong=wrong.slice();
+  score.innerHTML=`<span class="pct">${pp}%</span> ${right} of ${total()} · ${pct===1?'Perfect! \u{1F389}':pct>=.8?'Great job!':pct>=.6?'Good try!':'Keep practicing!'}${wrong.length?' <button class="seew" id="seew">See what’s wrong</button>':''}`}
+
+const dlg=$('dlg');
+function openDlg(t,msg,nums,ok,no){$('dt').textContent=t;$('dm').textContent=msg;$('dl').innerHTML=nums.map(n=>`<button data-go="q${n-1}">#${n}</button>`).join('');
+  $('dok').hidden=!ok;$('dok').textContent=ok||'';$('dno').textContent=no;dlg.hidden=false;$('dno').focus()}
+check.addEventListener('click',()=>{dlgAct=null;const m=S.qs.map((_,i)=>i+1).filter(n=>!answered(n-1));
+  if(m.length)openDlg(`You skipped ${m.length} question${m.length>1?'s':''}`,'Tap a number to go back to it:',m,'Check anyway','Go back');
+  else openDlg('Did you check your work?',`You answered all ${total()} questions. Try checking one division with multiplication before you check: quotient × divisor + remainder.`,[],'Yes, check my answers','Let me look again')});
+score.addEventListener('click',e=>{if(e.target.closest('#seew'))openDlg(`${lastWrong.length} to fix`,'Tap a number to see the question and the right answer:',lastWrong,'','Close')});
+const closeD=()=>{dlg.hidden=true};
+$('dno').addEventListener('click',closeD);dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeD()});
+let dlgAct=null;
+$('dok').addEventListener('click',()=>{closeD();const a=dlgAct||doCheck;dlgAct=null;a()});
+$('dno').addEventListener('click',()=>{dlgAct=null});
+$('dl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;closeD();const el=$(b.dataset.go);
+  el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
+  const fl=el.querySelector('.fld:not(.off)');if(fl)setTimeout(()=>padOpen(fl),500)});
+function restart(newQs){padClose();S=newQs?fresh_(SIZE):{...S,ans:{},checked:false};sizeShow();save();render();count();check.hidden=false;reset.hidden=true;fresh.hidden=true;saved.textContent='';window.scrollTo({top:0})}
+reset.addEventListener('click',()=>restart(false));
+/* 20 or quick 5 */
+function sizeShow(){document.querySelectorAll('#size button').forEach(b=>b.classList.toggle('on',+b.dataset.n===(S.n||S.qs.length)))}
+$('size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(n===(S.n||S.qs.length))return;
+  const go=()=>{SIZE=n;try{localStorage.setItem('t5-size',n)}catch(err){}restart(true)};
+  if(!S.checked&&Object.values(S.ans).some(v=>v)){dlgAct=go;openDlg(`Switch to ${n} questions?`,'You get new questions and your answers so far are cleared.',[],'Switch','Keep going')}else go()});
+fresh.addEventListener('click',()=>restart(true));
+
+/* words to know: labeled house and step-by-step example */
+/* voiceover: Runway clips in audio/, one shared player so iPhone keeps playing after the first tap */
+const VO=new Audio();VO.preload='auto';let voOn=false;
+const say=(name,done)=>{VO.onended=null;VO.pause();if(!voOn){done&&done(0);return}VO.src='audio/'+name+'.mp3';VO.onended=()=>done&&done(1);const pr=VO.play();if(pr)pr.catch(()=>done&&done(0))};
+const hush=()=>{VO.onended=null;VO.pause()};
+/* parts of a division problem: the equation turns into the long division house */
+{
+const P=[ // id, text, class, equation spot, house spot
+ ['dvd','857','cDvd',[38,74],[200,176]],['div','÷','',[88,74],null],['dvs','4','cDvs',[122,74],[124,176]],['eq','=','',[154,74],null],
+ ['quo','214','cQuo',[202,74],[200,118]],['R','R','',[250,74],[262,118]],['rem','1','cRem',[280,74],[284,118]],
+ ['l1','dividend','lab cDvd',[38,112],null],['l2','divisor','lab cDvs',[122,112],null],['l3','quotient','lab cQuo',[202,112],null],['l4','remainder','lab cRem',[276,112],null],
+ ['h1','quotient','lab cQuo',null,[200,84]],['h2','remainder','lab cRem',null,[274,84]],['h3','divisor →','lab cDvs',null,[70,176]],['h4','↑ dividend','lab cDvd',null,[200,218]]];
+const CAP=['Here is a division problem.','<b class="cDvd">857</b> is the <b class="cDvd">dividend</b>: the total you are dividing up.','<b class="cDvs">4</b> is the <b class="cDvs">divisor</b>: the number you divide by.','<b class="cQuo">214</b> is the <b class="cQuo">quotient</b>: the answer.','<b class="cRem">1</b> is the <b class="cRem">remainder</b>: what is left over.','In long division, the same numbers move into the house.','Divisor outside, dividend inside, quotient on the roof, remainder after the R.'];
+const FOCUS=[null,['dvd','l1'],['dvs','l2'],['quo','l3'],['rem','R','l4']];
+const pin=$('pin');
+pin.innerHTML=P.map(([id,t,c])=>`<span class="e ${c}" id="pe-${id}">${t}</span>`).join('')+'<svg viewBox="0 0 320 250" aria-hidden="true"><path id="pbr" d="M152 204 Q166 176 154 146 Q155 142 162 142 L244 142"/></svg>';
+pin.setAttribute('role','img');pin.setAttribute('aria-label','857 divided by 4 equals 214 R 1. 857 is the dividend, 4 is the divisor, 214 is the quotient and 1 is the remainder. In long division, 4 goes outside the house, 857 inside, 214 on top and R 1 after it.');
+let step=0,tm=null;
+function show(n){step=n;const house=n>=5;
+  P.forEach(([id,,,e,h])=>{const el=$('pe-'+id),spot=house?h:e;
+    if(spot){el.style.left=spot[0]+'px';el.style.top=spot[1]+'px'}
+    const isLab=id[0]==='l'||id[0]==='h',li=id[0]==='l'?+id[1]:0;
+    const gone=!spot||(id[0]==='l'&&!(n>=li&&n<=4))||(id[0]==='h'&&n<6);
+    el.classList.toggle('gone',gone);
+    el.classList.toggle('dim',!gone&&n>=1&&n<=4&&!isLab&&!FOCUS[n].includes(id));
+    el.classList.toggle('pop',n>=1&&n<=4&&FOCUS[n].includes(id)&&!isLab);
+    if(id==='R'||id==='rem')el.style.fontSize=house?'26px':'';
+    if(id==='R')el.style.color=house?'var(--rem)':''});
+  $('pbr').classList.toggle('on',house);
+  $('pcap').innerHTML=CAP[n];$('pplay').textContent=n===6&&!tm?'Play again':tm?'Pause':step>0?'Keep playing':'Play'}
+function run(){clearTimeout(tm);tm=null;if(step>=6)step=0;
+  const speak=()=>{const t0=Date.now(),min=step===5?1600:2300;tm=-1;show(step);
+    say('p'+step,()=>{if(tm!==-1)return;if(step>=6){tm=null;show(6);return}tm=setTimeout(()=>{step++;speak()},Math.max(500,min-(Date.now()-t0)))})};
+  speak()}
+addEventListener('helpstop',()=>{if(tm){clearTimeout(tm);tm=null;show(step)}});
+$('pplay').addEventListener('click',()=>{if(tm){clearTimeout(tm);tm=null;hush();show(step)}else{voOn=true;run()}});
+const fit=()=>{const w=$('pst').clientWidth;pin.style.setProperty('--sc',Math.min(1,w/320));$('pst').style.height=250*Math.min(1,w/320)+'px'};
+const ro=new ResizeObserver(fit);ro.observe($('pst'));
+show(0);
+
+}
+let D={N:857,d:4,t:0};
+function demoBuild(){
+  const {dig,n,p0,st,Q,r}=ldSteps(D.N,D.d);D.max=st.length*4;
+  let h=`<div class="ld" style="grid-template-columns:var(--cw) repeat(${n},var(--cw)) auto">`;const S_=(t,cls,row,col,txt,span)=>`<span class="s ${cls}" data-t="${t}" style="grid-row:${row};grid-column:${col}${span?'/'+span:''}">${txt}</span>`;
+  h+=`<span class="c dv" style="grid-row:2;grid-column:1">${D.d}</span>`+dig.map((x,p)=>`<span class="c dd${p===0?' first':''}" style="grid-row:2;grid-column:${G(p)}">${x}</span>`).join('');
+  st.forEach((s,k)=>{const b=k*4,r1=3+2*k,r2=4+2*k,a=G(s.p)-s.L+1;
+    h+=S_(b+1,'cq',1,G(s.p),s.q);
+    h+=S_(b+2,'',r1,a-1,'<span style="color:var(--mut);font-size:22px">−</span>')+S_(b+2,'ul',r1,a,`<span style="display:grid;grid-template-columns:repeat(${s.L},var(--cw));width:100%">${String(s.prod).padStart(s.L).split('').map(c=>`<i style="font-style:normal;text-align:center">${c.trim()}</i>`).join('')}</span>`,G(s.p)+1);
+    h+=S_(b+3,s.last?'cR':'',r2,G(s.p)-String(s.rem).length+1,`<span${s.last?' style="color:var(--rem)"':''}>${s.rem}</span>`,G(s.p)+1);
+    if(!s.last)h+=S_(b+4,'',r2,G(s.p)+1,s.bd)});
+  h+=S_(D.max,'',1,G(n-1)+1,r?`<span style="color:var(--rem);font-size:20px;padding-left:10px">R ${r}</span>`:'');
+  $('demo').innerHTML=h+'</div>';demoShow()}
+function demoShow(){const {dig,p0,st,Q,r}=ldSteps(D.N,D.d),t=D.t;
+  document.querySelectorAll('#demo .s').forEach(x=>{const tt=+x.dataset.t;x.classList.toggle('hide',tt>t);x.classList.toggle('new',tt===t&&t>0)});
+  const k=Math.floor((t-1)/4),ph=(t-1)%4,s=st[k];
+  document.querySelectorAll('#s4 div').forEach(x=>x.classList.toggle('on',t>0&&t<D.max&&+x.dataset.s===ph));
+  let c='';
+  if(t===0)c=`Let's find ${D.N} ÷ ${D.d}. ${p0>0?`${D.d} is bigger than ${dig.slice(0,p0).join('')}, so we start with ${st[0].cur}.`:`Start with the first digit, ${st[0].cur}.`}`;
+  else if(t===D.max)c=`No more digits to bring down, so ${r} is the <b>remainder</b>. ${D.N} ÷ ${D.d} = <b>${Q}${r?` R ${r}`:''}</b>. Check: ${Q} × ${D.d} + ${r} = ${D.N} ✓`;
+  else if(ph===0)c=`<b>Divide:</b> how many ${D.d}s fit in ${s.cur}? <b>${s.q}</b>. Write ${s.q} on top, above the ${dig[s.p]}.`;
+  else if(ph===1)c=`<b>Multiply:</b> ${s.q} × ${D.d} = <b>${s.prod}</b>. Write it under ${s.cur}.`;
+  else if(ph===2)c=`<b>Subtract:</b> ${s.cur} − ${s.prod} = <b>${s.rem}</b>.`;
+  else c=`<b>Bring down</b> the next digit, ${s.bd}, to make <b>${s.next}</b>. Now start again with Divide.`;
+  $('cap').innerHTML=c;$('dback').disabled=t===0;$('dnext').disabled=t>=D.max;$('dnext').textContent=t===0?'Start':'Next step'}
+const dsay=fwd=>{if(D.N===857&&D.d===4){voOn=true;if(fwd&&D.t===1)say('d0',k=>{if(k&&D.t===1)say('d1')});else say('d'+D.t)}else hush()};
+$('dnext').addEventListener('click',()=>{if(D.t<D.max){D.t++;demoShow();dsay(1)}});
+$('dback').addEventListener('click',()=>{if(D.t>0){D.t--;demoShow();dsay()}});
+$('dnew').addEventListener('click',()=>{let N,d;do{d=R(3,9);N=R(200,999)}while(N%d===0||Math.floor(N/100)>=d===Math.random()<.5);D={N,d,t:0};hush();demoBuild()});
+demoBuild();
+
+
+/* word problem helper: CUBES worked example */
+{
+const W=[
+ ['Read the whole problem first. Then go letter by letter.',''],
+ ['<b>C: Circle the numbers.</b> 58 kids, and 8 kids in each van.',''],
+ ['<b>U: Underline the question.</b> How many vans do they need?',''],
+ ['<b>B: Box the key words.</b> <i>Each</i> and <i>need</i>.',''],
+ ['<b>E: Evaluate.</b> We know the <b>total</b> (58 kids) and how many go in <b>each</b> van. Total and each group means <b>divide</b>.','<small>total ÷ each = how many groups</small>58 ÷ 8'],
+ ['<b>S: Solve and check.</b> 58 ÷ 8 = 7 R 2. Check: 7 × 8 = 56, and 56 + 2 = 58 ✓','58 ÷ 8 = 7 R 2<small>7 × 8 + 2 = 58 ✓</small>'],
+ ['<b>Think about the remainder.</b> 7 vans hold 56 kids, but 2 kids still need a ride, so they need one more van. The answer is <b>8 vans</b>.','58 ÷ 8 = 7 R 2<small>2 kids left → 1 more van</small><span class="cQuo">8 vans</span>']];
+let t=0;
+const show=()=>{const wp=$('wp');
+  wp.querySelectorAll('.n').forEach(x=>x.classList.toggle('on',t>=1));
+  wp.querySelectorAll('.qq').forEach(x=>x.classList.toggle('on',t>=2));
+  wp.querySelectorAll('.kw').forEach(x=>x.classList.toggle('on',t>=3));
+  document.querySelectorAll('#cubes div').forEach(x=>x.classList.toggle('on',+x.dataset.s===Math.min(t,5)&&t>0));
+  $('wcap').innerHTML=W[t][0];$('wwork').innerHTML=W[t][1];
+  $('wback').disabled=t===0;$('wnext').disabled=t===W.length-1;$('wplay').textContent=wt?'Pause':t===W.length-1?'Play again':t>0?'Keep playing':'Play'};
+let wt=null;
+const wstop=()=>{clearTimeout(wt);wt=null;hush()};
+function wrun(){if(t>=W.length-1)t=0;voOn=true;
+  const go=()=>{const t0=Date.now();wt=-1;show();
+    say('w'+t,()=>{if(wt!==-1)return;if(t>=W.length-1){wt=null;show();return}wt=setTimeout(()=>{t++;go()},Math.max(700,2600-(Date.now()-t0)))})};
+  go()}
+$('wplay').addEventListener('click',()=>{if(wt){wstop();show()}else wrun()});
+$('wnext').addEventListener('click',()=>{wstop();if(t<W.length-1){t++;show();voOn=true;say('w'+t)}});
+$('wback').addEventListener('click',()=>{wstop();if(t>0){t--;show();voOn=true;say('w'+t)}});
+addEventListener('helpstop',()=>{wstop();show()});
+show();
+}
+
+/* help side sheet */
+{
+const sh=$('sheet'),sc=$('scrim');let lastFocus=null;
+const tab=t=>{document.querySelectorAll('.stabs button').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('tab-w').hidden=t!=='w';$('tab-p').hidden=t!=='p';sh.scrollTop=0};
+const stop=()=>{hush();dispatchEvent(new Event('helpstop'))};
+const open=t=>{if(typeof padClose==='function')padClose();lastFocus=document.activeElement;tab(t);sh.classList.add('on');sh.setAttribute('aria-hidden','false');sc.hidden=false;document.body.classList.add('sheeton');setTimeout(()=>$('sclose').focus(),50)};
+const close=()=>{stop();sh.classList.remove('on');sh.setAttribute('aria-hidden','true');sc.hidden=true;document.body.classList.remove('sheeton');lastFocus&&lastFocus.focus&&lastFocus.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){e.preventDefault();open(b.dataset.help)}});
+document.querySelector('.stabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){stop();tab(b.dataset.tab)}});
+$('sclose').addEventListener('click',close);sc.addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on')&&$('dlg').hidden)close()});
+}
+/* theme toggle */
+const mode=$('mode'),root=document.documentElement;
+const isDark=()=>{const m=root.dataset.mode||root.dataset.theme;return m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const setMode=m=>{if(m)root.dataset.mode=m;const d=isDark(),t=d?'Light mode':'Dark mode';mode.innerHTML=d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.990 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.410L5.990 4.58zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';mode.setAttribute('aria-label',t);mode.title=t};
+{let m='light';try{m=localStorage.getItem('zm-mode')||'light'}catch(e){}setMode(m)}
+mode.addEventListener('click',()=>{const m=isDark()?'light':'dark';setMode(m);try{localStorage.setItem('zm-mode',m)}catch(e){}});
+
+const back=restore();render();sizeShow();
+if(S.checked){S.checked=false;doCheck()}else if(back)saved.textContent='Welcome back! Your answers were saved.';
+count();
+
+/* past tries: on this device, and shared through the page's db when signed in */
+const hist=$('hist'),hlist=$('hlist');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,local=[],uid=null;
+function showHist(rows){$('htab').textContent=rows.length?`Past tries (${Math.min(rows.length,15)})`:'Past tries';$('hnone').hidden=!!rows.length;
+  hlist.innerHTML=rows.slice(0,15).map(r=>{const d=new Date(r.at),pp=Math.round((+r.score||0)/(+r.total||1)*100),when=`${+r.total===5?'Quick 5 · ':''}${esc(d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} ${esc(d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}`,rm=uid&&r._id===uid?`<button class="rm" data-at="${esc(r.at)}" aria-label="Remove this score" title="Remove this score">✕</button>`:'';
+    return `<li>${r.missed?`<details><summary><span class="s">${pp}%</span><span class="t">${when}</span></summary><div class="miss">Missed #${esc(r.missed)}</div></details>`:`<div class="row1"><span class="s">${pp}%</span><span class="t">All right! · ${when}</span></div>`}${rm}</li>`}).join('')}
+try{local=JSON.parse(localStorage.getItem('t5-attempts')||'[]')}catch(e){}
+showHist(local);
+const flat=q=>{const rows=[];q.docs.forEach(d=>{const t=d.data().tries;if(Array.isArray(t))t.forEach(r=>rows.push({...r,_id:d.id}))});return rows.sort((a,b)=>(b.at||0)-(a.at||0))};
+(async()=>{try{db=await window.claude?.use?.("db");const u=await window.claude?.use?.("user");uid=u?await u.id():null}catch(e){db=null}
+  if(!db||!uid){db=null;return}
+  db.collection("attempts").onSnapshot(q=>showHist(flat(q)),()=>{});
+})();
+$('htab').addEventListener('click',()=>{const o=hist.hidden;hist.hidden=!o;barEl.classList.toggle('hopen',o);$('htab').setAttribute('aria-expanded',String(o));$('htab').classList.toggle('on',o)});
+hlist.addEventListener('click',async e=>{const b=e.target.closest('.rm');if(!b||!db||!uid)return;b.disabled=true;
+  try{const ref=db.doc("attempts/"+uid);const snap=await ref.get();const t=snap.exists&&Array.isArray(snap.data().tries)?snap.data().tries:[];
+    await ref.set({tries:t.filter(r=>String(r.at)!==b.dataset.at)})}catch(err){b.disabled=false}});
+window.__saveAttempt=async rec=>{
+  local.unshift(rec);try{localStorage.setItem('t5-attempts',JSON.stringify(local.slice(0,30)))}catch(e){}
+  if(!db){showHist(local);saved.textContent='Score saved ✓';return}
+  try{const ref=db.doc("attempts/"+uid);const snap=await ref.get();const prev=snap.exists&&Array.isArray(snap.data().tries)?snap.data().tries.slice():[];
+    await ref.set({tries:[rec,...prev].slice(0,40)});saved.textContent='Score saved ✓ Everyone who opens this test can see it.'}
+  catch(e){showHist(local);saved.textContent='Score saved ✓'}};
+}
+
+/* bar buttons only at the end */
+const barEl=document.querySelector('.bar');
+function atEnd(){const d=document.documentElement;barEl.classList.toggle('end',scrollY+innerHeight>=d.scrollHeight-120)}
+addEventListener('scroll',atEnd,{passive:true});addEventListener('resize',atEnd);setTimeout(atEnd,0);
+</script>
+<script src="../../hub.js"></script>
+</body></html>
