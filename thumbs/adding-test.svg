@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#dce8ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#1f5fd6"/>
+<defs><linearGradient id="gaddingtest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5fd6"/><stop offset="1" stop-color="#7aa4ee"/></linearGradient><filter id="gaddingtests" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".22"/></filter></defs>
+<rect width="1200" height="630" fill="url(#gaddingtest)"/>
+<g fill="#fff" opacity=".12"><circle cx="110" cy="40" r="120"/><circle cx="1150" cy="80" r="80"/><circle cx="720" cy="600" r="110"/></g>
+<g transform="rotate(-4 340 320)"><rect x="70" y="95" width="540" height="430" rx="22" fill="#fff" filter="url(#gaddingtests)"/>
+<svg x="100" y="125" width="480" height="370" viewBox="0 0 480 360">
 <g transform="rotate(-4 200 190)"><rect x="90" y="70" width="210" height="240" rx="14" fill="#fff" stroke="#0a3d99" stroke-width="3"/>
 <g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="34" fill="#14213d" text-anchor="end"><text x="270" y="140">35,467</text><text x="270" y="185">22,318</text><text x="270" y="262" fill="#0b57d0">57,785</text></g>
 <text x="118" y="185" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="34" fill="#14213d">+</text><rect x="115" y="205" width="160" height="5" fill="#14213d"/>
 <g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="18" fill="#d93025" text-anchor="end"><text x="190" y="108">1</text></g></g>
 <circle cx="350" cy="120" r="52" fill="#0b57d0"/><path d="M350 92v56M322 120h56" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-<circle cx="365" cy="250" r="44" fill="#146c2e"/><path d="M345 250l14 14 26-28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<circle cx="365" cy="250" r="44" fill="#146c2e"/><path d="M345 250l14 14 26-28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></g>
+<circle cx="600" cy="110" r="62" fill="#fdd663" filter="url(#gaddingtests)"/><text x="600" y="134" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="64" fill="#1f1f1f" text-anchor="middle">+</text>
+<rect x="967" y="130" width="153" height="44" rx="22" fill="#fff"/><text x="1044" y="160" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="1" fill="#0b57d0" text-anchor="middle">TOPIC 2</text>
+<g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="68" fill="#fff" text-anchor="end"><text x="1120" y="281">Adding</text><text x="1120" y="349">big numbers</text></g>
+<text x="1120" y="413" font-family="Google Sans, Roboto, Arial, sans-serif" font-size="30" fill="#fff" text-anchor="end">Add and regroup</text></svg>

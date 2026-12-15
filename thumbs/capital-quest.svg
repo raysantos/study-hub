@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#ebe0ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#5a32c4"/>
+<defs><linearGradient id="gcapitalquest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a32c4"/><stop offset="1" stop-color="#a58af2"/></linearGradient><filter id="gcapitalquests" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".22"/></filter></defs>
+<rect width="1200" height="630" fill="url(#gcapitalquest)"/>
+<g fill="#fff" opacity=".12"><circle cx="110" cy="40" r="120"/><circle cx="1150" cy="80" r="80"/><circle cx="720" cy="600" r="110"/></g>
+<g transform="rotate(-4 340 320)"><rect x="70" y="95" width="540" height="430" rx="22" fill="#fff" filter="url(#gcapitalquests)"/>
+<svg x="100" y="125" width="480" height="370" viewBox="0 0 480 360">
 <path d="M130 120 l40 40 l70 -80 l70 80 l40 -40 l-20 120 h-180z" fill="#f9ab00" stroke="#b3165c" stroke-width="6" stroke-linejoin="round"/>
 <circle cx="130" cy="115" r="12" fill="#b3165c"/><circle cx="240" cy="75" r="12" fill="#b3165c"/><circle cx="350" cy="115" r="12" fill="#b3165c"/>
-<text x="240" y="330" text-anchor="middle" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="96" fill="#b3165c">Aa</text></svg>
+<text x="240" y="330" text-anchor="middle" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="96" fill="#b3165c">Aa</text></svg></g>
+<circle cx="600" cy="110" r="62" fill="#fdd663" filter="url(#gcapitalquests)"/><text x="600" y="134" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="64" fill="#1f1f1f" text-anchor="middle">A</text>
+<rect x="937" y="130" width="183" height="44" rx="22" fill="#fff"/><text x="1028" y="160" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="1" fill="#6a3fd2" text-anchor="middle">LESSON 43</text>
+<g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="100" fill="#fff" text-anchor="end"><text x="1120" y="265">Capital</text><text x="1120" y="365">letters</text></g>
+<text x="1120" y="429" font-family="Google Sans, Roboto, Arial, sans-serif" font-size="30" fill="#fff" text-anchor="end">Names, places and titles</text></svg>

@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#ebe0ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#5a32c4"/>
+<defs><linearGradient id="gearthwaterroots" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a32c4"/><stop offset="1" stop-color="#a58af2"/></linearGradient><filter id="gearthwaterrootss" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".22"/></filter></defs>
+<rect width="1200" height="630" fill="url(#gearthwaterroots)"/>
+<g fill="#fff" opacity=".12"><circle cx="110" cy="40" r="120"/><circle cx="1150" cy="80" r="80"/><circle cx="720" cy="600" r="110"/></g>
+<g transform="rotate(-4 340 320)"><rect x="70" y="95" width="540" height="430" rx="22" fill="#fff" filter="url(#gearthwaterrootss)"/>
+<svg x="100" y="125" width="480" height="370" viewBox="0 0 480 360">
 <circle cx="240" cy="190" r="125" fill="#1d78c1"/>
 <path d="M115 190 a125 125 0 0 1 250 0z" fill="#2f8f4e"/>
 <path d="M115 190 q30 -20 62 0 t62 0 t62 0 t64 0" fill="none" stroke="#fff" stroke-width="8"/>
 <path d="M135 240 q26 -16 52 0 t52 0 t52 0 t52 0" fill="none" stroke="#9fd1f5" stroke-width="7"/>
 <g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" fill="#fff" text-anchor="middle"><text x="240" y="150" font-size="52">geo</text><text x="240" y="290" font-size="44">hydr</text></g>
-<text x="410" y="70" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="40" fill="#6a3fd2" text-anchor="middle">aqua</text></svg>
+<text x="410" y="70" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="40" fill="#6a3fd2" text-anchor="middle">aqua</text></svg></g>
+<circle cx="600" cy="110" r="62" fill="#fdd663" filter="url(#gearthwaterrootss)"/><text x="600" y="134" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="64" fill="#1f1f1f" text-anchor="middle">~</text>
+<rect x="922" y="130" width="198" height="44" rx="22" fill="#fff"/><text x="1021" y="160" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="1" fill="#6a3fd2" text-anchor="middle">VOCABULARY</text>
+<g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="68" fill="#fff" text-anchor="end"><text x="1120" y="281">Earth &amp;</text><text x="1120" y="349">water roots</text></g>
+<text x="1120" y="413" font-family="Google Sans, Roboto, Arial, sans-serif" font-size="30" fill="#fff" text-anchor="end">geo · terr · hydr · aqua</text></svg>

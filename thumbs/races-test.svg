@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#ebe0ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#5a32c4"/>
+<defs><linearGradient id="gracestest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a32c4"/><stop offset="1" stop-color="#a58af2"/></linearGradient><filter id="gracestests" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".22"/></filter></defs>
+<rect width="1200" height="630" fill="url(#gracestest)"/>
+<g fill="#fff" opacity=".12"><circle cx="110" cy="40" r="120"/><circle cx="1150" cy="80" r="80"/><circle cx="720" cy="600" r="110"/></g>
+<g transform="rotate(-4 340 320)"><rect x="70" y="95" width="540" height="430" rx="22" fill="#fff" filter="url(#gracestests)"/>
+<svg x="100" y="125" width="480" height="370" viewBox="0 0 480 360">
 <rect x="80" y="50" width="250" height="270" rx="14" fill="#fff" stroke="#5f2140" stroke-width="3"/>
 <g stroke-width="8" stroke-linecap="round"><path d="M110 100h190" stroke="#d93025"/><path d="M110 140h150" stroke="#d93025"/><path d="M110 180h190" stroke="#1a73e8"/><path d="M110 220h170" stroke="#188038"/><path d="M110 260h120" stroke="#f29900"/></g>
 <g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#fff">
-<circle cx="380" cy="80" r="24" fill="#d93025"/><text x="380" y="88">R</text><circle cx="400" cy="138" r="24" fill="#b3165c"/><text x="400" y="146">A</text><circle cx="380" cy="196" r="24" fill="#1a73e8"/><text x="380" y="204">C</text><circle cx="400" cy="254" r="24" fill="#188038"/><text x="400" y="262">E</text><circle cx="380" cy="312" r="24" fill="#f29900"/><text x="380" y="320">S</text></g></svg>
+<circle cx="380" cy="80" r="24" fill="#d93025"/><text x="380" y="88">R</text><circle cx="400" cy="138" r="24" fill="#b3165c"/><text x="400" y="146">A</text><circle cx="380" cy="196" r="24" fill="#1a73e8"/><text x="380" y="204">C</text><circle cx="400" cy="254" r="24" fill="#188038"/><text x="400" y="262">E</text><circle cx="380" cy="312" r="24" fill="#f29900"/><text x="380" y="320">S</text></g></svg></g>
+<circle cx="600" cy="110" r="62" fill="#fdd663" filter="url(#gracestests)"/><text x="600" y="134" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="64" fill="#1f1f1f" text-anchor="middle">R</text>
+<rect x="967" y="130" width="153" height="44" rx="22" fill="#fff"/><text x="1044" y="160" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="1" fill="#6a3fd2" text-anchor="middle">WRITING</text>
+<g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="100" fill="#fff" text-anchor="end"><text x="1120" y="315">RACES</text></g>
+<text x="1120" y="379" font-family="Google Sans, Roboto, Arial, sans-serif" font-size="30" fill="#fff" text-anchor="end">Answer with evidence</text></svg>
