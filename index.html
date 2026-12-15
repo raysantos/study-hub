@@ -32,6 +32,13 @@ button{font-family:inherit}
 h1{font-size:clamp(32px,5vw,40px);line-height:1.2;font-weight:400;margin:8px 0 0}
 .ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";font-size:20px;display:inline-block;vertical-align:-4px}
 
+/* top nav: title + subject chips, stays at the top */
+.top{position:sticky;top:0;z-index:20;background:var(--bg,#fff);margin-top:calc(-1 * (env(safe-area-inset-top) + 24px));padding:calc(env(safe-area-inset-top) + 16px) 0 10px;box-shadow:0 0 0 100vmax var(--bg,#fff);clip-path:inset(0 -100vmax -12px);transition:padding .25s}
+.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:1px;background:var(--line,#c4c7c5);opacity:0;transition:opacity .25s}
+.top.stuck::after{opacity:1}
+.top h1{transition:font-size .25s,margin .25s}
+.top.stuck h1{font-size:22px;margin:0}.top.stuck .chips{margin-top:10px}
+section,#next{scroll-margin-top:140px}
 /* filter chips */
 .chips{display:flex;gap:8px;overflow-x:auto;margin:20px -20px 0;padding:2px 20px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -104,8 +111,10 @@ section{margin-top:40px}
 </head>
 <body>
 <main class="wrap">
-  <h1>Study Hub</h1>
-  <nav class="chips" id="chips" aria-label="Subjects"></nav>
+  <header class="top" id="top">
+    <h1>Study Hub</h1>
+    <nav class="chips" id="chips" aria-label="Subjects"></nav>
+  </header>
   <div id="next"></div>
   <div id="sections"></div>
 </main>
@@ -231,6 +240,8 @@ section{margin-top:40px}
   chips.innerHTML = `<button class="chip" data-k="all"><span class="ms" aria-hidden="true">check</span><span class="ms ic2" aria-hidden="true">apps</span>All</button>` +
     order.map(k => `<button class="chip" data-k="${k}" style="--c:${subjects[k].ink};--t:${subjects[k].tint}"><span class="ms" aria-hidden="true">check</span><span class="ms ic2" aria-hidden="true">${esc(subjects[k].icon || "school")}</span>${esc(subjects[k].name)}</button>`).join("");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const topEl = $("#top"), stick = () => topEl.classList.toggle("stuck", scrollY > 30);
+  addEventListener("scroll", stick, { passive: true }); stick();
   function pick(k, quiet){
     if (k !== "all" && !order.includes(k)) k = "all";
     // Animate the change: sections that stay glide to their new spot, new ones rise in
@@ -240,6 +251,7 @@ section{margin-top:40px}
     document.querySelectorAll("section").forEach(s => s.hidden = k !== "all" && s.dataset.subject !== k);
     $("#next").hidden = k !== "all" && upcoming && upcoming.subject !== k;
     try { localStorage.setItem("hub-subject", k); } catch(e){}
+    if (!quiet && scrollY > topEl.offsetTop + 10) scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     if (quiet || still || !els[0].animate) return;
     let n = 0;
     els.filter(x => !x.hidden).forEach(x => {
