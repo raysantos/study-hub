@@ -12,5 +12,5 @@
 <g fill="#fff" stroke="#0a3d99" stroke-width="2">
 <rect x="365" y="240" width="20" height="20"/><rect x="395" y="240" width="20" height="20"/><rect x="425" y="240" width="20" height="20"/>
 </g>
-<g font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="30" fill="#0b57d0" text-anchor="middle">
+<g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="30" fill="#0b57d0" text-anchor="middle">
 <text x="125" y="290">1,000</text><text x="290" y="260">100</text><text x="395" y="300">10s · 1s</text></g></svg>

@@ -2,12 +2,12 @@
 // Each item needs a thumbnail at thumbs/<id>.svg (or set "thumb"). README.md explains every field.
 window.HUB = {
   "subjects": {
-    "math": {"name": "Math", "tint": "#dce8ff", "ink": "#0b57d0"},
-    "science": {"name": "Science", "tint": "#d3f1dc", "ink": "#137333"},
-    "social": {"name": "Social Studies", "tint": "#ffe3c9", "ink": "#b5530b"},
-    "words": {"name": "Words", "tint": "#ebe0ff", "ink": "#6a3fd2"},
-    "writing": {"name": "Writing", "tint": "#ffdbea", "ink": "#b3165c"},
-    "spanish": {"name": "Spanish", "tint": "#cff0ec", "ink": "#00796b"}
+    "math": {"icon": "calculate", "name": "Math", "tint": "#dce8ff", "ink": "#0b57d0"},
+    "science": {"icon": "science", "name": "Science", "tint": "#d3f1dc", "ink": "#137333"},
+    "social": {"icon": "public", "name": "Social Studies", "tint": "#ffe3c9", "ink": "#b5530b"},
+    "words": {"icon": "menu_book", "name": "Words", "tint": "#ebe0ff", "ink": "#6a3fd2"},
+    "writing": {"icon": "edit", "name": "Writing", "tint": "#ffdbea", "ink": "#b3165c"},
+    "spanish": {"icon": "translate", "name": "Spanish", "tint": "#cff0ec", "ink": "#00796b"}
   },
   "items": [
     {"id": "long-division", "title": "Long Division Practice Test", "subject": "math", "kind": "Test", "tag": "Topic 5", "date": "2026-12-14", "testDate": "2026-12-18", "url": "https://claude.ai/artifact/2KQaeqW4P9z7F7RJCUWdsS", "scoresFrom": "0aab0eef-88fe-4113-b309-d5d31f8801d5", "score": {"tries": 0}},

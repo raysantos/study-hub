@@ -5,5 +5,5 @@
 <path d="M240 60 L262 180 L218 180Z" fill="#e8710a"/>
 <path d="M120 180 L240 160 L360 180 L240 200Z" fill="#7a3906"/>
 <circle cx="240" cy="180" r="12" fill="#fff" stroke="#7a3906" stroke-width="4"/>
-<g font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="34" fill="#7a3906" text-anchor="middle">
+<g font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="34" fill="#7a3906" text-anchor="middle">
 <text x="240" y="40">N</text><text x="240" y="352">S</text><text x="392" y="192">E</text><text x="88" y="192">W</text></g></svg>

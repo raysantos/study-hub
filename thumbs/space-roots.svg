@@ -2,5 +2,5 @@
 <g fill="#fff"><circle cx="60" cy="50" r="3"/><circle cx="420" cy="40" r="2.5"/><circle cx="440" cy="300" r="3"/><circle cx="40" cy="300" r="2"/><circle cx="160" cy="30" r="2"/><circle cx="300" cy="330" r="2"/></g>
 <path d="M95 130 a70 70 0 1 0 70 -70 a55 55 0 1 1 -70 70z" fill="#ffd54f"/>
 <g transform="rotate(8 320 190)"><rect x="220" y="110" width="200" height="140" rx="14" fill="#fff"/><rect x="220" y="110" width="200" height="28" rx="14" fill="#b39ddb"/>
-<text x="320" y="212" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="54" fill="#6a3fd2">astr</text></g>
+<text x="320" y="212" text-anchor="middle" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="54" fill="#6a3fd2">astr</text></g>
 <path d="M120 270 l12 26 l28 4 l-20 20 l5 28 l-25 -13 l-25 13 l5 -28 l-20 -20 l28 -4z" fill="#ffca28"/></svg>
