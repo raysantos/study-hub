@@ -1,8 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta name="color-scheme" content="light only"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Lenape Test Prep</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+
 <style>
 /* Layout: one column study tool — tabs (Cards / Quiz / Notes), big tap targets for a 4th grader */
 :root{
@@ -12,14 +13,8 @@
   --display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;
   --body:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121a19; --surface:#1b2524; --ink:#e6eeec; --muted:#9aaba8;
-  --river:#6cc2b9; --wampum:#b79cf0; --wampum-soft:#2b2340; --line:#2e3c3a;
-  --good:#6fd39a; --good-soft:#1d3327; --bad:#f08a8a; --bad-soft:#3a2222; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121a19; --surface:#1b2524; --ink:#e6eeec; --muted:#9aaba8;
-  --river:#6cc2b9; --wampum:#b79cf0; --wampum-soft:#2b2340; --line:#2e3c3a;
-  --good:#6fd39a; --good-soft:#1d3327; --bad:#f08a8a; --bad-soft:#3a2222; color-scheme:dark}
+
+
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
@@ -71,6 +66,34 @@ button:focus-visible{outline:3px solid var(--wampum);outline-offset:2px}
 footer{color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){.card-in,.bar b{transition:none}}
 </style>
+<style id="m3">
+:root{color-scheme:light;--m-bg:#fff;--m-card:#f0f4f9;--m-card2:#e9eef6;--m-ink:#1f1f1f;--m-mut:#444746;--m-acc:#0b57d0;--m-onacc:#fff;--m-pc:#d3e3fd;--m-onpc:#041e49;--m-line:#c4c7c5;--m-out:#747775;--m-ok:#146c2e;--m-bad:#b3261e;--m-okc:#c4eed0;--m-badc:#f9dedc}
+:root{--bg:#fff;--surface:#f0f4f9;--ink:#1f1f1f;--muted:#444746;--river:#0b57d0;--wampum:#0b57d0;--wampum-soft:#d3e3fd;--line:#c4c7c5;--good:#146c2e;--good-soft:#c4eed0;--bad:#b3261e;--bad-soft:#f9dedc;--display:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;--body:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;color-scheme:light}
+body{font-size:16px}
+header h1{font-weight:400;font-size:2rem;line-height:1.2}
+.beads i{background:#0b57d0}.beads i:nth-child(3n){background:#c4c7c5}
+nav{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0}
+nav button{font:500 14px var(--body);border-radius:0;padding:14px 6px;border-bottom:3px solid transparent;color:var(--muted)}
+nav button[aria-selected="true"]{background:transparent;color:#0b57d0;border-bottom-color:#0b57d0}
+button:focus-visible{outline:2px solid #0b57d0}
+.face{border:0;border-radius:28px}
+.front{background:#f0f4f9}.back{background:#d3e3fd;color:#041e49}
+.tag{letter-spacing:.5px;text-transform:none;font-weight:500;color:#0b57d0;font-size:12px}
+.term{font-weight:400;font-size:2rem}
+.btn{font:500 15px var(--body);padding:12px 20px;border-radius:24px;border:1px solid #747775;background:transparent;color:#0b57d0;min-height:48px}
+.btn.again{border-color:#747775;color:#b3261e}
+.btn.got,.btn.primary{border-color:#0b57d0;background:#0b57d0;color:#fff}
+.btn.small{padding:6px 14px;font-size:13px;min-height:36px}
+.bar{height:4px;background:#d3e3fd;border-radius:2px}.bar b{background:#0b57d0}
+.q,.note,.done{background:#f0f4f9;border:0;border-radius:24px}
+.q h2,.note h3{font-weight:400}.note h3{color:#0b57d0}
+.opt{font:400 16px var(--body);border-radius:12px;border:1px solid #c4c7c5;background:#fff}
+.opt.right{border-color:#146c2e;background:#c4eed0;font-weight:500}
+.why{border-radius:16px;background:#d3e3fd;color:#041e49}
+.score{font-weight:400;color:#0b57d0}
+
+</style>
+
 
 <div class="wrap">
   <header>

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topic 4 Practice Test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a friendly 4th-grade worksheet, calm and clear
    IDEA: the printed Topic 4 test sheet, graded in pink pen
@@ -13,7 +14,7 @@
    COLOUR and TYPE: white paper on a wood-grey desk, pencil-grey answers, one pink teacher pen; Atkinson Hyperlegible, Patrick Hand for answers, Caveat for pen marks
    LAYOUT: one sheet, two columns of questions on wide screens, one column on phones */
 :root{color-scheme:light dark;--bg:light-dark(#e9e6df,#16181c);--paper:light-dark(#fff,#23272e);--ink:light-dark(#1d1d1f,#eceef2);--soft:light-dark(#6b6b70,#a3a8b2);--line:light-dark(#2a2a2e,#8b919c);--rule:light-dark(#d8d5ce,#3a3f48);--pen:light-dark(#d81b74,#ff5fa8);--ok:light-dark(#1f7a4d,#5fd39a);--cell:light-dark(#fafaf8,#1c2026);--hi:light-dark(#fff0f6,#3a2230)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 .sheet{max-width:1000px;margin:clamp(12px,3vw,40px) auto;background:var(--paper);padding:clamp(18px,4vw,48px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.12);position:relative}
@@ -71,6 +72,35 @@ td input.n{width:80px;border:0}
 @media(max-width:600px){header{grid-template-columns:minmax(0,1fr)}.badge{display:none}.mc{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.score{transition:none}}
 </style>
+<style id="m3">
+:root{color-scheme:light;--m-bg:#fff;--m-card:#f0f4f9;--m-card2:#e9eef6;--m-ink:#1f1f1f;--m-mut:#444746;--m-acc:#0b57d0;--m-onacc:#fff;--m-pc:#d3e3fd;--m-onpc:#041e49;--m-line:#c4c7c5;--m-out:#747775;--m-ok:#146c2e;--m-bad:#b3261e;--m-okc:#c4eed0;--m-badc:#f9dedc}
+:root,:root[data-theme]{color-scheme:light!important;--bg:#fff;--paper:#fff;--ink:#1f1f1f;--soft:#444746;--line:#747775;--rule:#e3e3e3;--pen:#0b57d0;--ok:#146c2e;--cell:#f0f4f9;--hi:#d3e3fd}
+body{font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;background:#fff}
+.sheet{box-shadow:none;max-width:1040px;padding:clamp(16px,4vw,40px)}
+header{border-bottom:1px solid var(--m-line)}
+h1{font-weight:500;letter-spacing:-.01em}
+.name input,input.n{border-bottom-width:1px;font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;font-size:20px}
+.badge{border:0;background:var(--m-card);border-radius:16px;padding:12px 18px}
+.badge b{font-weight:500}
+.score{font:500 30px/1 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;border:0;background:var(--m-pc);color:var(--m-onpc);border-radius:20px;transform:none;width:auto;height:auto;padding:14px 18px}
+button{font:500 15px "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;border:1px solid var(--m-out);color:var(--m-acc);background:#fff;border-radius:24px;min-height:44px}
+button.main{background:var(--m-acc);border-color:var(--m-acc);color:#fff}
+.qtools button{border-color:var(--m-out)}
+.q{border-bottom:1px solid var(--m-line)}
+.num{color:var(--m-acc);font-weight:500}
+.mc label:hover,.ck label:hover{background:var(--m-card)}
+.am .t,.am .s,.am input{font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;font-size:20px}
+.am input{border:1px solid var(--m-out);background:var(--m-card)}
+td,th{border:1px solid var(--m-out)}
+.bank{border:0;background:var(--m-card);border-radius:12px}
+.mark{font:500 20px/1 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;border-width:2px}
+.note{font:500 16px/1.4 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif}
+.key{border-left:0;border-radius:12px;background:var(--m-card)}
+.bad{color:var(--m-bad)!important;border-color:var(--m-bad)!important;background:var(--m-badc)!important}
+.mark:not(.good),.note{color:var(--m-bad);border-color:var(--m-bad)}
+
+</style>
+
 </head>
 <body>
 <main class="sheet">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta name="color-scheme" content="light only"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesson 1 Map Skills Test</title>
 
@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#f0f4f9;--ink:#1f1f1f;--mut:#444746;--acc:#0b57d0;--onacc:#fff;--pc:#d3e3fd;--onpc:#041e49;--line:#c4c7c5;--out:#747775;--ok:#146c2e;--bad:#b3261e;--okc:#c4eed0;--badc:#f9dedc}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--mut:#c4c7c5;--acc:#a8c7fa;--onacc:#062e6f;--pc:#0842a0;--onpc:#d3e3fd;--line:#444746;--out:#8e918f;--ok:#6dd58c;--bad:#f2b8b5;--okc:#0f5223;--badc:#8c1d18}}
+
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--card:#f0f4f9;--ink:#1f1f1f;--mut:#444746;--acc:#0b57d0;--onacc:#fff;--pc:#d3e3fd;--onpc:#041e49;--line:#c4c7c5;--out:#747775;--ok:#146c2e;--bad:#b3261e;--okc:#c4eed0;--badc:#f9dedc}:root[data-theme=dark]{color-scheme:dark;--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--mut:#c4c7c5;--acc:#a8c7fa;--onacc:#062e6f;--pc:#0842a0;--onpc:#d3e3fd;--line:#444746;--out:#8e918f;--ok:#6dd58c;--bad:#f2b8b5;--okc:#0f5223;--badc:#8c1d18}
-html:root[data-mode=light]{color-scheme:light;--bg:#fff;--card:#f0f4f9;--ink:#1f1f1f;--mut:#444746;--acc:#0b57d0;--onacc:#fff;--pc:#d3e3fd;--onpc:#041e49;--line:#c4c7c5;--out:#747775;--ok:#146c2e;--bad:#b3261e;--okc:#c4eed0;--badc:#f9dedc}html:root[data-mode=dark]{color-scheme:dark;--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--mut:#c4c7c5;--acc:#a8c7fa;--onacc:#062e6f;--pc:#0842a0;--onpc:#d3e3fd;--line:#444746;--out:#8e918f;--ok:#6dd58c;--bad:#f2b8b5;--okc:#0f5223;--badc:#8c1d18}
+html:root[data-mode=light]{color-scheme:light;--bg:#fff;--card:#f0f4f9;--ink:#1f1f1f;--mut:#444746;--acc:#0b57d0;--onacc:#fff;--pc:#d3e3fd;--onpc:#041e49;--line:#c4c7c5;--out:#747775;--ok:#146c2e;--bad:#b3261e;--okc:#c4eed0;--badc:#f9dedc}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;overflow-x:clip}
 button,input{font-family:inherit}
@@ -100,7 +100,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .bar:not(.end):not(.hopen) .in>button,.bar:not(.end):not(.hopen) #saved{display:none}
 .bar:not(.end):not(.hopen) #score{text-align:center}
 @media(prefers-reduced-motion:no-preference){.chips button,.tf button,.tok,.spot{transition:background .2s,transform .15s}}
-</style></head><body>
+</style><style>#mode{display:none!important}</style>
+</head><body>
 <div class="wrap">
 <div class="top"><button id="mode" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
 <h1>Lesson 1: Maps &amp; Land Practice Test</h1>
@@ -241,7 +242,7 @@ const who={value:'',addEventListener(){}},hist=$('hist'),hlist=$('hlist'),saved=
 const mode=$('mode'),root=document.documentElement;
 const isDark=()=>{const m=root.dataset.mode||root.dataset.theme;return m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const setMode=m=>{if(m)root.dataset.mode=m;{const d=isDark(),t=d?'Light mode':'Dark mode';mode.innerHTML=d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';mode.setAttribute('aria-label',t);mode.title=t}};
-{let m='light';try{m=localStorage.getItem('ss1-mode')||'light'}catch(e){}setMode(m)}
+setMode('light')
 mode.addEventListener('click',()=>{const m=isDark()?'light':'dark';setMode(m);try{localStorage.setItem('ss1-mode',m)}catch(e){}});
 new MutationObserver(()=>setMode()).observe(root,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setMode());

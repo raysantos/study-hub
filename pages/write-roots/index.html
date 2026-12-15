@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vocab Flash Cards</title>
@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=dark_mode,light_mode&display=block">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: one index card centered on a desk, deck controls above, study buttons below */
 :root {
@@ -28,22 +29,8 @@
   --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --desk: #121a26; --card: #1c2737; --rule: #2a3a52; --margin-line: #d0545d;
-    --ink: #eaf1fb; --muted: #9db0c9; --accent: #7ea6ff; --accent-ink: #0d1626;
-    --pencil: #f3c24a; --good: #4cc48d; --warn: #f08a4b; --chip: #2a3a52;
-    --shadow: 0 10px 28px -12px rgba(0,0,0,.7);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --desk: #121a26; --card: #1c2737; --rule: #2a3a52; --margin-line: #d0545d;
-  --ink: #eaf1fb; --muted: #9db0c9; --accent: #7ea6ff; --accent-ink: #0d1626;
-  --pencil: #f3c24a; --good: #4cc48d; --warn: #f08a4b; --chip: #2a3a52;
-  --shadow: 0 10px 28px -12px rgba(0,0,0,.7);
-  color-scheme: dark;
-}
+
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { min-height: 100%; }
@@ -169,7 +156,7 @@ h1 .s { background: linear-gradient(transparent 60%, var(--pencil) 60%); padding
 .judge.learn { background: var(--card); color: var(--warn); border-color: var(--warn); }
 .judge.know { background: var(--good); color: #fff; }
 :root[data-theme="dark"] .judge.know { color: #0c1a12; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .judge.know { color: #0c1a12; } }
+
 button:focus-visible { outline: 3px solid var(--pencil); outline-offset: 2px; }
 
 .done {
@@ -189,6 +176,44 @@ button:focus-visible { outline: 3px solid var(--pencil); outline-offset: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .bar span { transition: none; } }
 </style>
+<style id="m3">
+:root{color-scheme:light;--m-bg:#fff;--m-card:#f0f4f9;--m-card2:#e9eef6;--m-ink:#1f1f1f;--m-mut:#444746;--m-acc:#0b57d0;--m-onacc:#fff;--m-pc:#d3e3fd;--m-onpc:#041e49;--m-line:#c4c7c5;--m-out:#747775;--m-ok:#146c2e;--m-bad:#b3261e;--m-okc:#c4eed0;--m-badc:#f9dedc}
+:root{--desk:#fff;--card:#f0f4f9;--rule:#dfe3eb;--margin-line:#d3e3fd;--ink:#1f1f1f;--muted:#444746;--accent:#0b57d0;--accent-ink:#fff;--pencil:#d3e3fd;--good:#146c2e;--warn:#b3261e;--chip:#e9eef6;--shadow:none;--display:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;--body:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;color-scheme:light}
+body{background:#fff;font-size:16px}
+.theme-toggle{display:none!important}
+h1{font-weight:400!important;font-size:clamp(1.8rem,5vw,2.25rem)!important;line-height:1.2!important}
+h1 .s,h1 .hl{background:none;color:#0b57d0;padding:0}
+.seg,.tabs{background:transparent;padding:0;gap:8px;border-radius:0}
+.seg button,.tabs button{font:500 14px var(--body);border:1px solid #747775;color:#444746;border-radius:8px;padding:8px 14px;min-height:40px}
+.seg button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:#d3e3fd;border-color:#d3e3fd;color:#041e49;box-shadow:none}
+.tabs{position:sticky;top:0;background:#fff;padding:8px 0}
+.small-btn{font:500 14px var(--body);border:1px solid #747775;background:transparent;color:#0b57d0;border-radius:20px;padding:8px 16px;min-height:40px}
+.bar{height:4px;background:#d3e3fd}.bar span{background:#0b57d0}
+.face{border-radius:28px;background-image:none!important;background-color:#f0f4f9;box-shadow:none}
+.back{background-color:#d3e3fd!important;color:#041e49}
+.tag{font:500 12px var(--body);letter-spacing:.5px;text-transform:none}
+.tag .pill{background:#0b57d0;color:#fff;border-radius:6px}
+.word,.back-word,.q{font-weight:400!important}
+.part{background:#fff;border-radius:8px}.part b{font-weight:500}
+.part.root{background:#0b57d0;color:#fff}
+.say{border:0;background:#fff}
+.nav{background:#fff;border:1px solid #c4c7c5;box-shadow:none;color:#444746}
+.judge{font:500 15px var(--body);border-radius:24px;min-height:48px}
+.judge.learn{background:transparent;color:#0b57d0;border:1px solid #747775}
+.judge.know{background:#0b57d0;color:#fff}
+.done,.sheet,.qitem{background:#f0f4f9;border-radius:24px;box-shadow:none}
+.sheet h2,.done h2{font-weight:400;color:#1f1f1f}
+.big,.vocab b,.home h3{font-weight:500}
+.vocab div{border-left:3px solid #0b57d0}
+.home,.tip,.answer{background:#fff;border-radius:16px}
+.steps li::before{background:#0b57d0}
+.qitem textarea{background:#fff;border:0;border-bottom:2px solid #747775;border-radius:4px 4px 0 0}
+.self button{font:500 13px var(--body);border:1px solid #747775;border-radius:8px;background:transparent}
+.self button[aria-pressed="true"].yes{background:#c4eed0;border-color:#c4eed0;color:#072711}
+.self button[aria-pressed="true"].no{background:#f9dedc;border-color:#f9dedc;color:#410e0b}
+
+</style>
+
 </head>
 <body>
 
