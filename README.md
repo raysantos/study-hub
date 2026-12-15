@@ -64,5 +64,5 @@ Scores live on the device that took the test (Zach's iPad), in localStorage, and
 
 ## Subject colors
 
-Each subject has one color, used for its hub section, icon tile, filter chip, thumbnail background and pages (set in `items.js` and `hub.js`): Math blue #0b57d0 / #dce8ff, Science green #137333 / #d3f1dc, Social Studies orange #b5530b / #ffe3c9, Vocabulary purple #6a3fd2 / #ebe0ff, Writing pink #b3165c / #ffdbea, Spanish teal #00796b / #cff0ec. A thumbnail's background is its subject's light color.
+Each subject has one color, used for its hub section, icon tile, filter chip, thumbnail background and pages (set in `items.js` and `hub.js`): Mathematics blue #0b57d0 / #dce8ff, Science green #137333 / #d3f1dc, Social Studies orange #b5530b / #ffe3c9, English Language Arts (vocabulary and writing) purple #6a3fd2 / #ebe0ff, Spanish teal #00796b / #cff0ec. A thumbnail's background is its subject's light color.
 

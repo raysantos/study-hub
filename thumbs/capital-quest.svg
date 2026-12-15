@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#ffdbea"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#ebe0ff"/>
 <path d="M130 120 l40 40 l70 -80 l70 80 l40 -40 l-20 120 h-180z" fill="#f9ab00" stroke="#b3165c" stroke-width="6" stroke-linejoin="round"/>
 <circle cx="130" cy="115" r="12" fill="#b3165c"/><circle cx="240" cy="75" r="12" fill="#b3165c"/><circle cx="350" cy="115" r="12" fill="#b3165c"/>
 <text x="240" y="330" text-anchor="middle" font-family="Google Sans, Roboto, Arial, sans-serif" font-weight="700" font-size="96" fill="#b3165c">Aa</text></svg>
