@@ -1,128 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><meta name="color-scheme" content="light only">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Topic 4 Practice Test</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: a friendly 4th-grade worksheet, calm and clear
-   IDEA: the printed Topic 4 test sheet, graded in pink pen
-   PICTURE: the worksheet itself, with fill-in area models
-   COLOUR and TYPE: white paper on a wood-grey desk, pencil-grey answers, one pink teacher pen; Atkinson Hyperlegible, Patrick Hand for answers, Caveat for pen marks
-   LAYOUT: one sheet, two columns of questions on wide screens, one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#e9e6df,#16181c);--paper:light-dark(#fff,#23272e);--ink:light-dark(#1d1d1f,#eceef2);--soft:light-dark(#6b6b70,#a3a8b2);--line:light-dark(#2a2a2e,#8b919c);--rule:light-dark(#d8d5ce,#3a3f48);--pen:light-dark(#d81b74,#ff5fa8);--ok:light-dark(#1f7a4d,#5fd39a);--cell:light-dark(#fafaf8,#1c2026);--hi:light-dark(#fff0f6,#3a2230)}
-:root[data-theme=light]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-.sheet{max-width:1000px;margin:clamp(12px,3vw,40px) auto;background:var(--paper);padding:clamp(18px,4vw,48px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.12);position:relative}
-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end;border-bottom:2px solid var(--line);padding-bottom:16px}
-h1{font-size:clamp(28px,4.4vw,42px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
-.sub{color:var(--soft);margin:0}
-.name{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-weight:700}
-.name input{border:0;border-bottom:2px solid var(--line);font:24px "Patrick Hand",cursive;padding:2px 4px;width:min(320px,100%);background:transparent;color:var(--ink)}
-.badge{border:2px solid var(--line);border-top:0;padding:10px 18px;text-align:center;font-size:14px;line-height:1.3;align-self:start}
-.badge b{font-size:26px;display:block}
-.score{position:absolute;right:clamp(16px,6vw,150px);top:clamp(70px,9vw,96px);font:700 52px/1 Caveat,cursive;color:var(--pen);border:3px solid var(--pen);border-radius:50%;width:104px;height:92px;display:grid;place-items:center;transform:rotate(-6deg);opacity:0;transition:opacity .4s}
-.score.on{opacity:1}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
-button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
-button.main{background:var(--pen);border-color:var(--pen);color:#fff}
-button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
-.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.q{border-bottom:1.5px solid var(--rule);padding:22px 0 20px;position:relative}
-.q p{margin:0 0 10px}
-.num{font-weight:700;margin-right:6px}
-.wide{grid-column:1/-1}
-.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin-top:8px}
-.mc label,.ck label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;padding:0 8px;border-radius:8px}
-.mc label:hover,.ck label:hover{background:var(--hi)}
-.mc input,.ck input{width:22px;height:22px;accent-color:var(--pen)}
-.ck{display:grid;gap:2px}
-input.n{font:22px "Patrick Hand",cursive;width:96px;height:44px;text-align:center;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink)}
-input.n.sm{width:70px}
-.ok{color:var(--ok)!important;border-color:var(--ok)!important}
-.bad{color:var(--pen)!important;border-color:var(--pen)!important;background:var(--hi)!important}
-.am{display:grid;gap:0;margin:10px 0;max-width:340px}
-.am .t,.am .s{font:22px "Patrick Hand",cursive;text-align:center;color:var(--soft);padding:2px 8px}
-.am .s{display:grid;place-items:center}
-.am input{font:22px "Patrick Hand",cursive;height:64px;width:100%;text-align:center;border:2px solid var(--line);margin:-1px 0 0 -1px;background:var(--cell);color:var(--ink);border-radius:0}
-.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
-.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
-.lab{font-size:15px;color:var(--soft);margin:6px 0 0}
-table{border-collapse:collapse;margin:8px 0}
-td,th{border:2px solid var(--line);padding:4px 12px;text-align:center}
-th{font-size:15px;line-height:1.2}
-td input.n{width:80px;border:0}
-.bank{display:inline-flex;flex-direction:column;border:2px solid var(--line);padding:6px 14px;margin-right:14px;vertical-align:top;font-size:16px}
-.qtools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.qtools button{min-height:40px;font-size:15px;padding:0 14px}
-.mark{position:absolute;left:-34px;top:12px;font:700 30px/1 Caveat,cursive;color:var(--pen);width:40px;height:40px;border:2.5px solid var(--pen);border-radius:50%;display:none;place-items:center}
-.mark.on{display:grid}
-.mark.good{color:var(--ok);border-color:var(--ok)}
-.note{font:700 22px/1.25 Caveat,cursive;color:var(--pen);margin-top:8px;display:none}
-.note.on{display:block}
-.key{font-size:15px;margin-top:8px;padding:10px 12px;border-left:4px solid var(--pen);background:var(--hi);display:none}
-.key.on{display:block}
-.eq{font-size:15px;color:var(--soft)}
-.foot{color:var(--soft);font-size:14px;margin:20px 0 0;text-align:center}
-@media(max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}.mark{left:auto;right:0}.score{position:static;margin:12px 0 0 auto}}
-@media(max-width:600px){header{grid-template-columns:minmax(0,1fr)}.badge{display:none}.mc{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.score{transition:none}}
+<html lang="en"><head><meta charset="utf-8">
+<meta name="hub-subject" content="math">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplying 2-Digit Numbers Practice Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../testkit.css">
+<style>.q.custom>p:first-of-type{display:inline}
+.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;margin-top:8px}
+.mc label,.ck label{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.mc input,.ck input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.ck{display:grid;gap:0;margin-top:8px}
+input.n{font:500 18px "Google Sans",Roboto,sans-serif;width:96px;height:44px;text-align:center;border:0;border-bottom:2px solid var(--out);border-radius:4px 4px 0 0;background:var(--card);color:var(--ink);margin:0 6px}
+input.n.sm{width:72px}
+input.n:focus,.am input:focus{outline:0;border-bottom-color:var(--acc);background:var(--pc)}
+input.ok{color:var(--ok)!important;border-color:var(--ok)!important;background:var(--okc)!important}
+input.bad{color:var(--bad)!important;border-color:var(--bad)!important;background:var(--badc)!important}
+.am{display:grid;gap:0;margin:12px 0;max-width:340px}
+.am .t,.am .s{font-size:18px;text-align:center;color:var(--mut);padding:2px 8px;display:grid;place-items:center}
+.am input{font:500 18px "Google Sans",Roboto,sans-serif;height:60px;width:100%;text-align:center;border:1px solid var(--out);margin:-1px 0 0 -1px;background:var(--card);color:var(--ink);border-radius:0}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 24px}
+.lab{font-size:14px;color:var(--mut);margin:8px 0 0}
+.eq{font-size:15px;color:var(--mut)}
+table{border-collapse:collapse;margin:10px 0}
+td,th{border:1px solid var(--out);padding:6px 12px;text-align:center}
+th{font-size:14px;font-weight:500;line-height:1.2;color:var(--mut)}
+td input.n{width:80px;margin:0}
+.bank{display:inline-flex;flex-direction:column;background:var(--card);border-radius:12px;padding:8px 16px;margin:10px 14px 10px 0;vertical-align:top;font-size:15px}
 </style>
-<style id="m3">
-:root{color-scheme:light;--m-bg:#fff;--m-card:#f0f4f9;--m-card2:#e9eef6;--m-ink:#1f1f1f;--m-mut:#444746;--m-acc:#0b57d0;--m-onacc:#fff;--m-pc:#d3e3fd;--m-onpc:#041e49;--m-line:#c4c7c5;--m-out:#747775;--m-ok:#146c2e;--m-bad:#b3261e;--m-okc:#c4eed0;--m-badc:#f9dedc}
-:root,:root[data-theme]{color-scheme:light!important;--bg:#fff;--paper:#fff;--ink:#1f1f1f;--soft:#444746;--line:#747775;--rule:#e3e3e3;--pen:#0b57d0;--ok:#146c2e;--cell:#f0f4f9;--hi:#d3e3fd}
-body{font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;background:#fff}
-.sheet{box-shadow:none;max-width:1040px;padding:clamp(16px,4vw,40px)}
-header{border-bottom:1px solid var(--m-line)}
-h1{font-weight:500;letter-spacing:-.01em}
-.name input,input.n{border-bottom-width:1px;font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;font-size:20px}
-.badge{border:0;background:var(--m-card);border-radius:16px;padding:12px 18px}
-.badge b{font-weight:500}
-.score{font:500 30px/1 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;border:0;background:var(--m-pc);color:var(--m-onpc);border-radius:20px;transform:none;width:auto;height:auto;padding:14px 18px}
-button{font:500 15px "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;border:1px solid var(--m-out);color:var(--m-acc);background:#fff;border-radius:24px;min-height:44px}
-button.main{background:var(--m-acc);border-color:var(--m-acc);color:#fff}
-.qtools button{border-color:var(--m-out)}
-.q{border-bottom:1px solid var(--m-line)}
-.num{color:var(--m-acc);font-weight:500}
-.mc label:hover,.ck label:hover{background:var(--m-card)}
-.am .t,.am .s,.am input{font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;font-size:20px}
-.am input{border:1px solid var(--m-out);background:var(--m-card)}
-td,th{border:1px solid var(--m-out)}
-.bank{border:0;background:var(--m-card);border-radius:12px}
-.mark{font:500 20px/1 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif;border-width:2px}
-.note{font:500 16px/1.4 "Google Sans","Google Sans Text",Roboto,system-ui,sans-serif}
-.key{border-left:0;border-radius:12px;background:var(--m-card)}
-.bad{color:var(--m-bad)!important;border-color:var(--m-bad)!important;background:var(--m-badc)!important}
-.mark:not(.good),.note{color:var(--m-bad);border-color:var(--m-bad)}
-
-</style>
-
-</head>
-<body>
-<main class="sheet">
-  <header>
-    <div>
-      <h1>Multiplying 2-digit numbers</h1>
-      <p class="sub">Practice test. Fill in the area models, then check each answer or grade the whole test.</p>
-      <div class="name"><span>Name</span><input id="nm" value="" placeholder="Your name" aria-label="Name"></div>
-    </div>
-    <div class="badge">Topic <b>4</b>Practice</div>
-  </header>
-  <div class="score" id="score" aria-live="polite"></div>
-  <div class="tools">
-    <button class="main" id="grade">Grade my test</button>
-    <button id="fresh">New numbers</button>
-    <button id="clear">Start over</button>
-  </div>
-  <section class="qs" id="qs"></section>
-  <p class="foot">Key words: <b>total, in all, altogether</b> → add. <b>Difference, how much more</b> → subtract. Count your zeros: 20 × 40 → 2 × 4 = 8, add 2 zeros → 800.</p>
-</main>
+</head><body>
 <script>
-{
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[R(0,a.length-1)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -137,9 +45,8 @@ const am=(a,b,final=true,label='')=>{const A=parts(a),B=parts(b);let h=`${label?
 const mc=(name,opts,correct)=>`<div class="mc">${shuf(opts).map((o,i)=>`<label><input type="radio" name="${name}" value="${o}"> ${o}</label>`).join('')}</div>`;
 const uniq=(c,list)=>{const s=[c];for(const x of list)if(!s.includes(x)&&s.length<4)s.push(x);let k=1;while(s.length<4)s.push(c+'?'.repeat(k++));return s};
 
-let Q=[];
 function build(){
-  Q=[];
+  const Q=[];
   // 1 rounding
   {const h=pick([12,13,14,17,18,19,21,22,23,27,28,29,31,32]),w=pick([38,41,42,48,49,51,52,58,59,61]);const rh=Math.round(h/10)*10,rw=Math.round(w/10)*10;
    const c=`${rh} × ${rw}`;const o=uniq(c,[`${rh===10?20:rh-10} × ${rw}`,`${rh} × ${rw+10}`,`${h} × ${rw+10}`,`10 × ${rw}`]);
@@ -207,26 +114,18 @@ function build(){
      <div class="models"><div>${am(L,W,true,'Biggest painting')}</div><div>${am(l,w,true,'Smallest painting')}</div></div><div class="row">${inp(A1-A2,'fin main')}<span>square inches</span></div>`,
      key:`Biggest: ${L} × ${W} = ${f(A1)}. Smallest: ${l} × ${w} = ${A2}. "Difference" means subtract: ${f(A1)} − ${A2} = ${f(A1-A2)}.`,
      check:el=>{const r=std(el);const v=num(el.querySelector('.main').value);if(v===A1+A2)r.tip='You added. "Difference" means subtract the smaller area from the bigger one!';return r}})}
-  render();
+  return Q;
 }
 function chk(el){let ok=0,all=0,okF=0,zero=false;el.querySelectorAll('input[data-v]').forEach(i=>{const v=num(i.value),c=+i.dataset.v,g=v===c;all++;if(g){ok++;if(i.classList.contains('fin'))okF++}
   i.classList.toggle('ok',g);i.classList.toggle('bad',!g);if(!g&&v&&(v*10===c||v*100===c||v===c*10))zero=true});return{ok,all,okF,zero}}
 function std(el){const r=chk(el);const finals=el.querySelectorAll('.main').length?el.querySelectorAll('.main'):el.querySelectorAll('.fin');
   const fOk=[...finals].every(i=>num(i.value)===+i.dataset.v);const s=fOk?1:r.ok/r.all>=.5?.5:0;
   return{s,tip:r.zero?'Count your zeros! 20 × 40 → 2 × 4 = 8, then add 2 zeros → 800.':'Check each box: top number × side number, then add all the boxes.'}}
-function render(){document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q${q.wide?' wide':''}" data-i="${i}"><span class="mark"></span><p><span class="num">${i+1}.</span></p>${q.body}
-  <div class="qtools"><button data-a="check">Check</button><button data-a="show">Show me how</button></div><div class="note"></div><div class="key">${q.key}</div></div>`).join('').replace(/<p><span class="num">(\d+)\.<\/span><\/p><p>/g,'<p><span class="num">$1.</span>');
-  document.getElementById('score').classList.remove('on')}
-function grade(i){const el=document.querySelector(`.q[data-i="${i}"]`);const r=Q[i].check(el);const m=el.querySelector('.mark'),n=el.querySelector('.note');
-  m.textContent=r.s===1?'✓':r.s===.5?'½':'✗';m.className='mark on'+(r.s===1?' good':'');n.textContent=r.s===1?'':r.tip;n.classList.toggle('on',r.s<1);return r.s}
-document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.q').dataset.i;
-  if(b.dataset.a==='check')grade(i);else b.closest('.q').querySelector('.key').classList.toggle('on')});
-document.getElementById('grade').addEventListener('click',()=>{let t=0;Q.forEach((_,i)=>t+=grade(i));const pct=Math.round(t/Q.length*100);window.HubScore&&HubScore.save('t4-attempts',t,Q.length);const s=document.getElementById('score');s.textContent=pct;s.classList.add('on');s.setAttribute('aria-label',`Score ${t} out of ${Q.length}, ${pct} percent`);window.scrollTo({top:0,behavior:'smooth'})});
-document.getElementById('fresh').addEventListener('click',build);
-document.getElementById('clear').addEventListener('click',render);
-build();
-}
+const filled=el=>{const t=[...el.querySelectorAll('input:not([type=radio]):not([type=checkbox])')];return t.length?t.every(i=>i.value.trim()):el.querySelectorAll('input:checked').length>0};
+window.TEST={key:"t4-attempts",subject:"math",title:"Multiplying 2-Digit Numbers Practice Test",sub:"Fill in the area models and answer each question. New numbers every time you try again.",parts:()=>{
+ const Q=build().map(q=>({t:"custom",body:q.body,key:"How to solve: "+q.key,check:q.check,answered:filled}));
+ return [{title:"Part A: Estimate and multiply",qs:Q.slice(0,5)},{title:"Part B: Tables and word problems",qs:Q.slice(5)}]}};
 </script>
+<script src="../../testkit.js"></script>
 <script src="../../hub.js"></script>
-</body>
-</html>
+</body></html>

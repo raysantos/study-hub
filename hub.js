@@ -10,11 +10,15 @@ window.HubScore = {
     } catch (e) {}
   }
 };
+window.HubSubjects = {math:["#0b57d0","#dce8ff","#041e49","#c7d9ff"],science:["#137333","#d3f1dc","#072711","#bde6c9"],social:["#b5530b","#ffe3c9","#3d1a00","#ffd2ab"],words:["#6a3fd2","#ebe0ff","#21005d","#dccbff"],writing:["#b3165c","#ffdbea","#3e0021","#ffc6dc"],spanish:["#00796b","#cff0ec","#00201c","#b5e6e0"]}; // subject: [ink, tint, on-tint, hover]
 (() => {
+  const m = document.querySelector('meta[name="hub-subject"]'), c = HubSubjects[m && m.content] || HubSubjects.math;
+  const r = document.documentElement.style;
+  [["--acc", 0], ["--pc", 1], ["--onpc", 2], ["--m-acc", 0], ["--m-pc", 1], ["--m-onpc", 2]].forEach(([v, i]) => r.setProperty(v, c[i]));
   const st = document.createElement("style");
   st.textContent = `.hub-bar{position:relative;z-index:50;padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-left)) 0}
-.hub-back{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px 0 10px;border-radius:20px;background:#d3e3fd;color:#041e49;font:500 14px/1 "Google Sans",Roboto,system-ui,sans-serif;letter-spacing:.1px;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.hub-back:hover{background:#c2d7fb}.hub-back:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
+.hub-back{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px 0 10px;border-radius:20px;background:${c[1]};color:${c[2]};font:500 14px/1 "Google Sans",Roboto,system-ui,sans-serif;letter-spacing:.1px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:${c[3]}}.hub-back:focus-visible{outline:2px solid ${c[0]};outline-offset:2px}
 .hub-back svg{width:20px;height:20px;fill:currentColor}
 @media print{.hub-bar{display:none}}`;
   document.head.append(st);

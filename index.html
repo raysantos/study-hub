@@ -37,7 +37,7 @@ h1{font-size:clamp(32px,5vw,40px);line-height:1.2;font-weight:400;margin:8px 0 0
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--out);background:transparent;color:var(--mut);font-size:14px;font-weight:500;cursor:pointer;margin-block:2px}
 .chip .ms{font-size:18px;vertical-align:0;display:none}
-.chip[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:var(--onpc);padding-left:10px}
+.chip[aria-pressed=true]{background:var(--t,var(--pc));border-color:var(--t,var(--pc));color:var(--c,var(--onpc));padding-left:10px}
 .chip[aria-pressed=true] .ms{display:inline-block}
 
 /* up next */
@@ -174,7 +174,7 @@ section{margin-top:40px}
   // Chips filter the sections; the choice is remembered on this device
   const chips = $("#chips");
   chips.innerHTML = `<button class="chip" data-k="all"><span class="ms" aria-hidden="true">check</span>All</button>` +
-    order.map(k => `<button class="chip" data-k="${k}"><span class="ms" aria-hidden="true">check</span>${esc(subjects[k].name)}</button>`).join("");
+    order.map(k => `<button class="chip" data-k="${k}" style="--c:${subjects[k].ink};--t:${subjects[k].tint}"><span class="ms" aria-hidden="true">check</span>${esc(subjects[k].name)}</button>`).join("");
   function pick(k){
     if (k !== "all" && !order.includes(k)) k = "all";
     chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));

@@ -11,26 +11,29 @@ No build step. The files are:
 | `index.html` | The page: layout, styles, and the script that draws the cards. |
 | `items.js` | **The data.** Every test and guide, plus the subject list. |
 | `pages/<id>/` | The tests and study guides themselves, one folder each (with their audio and pictures). |
-| `hub.js` | Loaded by every page: adds the "Study Hub" back button and `HubScore.save()`. |
+| `hub.js` | Loaded by every page: adds the "Study Hub" back button, the subject colors (`HubSubjects`) and `HubScore.save()`. |
+| `testkit.js` + `testkit.css` | The one test format every test uses (the Map Skills / Long Division layout). |
 | `thumbs/<id>.svg` | One thumbnail per item, each its own picture (480×360). |
 | `icons/` | Home-screen icon (`icon.svg` is the source; the PNGs are rendered from it). |
 | `manifest.webmanifest` | Lets it open full screen like an app. |
 
 ## Adding a new test or study guide
 
-1. Put the page in `pages/<id>/index.html` (plus any audio or images beside it). Before `</body>` add:
+1. **Tests** all use the same format: parts on one page, no name box, a bottom bar that counts answers and shows **Check answers** at the end, the "you skipped" / "did you check your work?" dialog, a % score with **See what's wrong**, Past tries, and answers saved if Zach leaves mid-test. Make `pages/<id>/index.html` like `pages/bones-test/index.html`:
 
    ```html
+   <meta name="hub-subject" content="math">          <!-- in <head>: sets the subject color -->
+   <link rel="stylesheet" href="../../testkit.css">
+   ...
+   <body>
+   <script>window.TEST = { key: "<id>-attempts", title: "Topic Practice Test", parts: [ … ] };</script>
+   <script src="../../testkit.js"></script>
    <script src="../../hub.js"></script>
    ```
 
-   That gives it the back button. When a test is graded, save the score so the hub can show it:
+   `testkit.js` lists the question types (pick a word, type an answer, choice, true/false, pick several, custom). Scores save to `localStorage[key]` for the hub. **Study guides and other pages** add the same `hub-subject` meta and `<script src="../../hub.js"></script>` before `</body>`; use `var(--acc)` / `var(--pc)` for the subject color.
 
-   ```js
-   window.HubScore && HubScore.save("<id>-attempts", score, total);
-   ```
-
-   No Claude-only features (`window.claude`, the artifact database): GitHub Pages can't run them. Keep names, schools and family details out; this repo is public.
+   No Claude-only features (`window.claude`, the artifact database): GitHub Pages can't run them. Keep names, schools and family details out; this repo is public, and there's no name box.
 
 2. Add one line at the **top** of `items` in `items.js`:
 
@@ -58,3 +61,8 @@ No build step. The files are:
 ## Scores
 
 Scores live on the device that took the test (Zach's iPad), in localStorage, and the hub reads them each time it opens. They don't sync between devices.
+
+## Subject colors
+
+Each subject has one color, used for its hub section, icon tile, filter chip, thumbnail background and pages (set in `items.js` and `hub.js`): Math blue #0b57d0 / #dce8ff, Science green #137333 / #d3f1dc, Social Studies orange #b5530b / #ffe3c9, Words purple #6a3fd2 / #ebe0ff, Writing pink #b3165c / #ffdbea, Spanish teal #00796b / #cff0ec. A thumbnail's background is its subject's light color.
+

@@ -20,7 +20,7 @@ window.HUB = {
     {"id": "family-tree-talk", "title": "Family Tree Presentation Lines", "subject": "spanish", "kind": "Study guide", "date": "2026-11-30", "url": "https://claude.ai/artifact/3Nqu5tHJ4H4gYLNSfi5p3S"},
     {"id": "multiply-2-digit", "title": "Multiplying 2-Digit Numbers Practice Test", "subject": "math", "kind": "Test", "tag": "Topic 4", "date": "2026-11-23", "url": "pages/multiply-2-digit/", "scoreKey": "t4-attempts", "score": {"tries": 0}},
     {"id": "space-roots", "title": "Space Is the Place Flash Cards", "subject": "words", "kind": "Flash cards", "tag": "astr · sol · luna", "date": "2026-11-17", "url": "pages/space-roots/"},
-    {"id": "lenape-test", "title": "Lenape Test Prep", "subject": "social", "kind": "Test", "tag": "Chapter 3", "date": "2026-10-18", "url": "pages/lenape-test/", "scoreKey": "lenape-attempts", "score": {"tries": 0}},
+    {"id": "lenape-test", "title": "Lenape Practice Test", "subject": "social", "kind": "Test", "tag": "Chapter 3", "date": "2026-10-18", "url": "pages/lenape-test/", "scoreKey": "lenape-attempts", "score": {"tries": 0}},
     {"id": "lenape-guide", "title": "Lenni Lenape Study Guide", "subject": "social", "kind": "Study guide", "tag": "Chapter 3", "date": "2026-10-18", "url": "pages/lenape-guide/"},
     {"id": "capital-quest", "title": "Capital Quest", "subject": "writing", "kind": "Game", "tag": "Capital letters", "date": "2026-10-17", "url": "pages/capital-quest/"},
     {"id": "adding-guide", "title": "Adding Greater Numbers Study Guide", "subject": "math", "kind": "Study guide", "tag": "Topic 2", "date": "2026-10-15", "url": "pages/adding-guide/"},
