@@ -64,7 +64,7 @@ section{margin-top:40px}
 .card:active{background:var(--card2)}
 .card img,.card .th{display:block;width:calc(100% - 16px);margin:8px 8px 0;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;background:var(--t)}
 .card.past img,.card.past .th{filter:grayscale(.5);opacity:.75}.card.past .b{opacity:.8}
-.olds{display:contents}.olds[hidden],.pile[hidden]{display:none}
+.olds{display:contents}.olds .card{position:relative;will-change:transform}.olds[hidden],.pile[hidden]{display:none}
 .pile{position:relative;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:inherit;margin:0 14px 14px 0;display:flex}
 .pile::before,.pile::after{content:"";position:absolute;inset:0;border-radius:16px;background:#e3e8ef;box-shadow:0 1px 2px #0002}
 .pile::before{transform:translate(14px,14px) rotate(2.5deg)}.pile::after{transform:translate(7px,7px) rotate(1.2deg);background:#e9eef4}
@@ -193,11 +193,36 @@ section{margin-top:40px}
         return now.map(card).join("") + pile(old) + `<div class="olds" hidden>${old.map(card).join("")}<button class="fold" type="button">Stack them again</button></div>`; })()}</div></section>`;
   }).join("");
 
+  // Past-test pile: cards deal out of the stack, and gather back into it
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   $("#sections").addEventListener("click", e => {
     const p = e.target.closest(".pile"), f = e.target.closest(".fold"); if (!p && !f) return;
-    const g = (p || f).closest(".grid"), open = !!p;
-    g.querySelector(".pile").hidden = open; g.querySelector(".olds").hidden = !open;
-    if (open) g.querySelector(".olds .card")?.focus({ preventScroll: true });
+    const g = (p || f).closest(".grid"), pileEl = g.querySelector(".pile"), olds = g.querySelector(".olds");
+    const cards = () => [...olds.querySelectorAll(".card")];
+    const from = (c, r, i) => { const q = c.getBoundingClientRect();
+      return `translate(${r.left - q.left + i * 7}px,${r.top - q.top + i * 7}px) rotate(${i * 1.5}deg) scale(${r.width / q.width})`; };
+    if (p) {
+      const r = pileEl.getBoundingClientRect();
+      pileEl.hidden = true; olds.hidden = false;
+      if (calm) return;
+      const fold = olds.querySelector(".fold"); fold.style.opacity = 0;
+      cards().forEach((c, i) => {
+        c.style.transition = "none"; c.style.zIndex = 10 - i; c.style.transform = from(c, r, Math.min(i, 2));
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          c.style.transition = `transform .5s cubic-bezier(.2,.8,.2,1) ${i * 70}ms`; c.style.transform = "";
+          c.addEventListener("transitionend", () => { c.style.cssText = ""; }, { once: true });
+        }));
+      });
+      setTimeout(() => { fold.style.transition = "opacity .3s"; fold.style.opacity = ""; }, 400);
+    } else {
+      const done = () => { olds.hidden = true; pileEl.hidden = false; cards().forEach(c => c.style.cssText = ""); };
+      if (calm) return done();
+      pileEl.hidden = false; const r = pileEl.getBoundingClientRect(); pileEl.hidden = true;
+      const cs = cards(); olds.querySelector(".fold").style.opacity = 0;
+      cs.forEach((c, i) => { c.style.zIndex = 10 - i; c.style.transition = `transform .4s cubic-bezier(.4,0,.6,1) ${(cs.length - 1 - i) * 50}ms, opacity .2s ${(cs.length - 1 - i) * 50 + 300}ms`;
+        c.style.transform = from(c, r, Math.min(i, 2)); });
+      setTimeout(() => { olds.querySelector(".fold").style.opacity = ""; done(); pileEl.animate([{ transform: "scale(.97)" }, { transform: "none" }], { duration: 200 }); }, 420 + cs.length * 50);
+    }
   });
 
   // Chips filter the sections; the choice is remembered on this device
