@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Hub</title>
+<meta name="description" content="Practice tests and study guides, by subject.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study Hub">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0&icon_names=chevron_right,event,local_fire_department,trophy&display=block">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fff; --ink:#1b1f27; --mut:#5d6573; --line:#e6e1d6;
+  --good:#137333; --ok:#a05a00; --low:#b3261e;
+  --shadow:0 1px 2px rgba(27,31,39,.06),0 8px 24px -12px rgba(27,31,39,.25);
+  --display:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;
+  --body:"Nunito",ui-rounded,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#15171c;--card:#1f232b;--ink:#eef0f4;--mut:#a3acbb;--line:#2e333d;--good:#6dd58c;--ok:#f5b84a;--low:#ff8a80;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.35 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) max(20px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 48px) max(20px,env(safe-area-inset-left))}
+h1{font:700 clamp(36px,6vw,52px)/1 var(--display);margin:0;letter-spacing:-.01em}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";font-size:20px;display:inline-block;vertical-align:-4px}
+
+/* subject chips */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:20px -20px 0;padding:2px 20px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px var(--body);cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.chip[aria-pressed=true] i{background:#fff}
+
+/* up next */
+.next{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;align-items:center;gap:20px;margin:24px 0 8px;padding:14px 20px 14px 14px;border-radius:24px;background:var(--card);box-shadow:var(--shadow);color:inherit;text-decoration:none}
+.next img{width:100%;aspect-ratio:4/3;border-radius:16px;display:block}
+.next .when{display:inline-flex;align-items:center;gap:6px;font:700 14px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.next h2{font:700 clamp(22px,3vw,30px)/1.15 var(--display);margin:6px 0 4px}
+.next .sub{color:var(--mut)}
+.next .go{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+.next .go .ms{font-size:28px;vertical-align:0}
+
+/* sections */
+section{margin-top:36px}
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.sh i{width:14px;height:14px;border-radius:5px;background:var(--c)}
+.sh h2{font:700 24px/1 var(--display);margin:0}
+.sh span{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+
+/* cards */
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:22px;box-shadow:var(--shadow);color:inherit;text-decoration:none;overflow:hidden;transition:transform .15s ease}
+.card:active{transform:scale(.97)}
+@media (hover:hover){.card:hover{transform:translateY(-3px)}}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--t)}
+.card .b{padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.kind{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.kind b{color:var(--mut);font-weight:700}
+.card h3{font:600 19px/1.2 var(--display);margin:0}
+.new{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:8px;background:var(--c);color:#fff;font:800 11px/1.5 var(--body);letter-spacing:.08em;vertical-align:1px}
+:root{--lift:0%}
+@media (prefers-color-scheme:dark){:root{--lift:45%}}
+.kind,.next .when{color:color-mix(in srgb,var(--c),#fff var(--lift))}
+.score{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar u{display:block;height:100%;border-radius:4px;background:var(--sc)}
+.pct{font:700 18px var(--display);color:var(--sc)}
+.score .ms{color:var(--sc);font-size:18px}
+.untried{color:var(--mut);font-size:14px}
+
+:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
+@media (max-width:640px){
+  .next{grid-template-columns:110px minmax(0,1fr);padding:10px 14px 10px 10px;gap:14px}
+  .next .go{display:none}
+  .next h2{font-size:20px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card h3{font-size:16px}
+  .card .b{padding:10px 12px 12px}
+  .kind{font-size:11px}
+  .score{font-size:12px;gap:6px}
+  .pct{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Study Hub</h1>
+  <nav class="chips" id="chips" aria-label="Subjects"></nav>
+  <div id="next"></div>
+  <div id="sections"></div>
+</main>
+<script src="items.js"></script>
+<script>
+(() => {
+  const {subjects, items} = window.HUB;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const today = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+  const day = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+  const daysFrom = s => Math.round((day(s) - today) / 864e5);
+  const thumb = it => it.thumb || `thumbs/${it.id}.svg`;
+  const sorted = [...items].sort((a,b) => b.date.localeCompare(a.date));
+
+  function scoreHTML(it){
+    const s = it.score;
+    if (!s) return "";
+    if (!s.tries) return `<div class="score"><span class="untried">Not tried yet</span></div>`;
+    const pct = Math.round(100 * s.best / s.total);
+    const sc = pct >= 90 ? "var(--good)" : pct >= 70 ? "var(--ok)" : "var(--low)";
+    const icon = pct === 100 ? `<span class="ms" aria-hidden="true">trophy</span>` : "";
+    const tries = `${s.tries} ${s.tries === 1 ? "try" : "tries"}`;
+    return `<div class="score" style="--sc:${sc}" aria-label="Best score ${pct} percent, ${tries}">
+      ${icon}<span class="pct">${pct}%</span><span class="bar"><u style="width:${pct}%"></u></span><span>${tries}</span></div>`;
+  }
+
+  function card(it){
+    const sub = subjects[it.subject];
+    const isNew = daysFrom(it.date) >= -7;
+    return `<a class="card" href="${esc(it.url)}" style="--c:${sub.ink};--t:${sub.tint}">
+      <img src="${esc(thumb(it))}" alt="" loading="lazy">
+      <div class="b">
+        <div class="kind">${isNew ? `<span class="new">New</span>` : ""}${esc(it.kind)}${it.tag ? ` <b>· ${esc(it.tag)}</b>` : ""}</div>
+        <h3>${esc(it.title)}</h3>
+        ${scoreHTML(it)}
+      </div></a>`;
+  }
+
+  // Up next: the soonest test date that hasn't passed
+  const upcoming = sorted.filter(it => it.testDate && daysFrom(it.testDate) >= 0)
+                         .sort((a,b) => a.testDate.localeCompare(b.testDate))[0];
+  if (upcoming){
+    const sub = subjects[upcoming.subject], n = daysFrom(upcoming.testDate);
+    const when = n === 0 ? "Test today" : n === 1 ? "Test tomorrow"
+      : n < 7 ? `Test ${day(upcoming.testDate).toLocaleDateString("en-US",{weekday:"long"})}`
+      : `Test ${day(upcoming.testDate).toLocaleDateString("en-US",{month:"short",day:"numeric"})}`;
+    $("#next").innerHTML = `<a class="next" href="${esc(upcoming.url)}" style="--c:${sub.ink}">
+      <img src="${esc(thumb(upcoming))}" alt="">
+      <div><div class="when"><span class="ms" aria-hidden="true">event</span>${when}</div>
+      <h2>${esc(upcoming.title)}</h2><div class="sub">${esc(sub.name)}${upcoming.tag ? " · " + esc(upcoming.tag) : ""}</div></div>
+      <span class="go" aria-hidden="true"><span class="ms">chevron_right</span></span></a>`;
+  }
+
+  // Subjects in order of most recent item
+  const order = [];
+  sorted.forEach(it => { if (!order.includes(it.subject)) order.push(it.subject); });
+
+  $("#sections").innerHTML = order.map(k => {
+    const list = sorted.filter(it => it.subject === k), sub = subjects[k];
+    return `<section data-subject="${k}" style="--c:${sub.ink}">
+      <div class="sh"><i></i><h2>${esc(sub.name)}</h2><span>${list.length}</span></div>
+      <div class="grid">${list.map(card).join("")}</div></section>`;
+  }).join("");
+
+  // Chips filter the sections; the choice is remembered on this device
+  const chips = $("#chips");
+  chips.innerHTML = `<button class="chip" data-k="all">All</button>` +
+    order.map(k => `<button class="chip" data-k="${k}" style="--c:${subjects[k].ink}"><i></i>${esc(subjects[k].name)}</button>`).join("");
+  function pick(k){
+    if (k !== "all" && !order.includes(k)) k = "all";
+    chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    document.querySelectorAll("section").forEach(s => s.hidden = k !== "all" && s.dataset.subject !== k);
+    $("#next").hidden = k !== "all" && upcoming && upcoming.subject !== k;
+    try { localStorage.setItem("hub-subject", k); } catch(e){}
+  }
+  chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) pick(b.dataset.k); });
+  let saved = "all"; try { saved = localStorage.getItem("hub-subject") || "all"; } catch(e){}
+  pick(saved);
+})();
+</script>
+</body>
+</html>

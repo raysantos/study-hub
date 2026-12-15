@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#e3ecff"/>
+<rect x="90" y="80" width="200" height="150" rx="10" fill="#0b57d0"/>
+<rect x="300" y="80" width="90" height="150" rx="10" fill="#4f8df7"/>
+<rect x="90" y="240" width="200" height="60" rx="10" fill="#8fb6ff"/>
+<rect x="300" y="240" width="90" height="60" rx="10" fill="#f29900"/>
+<text x="190" y="65" text-anchor="middle" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="34" fill="#0b57d0">30</text>
+<text x="345" y="65" text-anchor="middle" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="34" fill="#0b57d0">6</text>
+<text x="70" y="165" text-anchor="end" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="34" fill="#0b57d0">20</text>
+<text x="70" y="282" text-anchor="end" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="34" fill="#0b57d0">4</text>
+<text x="190" y="168" text-anchor="middle" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="38" fill="#fff">600</text>
+<text x="345" y="168" text-anchor="middle" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="34" fill="#fff">120</text>
+<text x="190" y="282" text-anchor="middle" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="30" fill="#0b2a66">120</text>
+<text x="345" y="282" text-anchor="middle" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="30" fill="#fff">24</text></svg>

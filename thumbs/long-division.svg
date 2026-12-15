@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#dce8ff"/>
+<circle cx="400" cy="70" r="90" fill="#c4d8ff"/>
+<path d="M120 120 Q150 190 120 270" fill="none" stroke="#0b57d0" stroke-width="14" stroke-linecap="round"/>
+<path d="M120 120 H390" stroke="#0b57d0" stroke-width="14" stroke-linecap="round"/>
+<text x="48" y="240" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="96" fill="#0b57d0">7</text>
+<text x="150" y="240" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="96" fill="#14213d">846</text>
+<text x="150" y="100" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="64" fill="#f29900" letter-spacing="6">120</text>
+<text x="290" y="100" font-family="Fredoka, Nunito, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="40" fill="#5f6b7a">R6</text></svg>

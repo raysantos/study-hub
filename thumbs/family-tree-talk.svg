@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#dcf5f1"/>
+<path d="M80 70 h260 a30 30 0 0 1 30 30 v100 a30 30 0 0 1 -30 30 h-170 l-50 45 v-45 h-40 a30 30 0 0 1 -30 -30 v-100 a30 30 0 0 1 30 -30z" fill="#00796b"/>
+<text x="210" y="170" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="64" fill="#fff">¡Hola!</text>
+<path d="M300 220 h100 a24 24 0 0 1 24 24 v40 a24 24 0 0 1 -24 24 h-10 v34 l-36 -34 h-54 a24 24 0 0 1 -24 -24 v-40 a24 24 0 0 1 24 -24z" fill="#ffca28"/>
+<text x="350" y="278" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="32" fill="#5d4037">Me llamo</text></svg>
