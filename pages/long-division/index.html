@@ -111,6 +111,15 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .fld.bad{background:var(--badc)!important;border-bottom-color:var(--bad)!important}
 .ldhint{text-align:center;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:13px;color:var(--mut)}
 .ldhint b{font-weight:500;color:var(--ink)}
+/* borrowing: tap a top digit to take one away and give the next digit ten */
+.ld .bw{position:relative;display:inline-block;line-height:1}
+.ld .bw s{text-decoration:none;color:var(--mut);background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--acc) calc(50% - 1.5px),var(--acc) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.ld .bw b{position:absolute;bottom:72%;left:62%;font-size:16px;font-weight:700;color:var(--acc);background:var(--bg);border-radius:4px;padding:0 2px;line-height:1.1;animation:bpop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes bpop{from{transform:translateY(6px) scale(.6);opacity:0}}
+.ld .dd[data-p]{cursor:pointer}
+.ld .dd.bt,.ld .fld.cells i.bt{outline:1.5px dashed var(--acc);outline-offset:-3px;border-radius:6px}
+.ld .dd.nope,.ld .fld.cells i.nope{animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 /* words to know */
 .lbody{padding:0 0 20px}
 .lbody h3:first-child{margin-top:4px}
@@ -318,13 +327,13 @@ function ldGrid(i,N,d){
   const {dig,n,p0,st}=ldSteps(N,d);let h=`<div class="ld" style="grid-template-columns:var(--cw) repeat(${n},var(--cw)) auto">`;
   h+=`<span class="fld cells quo" data-k="${i}" data-n="${n-p0}" data-al="l" data-max="${n-p0}" role="textbox" tabindex="0" aria-label="Quotient" style="--n:${n-p0};grid-row:1;grid-column:${G(p0)}/${G(n-1)+1}"></span>`;
   h+=`<span class="c rbox" style="grid-row:1;grid-column:${G(n-1)+1}">R <span class="fld" data-k="${i}r" data-max="1" role="textbox" tabindex="0" aria-label="Remainder"></span></span>`;
-  h+=`<span class="c dv" style="grid-row:2;grid-column:1">${d}</span>`+dig.map((x,p)=>`<span class="c dd${p===0?' first':''}" style="grid-row:2;grid-column:${G(p)}">${x}</span>`).join('');
+  h+=`<span class="c dv" style="grid-row:2;grid-column:1">${d}</span>`+dig.map((x,p)=>`<span class="c dd${p===0?' first':''}"${p<=p0?` data-q="${i}" data-p="${p}"`:''} style="grid-row:2;grid-column:${G(p)}">${x}</span>`).join('');
   st.forEach((s,k)=>{const r1=3+2*k,r2=4+2*k,a=G(s.p)-s.L+1;
     h+=`<span class="c sign" style="grid-row:${r1};grid-column:${a-1}">−</span>`;
     h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
     const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
     h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
-  return `<div class="ldw">${h}</div></div><div class="ldhint"><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span></div>`;
+  return `<div class="ldw">${h}</div></div><div class="ldhint"><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div>`;
 }
 
 /* question makers: plain data so a test can be saved and restored */
@@ -392,8 +401,25 @@ const save=()=>{try{localStorage.setItem(PK,JSON.stringify(S))}catch(e){}};
 const restore=()=>{try{const d=JSON.parse(localStorage.getItem(PK));if(d&&Array.isArray(d.qs)&&Array.isArray(d.parts)&&d.parts.reduce((a,p)=>a+p[2],0)===d.qs.length&&!d.checked&&Object.values(d.ans).some(v=>T(v)!=='')){S=d;return true}}catch(e){}return false};
 
 function paint(el){const v=S.ans[el.dataset.k]||'';
-  if(el.classList.contains('cells')){const n=+el.dataset.n,s=v.length>=n?v.slice(0,n):(el.dataset.al==='r'?v.padStart(n):v.padEnd(n));el.innerHTML=s.split('').map((c,j)=>`<i data-pos="${j}" class="${el===cur&&j===curPos?'on':''}">${c.trim()}</i>`).join('')}
+  if(el.classList.contains('cells')){const n=+el.dataset.n,s=v.length>=n?v.slice(0,n):(el.dataset.al==='r'?v.padStart(n):v.padEnd(n));const m=el.dataset.k.match(/^(\d+)d(\d+)$/),bt=m&&isTop(+m[1],+m[2]+1),bv=m?bInfo(+m[1],+m[2]+1):null;
+    el.innerHTML=s.split('').map((c,j)=>`<i data-pos="${j}" class="${el===cur&&j===curPos?'on':''}${bt&&c.trim()?' bt':''}">${bv?bMark(c.trim(),bv,j):c.trim()}</i>`).join('')}
   else el.textContent=v}
+/* borrowing. Step k subtracts from the dividend's first digits (k=0) or from the row above (dif k-1).
+   S.ans["<i>b<k>"] holds a 0/1 per top digit: 1 = this digit gave one away to the digit on its right. */
+function topDigits(i,k){const q=S.qs[i];if(k===0)return String(q.N).slice(0,ldSteps(q.N,q.d).p0+1).split('');const el=byKey(`${i}d${k-1}`);return el?cellsOf(el).map(c=>c.trim()):[]}
+function bInfo(i,k){const f=S.ans[`${i}b${k}`];if(!f||!f.includes('1'))return null;const D=topDigits(i,k);
+  return D.map((c,j)=>{const b=f[j]==='1'?1:0,g=f[j-1]==='1'?1:0;return (b||g)&&c!==''?String(+c+10*g-b):null})}
+const bMark=(c,bv,j)=>c!==''&&bv[j]!=null?`<span class="bw"><s>${c}</s><b>${bv[j]}</b></span>`:c;
+function activeStep(){const m=cur&&cur.dataset.k.match(/^(\d+)(p|d)(\d+)$/);return m?[+m[1],+m[3]]:null}
+function isTop(i,k){const a=activeStep();return !!a&&a[0]===i&&a[1]===k&&!S.checked}
+function paintDD(i){const bv=bInfo(i,0),bt=isTop(i,0);document.querySelectorAll(`#test .dd[data-q="${i}"]`).forEach(x=>{const p=+x.dataset.p,c=String(S.qs[i].N)[p];x.innerHTML=bv?bMark(c,bv,p):c;x.classList.toggle('bt',bt)})}
+function borrow(i,k,j,node){if(S.checked)return;const D=topDigits(i,k),n=D.length,key=`${i}b${k}`,f=(S.ans[key]||'').padEnd(n,'0').slice(0,n).split('');
+  const no=()=>{node.classList.remove('nope');void node.offsetWidth;node.classList.add('nope')};
+  if(f[j]==='1'){f[j]='0';if(f[j+1]==='1'&&D[j+1]==='0')f[j+1]='0'}
+  else{const eff=D[j]===''?NaN:+D[j]+(f[j-1]==='1'?10:0);if(j>=n-1||!(eff>=1)||D[j+1]==='')return no();f[j]='1'}
+  const v=f.join('');S.ans[key]=v.includes('1')?v:'';if(!S.ans[key])delete S.ans[key];
+  if(k===0)paintDD(i);else{const el=byKey(`${i}d${k-1}`);if(el)paint(el)}save()}
+function markTops(){document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
 function render(){
   let i=0;
   $('test').innerHTML=S.parts.map(p=>`<h2>${p[0]}</h2>${p[1]?`<p class="hint">${p[1]}</p>`:''}`+[...Array(p[2])].map(()=>{const n=i++,q=S.qs[n],a=S.ans[n]??'';
@@ -404,6 +430,7 @@ function render(){
     else body=`<div class="chips">${q.choices.map(c=>`<button type="button" data-i="${n}" data-v="${c}" class="${a===c?'on':''}">${c}</button>`).join('')}</div>`;
     return `<div class="q" id="q${n}"><div class="qt"><span class="n">${n+1}.</span>${q.q}</div>${q.vis||''}${body}<div class="fb"></div></div>`}).join('')).join('');
   document.querySelectorAll('#test .fld').forEach(paint);
+  document.querySelectorAll('#test .dd[data-p="0"]').forEach(x=>paintDD(+x.dataset.q));
 }
 const T=v=>String(v??'').trim();
 const answered=i=>!!T(S.ans[i]);
@@ -419,9 +446,9 @@ const byKey=k=>document.querySelector(`#test .fld[data-k="${k}"]`);
 function padOpen(el,pos){if(!el||el.classList.contains('off'))return;
   if(el.classList.contains('cells')){const c=cellsOf(el),e=c.indexOf(' ');curPos=pos!=null?pos:(e<0?c.length-1:e)}const dock=matchMedia('(max-width:599px)').matches,bh=dock?0:document.querySelector('.bar').offsetHeight;pad.style.bottom=dock?'':(bh+16)+'px';
   const was=cur;if(cur)cur.classList.remove('act');cur=el;el.classList.add('act');if(was&&was!==el)paint(was);paint(el);pad.classList.add('on');document.body.classList.add('padon');
-  pad.querySelector('.k-go').textContent=nextOf(el)?'Next':'Done';
+  pad.querySelector('.k-go').textContent=nextOf(el)?'Next':'Done';markTops();
   requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),ph=pad.offsetHeight,lim=innerHeight-ph-(dock?0:bh+16)-24;if(r.bottom>lim||r.top<60)window.scrollBy({top:r.bottom>lim?r.bottom-lim+24:r.top-120,behavior:'smooth'})})}
-function padClose(){const was=cur;if(cur)cur.classList.remove('act');cur=null;if(was)paint(was);pad.classList.remove('on');document.body.classList.remove('padon')}
+function padClose(){const was=cur;if(cur)cur.classList.remove('act');cur=null;if(was)paint(was);markTops();pad.classList.remove('on');document.body.classList.remove('padon')}
 /* long division: Next goes quotient → multiply → subtract → quotient … → remainder */
 function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)(p|d)?(\d+)?(r)?$/),i=+m[1],q=S.qs[i];
   if(q.kind==='ld'){const steps=ldSteps(q.N,q.d).st.length;
@@ -432,9 +459,11 @@ function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)(p|d)?(\d+)?(r)?$/),i=
   const all=flds(),ix=all.indexOf(el);
   if(q.kind==='ld'){for(let j=ix+1;j<all.length;j++)if(!all[j].dataset.k.startsWith(i+''))return all[j];return null}
   return all[ix+1]||null}
-$('test').addEventListener('click',e=>{const t=e.target.closest('.fld');if(!t)return;const d=e.target.closest('i[data-pos]');padOpen(t,d&&t.classList.contains('cells')?+d.dataset.pos:null)});
+$('test').addEventListener('click',e=>{const dd=e.target.closest('.dd[data-q]');if(dd){borrow(+dd.dataset.q,0,+dd.dataset.p,dd);return}
+  const t=e.target.closest('.fld');if(!t)return;const d=e.target.closest('i[data-pos]');
+  const dm=t.dataset.k.match(/^(\d+)d(\d+)$/);if(d&&dm&&isTop(+dm[1],+dm[2]+1)&&d.textContent.trim()){borrow(+dm[1],+dm[2]+1,+d.dataset.pos,d);return}padOpen(t,d&&t.classList.contains('cells')?+d.dataset.pos:null)});
 $('test').addEventListener('keydown',e=>{const t=e.target.closest('.fld');if(t&&!cur&&(e.key==='Enter'||e.key===' ')){e.preventDefault();padOpen(t)}});
-document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld'))padClose()});
+document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld')&&!e.target.closest('.dd[data-q]'))padClose()});
 pad.addEventListener('pointerdown',e=>e.preventDefault());
 pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
   if(k==='go'){const nx=nextOf(cur);if(nx)padOpen(nx);else padClose();return}
@@ -454,7 +483,8 @@ function stepMsg(i,q){const {st}=ldSteps(q.N,q.d),qv=S.ans[i]||'';
   for(let k=0;k<st.length;k++){const s=st[k];
     if(qv[k]!==undefined&&qv[k]!==' '&&+qv[k]!==s.q)return `Look at step ${k+1}: how many ${q.d}s fit in ${s.cur}? ${s.q}, because ${s.q} × ${q.d} = ${s.prod}${s.q<9?` and ${s.q+1} × ${q.d} = ${(s.q+1)*q.d} is too big`:''}.`;
     const pv=T(S.ans[`${i}p${k}`]);if(pv&&!same(pv,s.prod))return `Look at step ${k+1}, multiply: ${s.q} × ${q.d} = ${s.prod}.`;
-    const dv=T(S.ans[`${i}d${k}`]);if(dv&&!same(dv,s.next))return `Look at step ${k+1}, subtract: ${s.cur} − ${s.prod} = ${s.rem}.${s.last?'':` Then bring down the ${s.bd} to make ${s.next}.`}`}
+    const dv=T(S.ans[`${i}d${k}`]);if(dv&&!same(dv,s.next)){const a=String(s.cur),b=String(s.prod).padStart(a.length,'0'),need=[...a].some((c,j)=>+c<+b[j]);
+      return `Look at step ${k+1}, subtract: ${s.cur} − ${s.prod} = ${s.rem}.${need?' You need to borrow here: tap a number on top to take 1 away.':''}${s.last?'':` Then bring down the ${s.bd} to make ${s.next}.`}`}}
   return ''}
 function doCheck(){
   S.checked=true;let right=0;const wrong=[];
