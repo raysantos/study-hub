@@ -111,6 +111,17 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .fld.bad{background:var(--badc)!important;border-bottom-color:var(--bad)!important}
 .ldhint{text-align:center;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:13px;color:var(--mut)}
 .ldhint b{font-weight:500;color:var(--ink)}
+/* while working a house: the divisor's facts, and a nudge when a guess is too big or too small */
+.lda{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
+.lda:empty{display:none}
+.lfacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;animation:afade .2s}
+.lfacts .lt{font-size:13px;font-weight:500;color:var(--mut);margin-right:4px}
+.lfacts span{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px 6px;border-radius:8px;background:var(--card);font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15}
+.lfacts small{font-size:11px;font-weight:500;color:var(--mut)}
+.lnudge{display:flex;gap:10px;align-items:flex-start;max-width:520px;padding:10px 14px;border-radius:12px;background:var(--new);color:var(--ink);font-size:15px;line-height:1.45;animation:afade .25s}
+.lnudge svg{flex:none;width:20px;height:20px;fill:#a1470f;margin-top:1px}
+@media(max-width:420px){.lfacts{gap:4px}.lfacts span{min-width:36px;font-size:17px;padding:4px}}
+@keyframes afade{from{opacity:0;transform:translateY(-4px)}}
 /* borrowing: tap a top digit to take one away and give the next digit ten */
 .ld .bw{position:relative;display:inline-block;line-height:1}
 .ld .bw s{text-decoration:none;color:var(--mut);background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--acc) calc(50% - 1.5px),var(--acc) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
@@ -203,6 +214,30 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .hl ol{margin:6px 0 0;padding-left:22px}
 .ha{margin-top:8px;font-weight:500;color:var(--ok)}
 .hex .big{font-size:30px;margin:8px 0}
+/* guided word problems */
+.gw{display:grid;gap:12px;margin-top:16px}
+.gs{background:var(--card);border-radius:16px;padding:12px 14px}
+.gh{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.45;color:var(--ink);font-weight:500}
+.gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:14px}
+.gch{margin-top:10px;gap:8px}.gch button{min-height:44px;min-width:0;padding:0 14px;font-size:16px;background:var(--bg)}
+.gch button.right{outline:2px solid var(--ok);outline-offset:2px}
+.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.gt,.gop{font-size:22px;font-weight:500;color:var(--mut);min-width:14px;text-align:center}
+.gop{color:var(--acc)}
+.gs .fld{min-width:2.6em;min-height:46px;background:var(--bg)}
+@media(max-width:420px){.gch button{padding:0 10px;font-size:15px}.gt,.gop{font-size:19px}.gr{gap:6px}}
+/* break-apart table: left number × top number = the box below */
+.brkw{display:flex;justify-content:center;margin:18px 0 4px;overflow-x:auto}
+.brk{border-collapse:separate;border-spacing:0;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.brk td{min-width:92px;height:60px;padding:6px 8px;text-align:center;border:1.5px solid var(--out);border-left:0;border-top:0}
+.brk td:first-child{min-width:56px}
+.brk tr:first-child td{border-top:1.5px solid var(--out)}.brk td:first-child{border-left:1.5px solid var(--out)}
+.brk tr:first-child td:first-child{border-top-left-radius:12px}.brk tr:first-child td:last-child{border-top-right-radius:12px}
+.brk tr:last-child td:first-child{border-bottom-left-radius:12px}.brk tr:last-child td:last-child{border-bottom-right-radius:12px}
+.brk .bc{color:var(--mut);font-size:20px;background:var(--card)}.brk .bt{background:var(--card);color:var(--quo)}.brk .bd{background:var(--card);color:var(--dvs)}.brk .bx{background:var(--bg)}
+.brk .fld{min-width:2.8em;min-height:44px;font-size:22px;padding:0 6px}
+.brka{justify-content:center}.brka .unit{font-size:22px;font-weight:500;color:var(--ink)}
+@media(max-width:420px){.brk{font-size:20px}.brk td{min-width:72px;padding:4px}.brk td:first-child{min-width:44px}.brk .fld{min-width:2.4em}}
 .hch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .hch span{border:1px solid var(--out);border-radius:8px;padding:6px 12px;font-weight:500;font-variant-numeric:tabular-nums}
 .htip{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:10px 0;line-height:1.55}
@@ -367,9 +402,20 @@ function ldGrid(i,N,d){
     h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
     const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
     h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
-  return `<div class="ldw">${h}</div></div><div class="ldhint"><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div>`;
+  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div>`;
 }
 
+/* guided word problems: each step he picks the operation, then fills in the numbers */
+const OPS=[['+','Add'],['−','Subtract'],['×','Multiply'],['÷','Divide']];
+function gwFields(i,q){let j=0;const out=[];q.steps.forEach((st,si)=>{const add=t=>out.push({key:t.main?String(i):`${i}g${j++}`,t,si});
+  if(st.ans)add(st.ans);else{st.nums.forEach(add);add(st.res);if(st.rem)add(st.rem)}});return out}
+function gwHTML(n,q){const fs=gwFields(n,q);let c=0;const F=()=>{const x=fs[c++];return `<span class="fld sm" data-k="${x.key}" data-max="4" role="textbox" tabindex="0" aria-label="${x.t.main?'Answer':'Step '+(x.si+1)}"></span>`};
+  const last=q.steps.length-1;
+  return `<div class="gw">${q.steps.map((st,si)=>{if(st.ans)return `<div class="gs"><div class="gh"><span class="gn">${si+1}</span><span>${st.h} Write the answer.</span></div><div class="gr">${F()}<span class="gt">${st.unit}</span></div></div>`;
+    const ok=`${n}o${si}`,ch=S.ans[ok]||'',sym=`<span class="gop" data-op="${ok}">${ch||'?'}</span>`;
+    return `<div class="gs"><div class="gh"><span class="gn">${si+1}</span><span>${si===0?'What do you do first?':'What do you do next?'}</span></div>
+      <div class="chips gch">${OPS.map(([o,l])=>`<button type="button" data-i="${ok}" data-v="${o}" class="${ch===o?'on':''}">${l}</button>`).join('')}</div>
+      <div class="gr">${st.nums.map(()=>F()).join(sym)}<span class="gt">=</span>${F()}${st.rem?`<span class="gt">R</span>${F()}`:''}${st.unit&&si===last?`<span class="gt">${st.unit}</span>`:''}</div></div>`}).join('')}</div>`}
 /* question makers: plain data so a test can be saved and restored */
 const Gen={
 zeros(){const d=R(3,9),q=R(2,9),s=pick([10,100]),N=d*q*s,z=s===10?1:2;
@@ -385,7 +431,7 @@ between(){let d,h,Q,N;do{d=R(3,9);h=R(1,8);Q=h*100+R(20,80);N=Q*d+R(0,d-1)}while
 qr(){let d,q,r,N;do{d=R(3,9);r=R(1,d-1);q=R(4,12);N=q*d+r}while(N>99||N<20);
   return {q:'Divide. Write the quotient and the remainder.',vis:`<div class="big">${N} ÷ ${d}</div>`,kind:'qr',ans:q,rans:r,why:`Count by ${d}s without going over ${N}: ${d} × ${q} = ${q*d}. ${N} − ${q*d} = ${r} left over. So ${N} ÷ ${d} = ${q} R ${r}.`}},
 up(){let k,P;do{k=R(4,8);P=R(25,70)}while(P%k===0);const q=Math.floor(P/k),r=P%k,who=pick([['kids are going on a field trip','van','vans','kids'],['people are going to a party','table','tables','people'],['books need to go on shelves','shelf','shelves','books']]);
-  return {q:`${P} ${who[0]}. Each ${who[1]} holds ${k} ${who[3]}. How many ${who[2]} are needed?`,kind:'num',unit:who[2],ans:q+1,why:`${P} ÷ ${k} = ${q} R ${r}. ${q} ${who[2]} hold ${q*k} ${who[3]}, but ${r} ${who[3]} are still left, so you need one more: ${q+1} ${who[2]}. When everything has to fit, round <b>up</b>.`}},
+  return {q:`${P} ${who[0]}. Each ${who[1]} holds ${k} ${who[3]}. How many ${who[2]} are needed?`,kind:'num',unit:who[2],ans:q+1,kind:'gw',steps:[{op:'÷',nums:[{v:P},{v:k}],res:{v:q},rem:{v:r}},{h:`Do the leftover ${who[3]} still need a ${who[1]}?`,ans:{v:q+1,main:1},unit:who[2]}],why:`${P} ÷ ${k} = ${q} R ${r}. ${q} ${who[2]} hold ${q*k} ${who[3]}, but ${r} ${who[3]} are still left, so you need one more: ${q+1} ${who[2]}. When everything has to fit, round <b>up</b>.`}},
 left(){let d,N;do{d=R(3,9);N=R(30,99)}while(N%d===0);const q=Math.floor(N/d),r=N%d,p=pick(names),it=pick(['stickers','cards','marbles','beads']);
   if(Math.random()<.5)return {q:`${p} has ${N} ${it}. ${p} puts ${d} ${it} in each bag. How many bags can ${p} <b>fill</b>?`,kind:'num',unit:'bags',ans:q,why:`${N} ÷ ${d} = ${q} R ${r}. Only ${q} bags are full. The ${r} left over can't fill a bag, so the answer is just the quotient: ${q}.`};
   return {q:`${p} shares ${N} ${it} equally among ${d} friends. How many ${it} are <b>left over</b>?`,kind:'num',unit:it,ans:r,why:`${N} ÷ ${d} = ${q} R ${r}. Each friend gets ${q}, and ${r} ${it} are left over. The question asks for the remainder: ${r}.`}},
@@ -398,28 +444,41 @@ ld(v){let d,N,s,ok;const t=Date.now();do{
     ok=(v==='a'?Math.floor(N/100)>=d&&s.r===0:v==='b'?Math.floor(N/100)<d&&s.r===0:v==='c'?s.r>0&&Math.floor(N/100)>=d:v==='d'?/0/.test(qs.slice(1))&&qs.length===3:v==='e'?s.r===0&&qs.length>=3:v==='f'?s.r>0&&qs.length>=3:Math.floor(N/100)<d&&s.r>0)&&!/0/.test(String(N).slice(-1)+'x')}while(!ok&&Date.now()-t<200);
   return {q:'Use long division.',kind:'ld',N,d,ans:s.Q,rans:s.r}},
 eggs(){const per=pick([6,8,4]),Q=R(150,320),N=per*Q,it=pick([['A farm packs','eggs','cartons'],['A store packs','apples','bags'],['A factory packs','crayons','boxes']]);
-  return {q:`${it[0]} ${f(N)} ${it[1]} into ${it[2]} of ${per}. How many ${it[2]} does it fill?`,kind:'num',unit:it[2],ans:Q,why:`Divide the total by the number in each: ${f(N)} ÷ ${per} = ${Q}.`+ldWhy(N,per)}},
+  return {q:`${it[0]} ${f(N)} ${it[1]} into ${it[2]} of ${per}. How many ${it[2]} does it fill?`,kind:'num',unit:it[2],ans:Q,kind:'gw',steps:[{op:'÷',nums:[{v:N},{v:per}],res:{v:Q,main:1},unit:it[2]}],why:`Divide the total by the number in each: ${f(N)} ÷ ${per} = ${Q}.`+ldWhy(N,per)}},
+brk(){let d,Q;do{d=R(3,9);const n=pick([2,3,3]);Q=n===3?R(1,9)*100+R(1,9)*10+R(1,9):R(1,9)*10+R(1,9)}while(Q*d>9999||Q*d<100);
+  const parts=String(Q).split('').map((c,j,a)=>+c*10**(a.length-1-j)),N=Q*d,cols=shuf(parts.map((_,j)=>j)).slice(0,Math.min(parts.length,pick([2,3])));
+  const blanks=cols.map((j,x)=>[x===0?'t':x===1?'x':pick(['t','x']),j]);
+  return {q:`Break apart to divide. Multiply the number on the left by the number at the top of each column. Fill in the table, then find ${f(N)} ÷ ${d}.`,kind:'brk',d,N,parts,blanks,ans:Q,
+    why:`${parts.map(x=>`${d} × ${x} = ${f(d*x)}`).join(', ')}. ${parts.map(x=>f(d*x)).join(' + ')} = ${f(N)}, so ${f(N)} ÷ ${d} = ${parts.join(' + ')} = ${f(Q)}.`}},
+addDiv(){const it=pick([['yards','fabric','dress','dresses','to make one'],['feet','ribbon','bow','bows','to make one'],['feet','rope','jump rope','jump ropes','to make one'],['inches','yarn','bracelet','bracelets','to make one']]),
+  n=pick([2,2,3]);let a,k,T;
+  do{a=[...Array(n)].map(()=>R(n===2?8:6,n===2?45:30));k=R(4,9);T=a.reduce((x,y)=>x+y,0)}while(T<k*3||T%k===0||new Set(a).size<n);
+  const p=pick(names),cols=shuf(['red','blue','green','white','purple','yellow']).slice(0,n),parts=a.map((x,j)=>`${x} ${it[0]} of ${cols[j]} ${it[1]}`),
+    list=n===2?parts.join(' and '):parts.slice(0,-1).join(', ')+', and '+parts[n-1],q=Math.floor(T/k),r=T%k;
+  return {q:`${p} has ${list}. It takes ${k} ${it[0]} of ${it[1]} ${it[4]} ${it[2]}. How many ${it[3]} can ${p} make?`,kind:'num',unit:it[3],ans:q,kind:'gw',steps:[{op:'+',nums:a.map(x=>({v:x,g:1})),res:{v:T},unit:it[0]},{op:'÷',nums:[{v:T},{v:k}],res:{v:q},rem:{v:r}},{h:'Is the remainder enough to make one more?',ans:{v:q,main:1},unit:it[3]}],
+    why:`Step 1, add to find the total: ${a.join(' + ')} = ${T} ${it[0]}. Step 2, divide: ${T} ÷ ${k} = ${q} R ${r}. The ${r} ${it[0]} left over aren’t enough for another one, so ${p} can make ${q} ${it[3]}.`}},
 multi(){let b,fr,m,k;do{b=R(3,5);fr=R(3,8);m=R(10,60);k=fr*m}while(k<100||k>250||fr===b);const p=pick(names);
-  return {q:`${p} has ${b} boxes of beads. Each box has ${k} beads. ${p} shares all the beads equally among ${fr} friends. How many beads does each friend get?`,kind:'num',unit:'beads',ans:b*m,why:`Step 1, find the total: ${b} × ${k} = ${f(b*k)} beads. Step 2, share it: ${f(b*k)} ÷ ${fr} = ${b*m}.`}},
+  return {q:`${p} has ${b} boxes of beads. Each box has ${k} beads. ${p} shares all the beads equally among ${fr} friends. How many beads does each friend get?`,kind:'num',unit:'beads',ans:b*m,kind:'gw',steps:[{op:'×',nums:[{v:b,g:1},{v:k,g:1}],res:{v:b*k},unit:'beads'},{op:'÷',nums:[{v:b*k},{v:fr}],res:{v:b*m,main:1},unit:'beads each'}],why:`Step 1, find the total: ${b} × ${k} = ${f(b*k)} beads. Step 2, share it: ${f(b*k)} ÷ ${fr} = ${b*m}.`}},
 checkIt(){let d,q,r,N;do{d=R(3,9);q=R(21,99);r=R(1,d-1);N=q*d+r}while(N>999);
   const c=`${q} × ${d} + ${r}`;
   return {q:`Max found ${N} ÷ ${d} = ${q} R ${r}. Which can he use to <b>check</b> his answer?`,kind:'choice',choices:shuf(uniq(c,[`${q} × ${r} + ${d}`,`${q} + ${d} + ${r}`,`${N} × ${d} + ${r}`,`${q} × ${d} − ${r}`])),ans:c,why:`quotient × divisor + remainder = dividend. ${q} × ${d} = ${q*d}, and ${q*d} + ${r} = ${N} ✓`}},
 pages(){const d=pick([4,5,6,7,8,9]),q=R(21,99),P=d*q,it=pick([['reads','pages','days'],['runs','laps','weeks'],['saves','dollars','months']]);const p=pick(names);
-  return {q:`${p} ${it[0]} ${P} ${it[1]} in ${d} ${it[2]}, the same amount each time. How many ${it[1]} is that each ${it[2].slice(0,-1)}?`,kind:'num',unit:it[1],ans:q,why:`Share the total equally: ${P} ÷ ${d} = ${q}.`+ldWhy(P,d)}}
+  return {q:`${p} ${it[0]} ${P} ${it[1]} in ${d} ${it[2]}, the same amount each time. How many ${it[1]} is that each ${it[2].slice(0,-1)}?`,kind:'num',unit:it[1],ans:q,kind:'gw',steps:[{op:'÷',nums:[{v:P},{v:d}],res:{v:q,main:1},unit:it[1]}],why:`Share the total equally: ${P} ÷ ${d} = ${q}.`+ldWhy(P,d)}}
 };
 const PARTS=[
  ['Part A: Mental math & estimating','Use basic facts and zeros. Tap a box to type with the number pad.',[['zeros'],['missDiv'],['est'],['between']],true],
  ['Part B: Remainders','Read carefully: does the question want the quotient, the remainder, or one more?',[['qr'],['up'],['left']],true],
- ['Part C: Partial quotients','',[['pq'],['pqLeft']],true],
+ ['Part C: Partial quotients','',[['pq'],['pqLeft'],['brk']],true],
  ['Part D: Long division','Divide, Multiply, Subtract, Bring down. Put 0 in the R box if nothing is left over (or leave it empty). <button type="button" class="helpl" data-help="h:ld">Long division help</button>',[['ld','a'],['ld','b'],['ld','c'],['ld','d'],['ld','g'],['ld','e'],['ld','f']],false],
- ['Part E: Word problems','Stuck? Use CUBES. <button type="button" class="helpl" data-help="p">Word problem help</button>',[['eggs'],['multi'],['checkIt'],['pages']],true]];
+ ['Part E: Word problems','Stuck? Use CUBES. <button type="button" class="helpl" data-help="p">Word problem help</button>',[['eggs'],['addDiv'],['multi'],['checkIt'],['pages']],true]];
 const mk=([k,v])=>{const q=Gen[k](v);q.ans=String(q.ans);if(q.rans!=null)q.rans=String(q.rans);return q};
 const LETTERS='ABCDE';
 function makeTest(n){
   let sel;
   if(n===7){ // 7 questions: 4 long division + 3 from the other parts, all random
     const ldp=PARTS[3][2],ldPick=shuf(ldp.map((_,i)=>i)).slice(0,4).sort((a,b)=>a-b);
-    const others=shuf(PARTS.flatMap((p,pi)=>pi===3?[]:p[2].map(x=>[pi,x]))).slice(0,3);
+        // always one break-apart table and one add-then-divide word problem (Ray: he needs practice with these), plus 1 random
+    const others=[[2,['brk']],[4,['addDiv']],...shuf(PARTS.flatMap((p,pi)=>pi===3?[]:p[2].filter(x=>!/^(addDiv|brk)$/.test(x[0])).map(x=>[pi,x]))).slice(0,1)];
     sel=PARTS.map((p,pi)=>[p,pi===3?ldPick.map(i=>ldp[i]):others.filter(o=>o[0]===pi).map(o=>o[1])]);
   } else sel=PARTS.map(p=>[p,p[3]?shuf(p[2]):p[2]]);
   sel=sel.filter(x=>x[1].length);
@@ -453,22 +512,42 @@ function borrow(i,k,j,node){if(S.checked)return;const D=topDigits(i,k),n=D.lengt
   else{const eff=D[j]===''?NaN:+D[j]+(f[j-1]==='1'?10:0);if(j>=n-1||!(eff>=1)||D[j+1]==='')return no();f[j]='1'}
   const v=f.join('');S.ans[key]=v.includes('1')?v:'';if(!S.ans[key])delete S.ans[key];
   if(k===0)paintDD(i);else{const el=byKey(`${i}d${k-1}`);if(el)paint(el)}save()}
-function markTops(){document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
+const NUD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>';
+const num=v=>{v=T(v);return v!==''&&!/\s/.test(v)?+v:null};
+function ldNudge(i){const q=S.qs[i],{st}=ldSteps(q.N,q.d),d=q.d,qa=S.ans[i]||'';
+  for(let k=0;k<st.length;k++){const top=k===0?st[0].cur:num(S.ans[`${i}d${k-1}`]),P=num(S.ans[`${i}p${k}`]),qd=qa[k]&&qa[k]!==' '?+qa[k]:null;
+    if(top==null||P==null)continue;
+    if(P>top)return `<b>Too big!</b> ${P} is more than ${top}, so you can’t take it away.${qd!=null?` ${qd} is too big.`:''} Try a smaller number on top.`;
+    const dv=T(S.ans[`${i}d${k}`]),w=st[k].last?st[k].L:st[k].L+1,raw=(S.ans[`${i}d${k}`]||'').padStart(w).slice(0,st[k].last?w:w-1);
+    const left=num(raw);if(dv&&left!=null&&left>=d)return `<b>Too small!</b> ${left} is left, and ${d} still fits in ${left}.${qd!=null?` ${qd} is too small.`:''} Try a bigger number on top.`}
+  return ''}
+function ldAssist(i){const box=$('lda'+i);if(!box)return;const q=S.qs[i];if(S.checked){box.innerHTML='';return}
+  const m=cur&&cur.dataset.k.match(/^(\d+)(p\d+|d\d+)?$/),on=!!m&&+m[1]===i,n=ldNudge(i);
+  const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9].map(x=>`<span><small>${x} ×</small>${x*q.d}</span>`).join('')}</div>`:'';
+  const nh=n?`<div class="lnudge" role="status">${NUD}<div>${n}</div></div>`:'';
+  const key=(on?'f':'')+n;if(box.dataset.key===key)return;box.dataset.key=key;box.innerHTML=facts+nh}
+const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
+function markTops(){ldAssistAll();document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
 function render(){
   let i=0;
   $('test').innerHTML=S.parts.map(p=>`<h2>${p[0]}</h2>${p[1]?`<p class="hint">${p[1]}</p>`:''}`+[...Array(p[2])].map(()=>{const n=i++,q=S.qs[n],a=S.ans[n]??'';
     let body='';
     if(q.kind==='num')body=`<div class="ansrow"><span class="fld" data-k="${n}" data-max="4" role="textbox" tabindex="0" aria-label="Answer to question ${n+1}"></span>${q.unit?`<span class="unit">${q.unit}</span>`:''}</div>`;
     else if(q.kind==='qr')body=`<div class="ansrow"><span class="fld sm" data-k="${n}" data-max="3" role="textbox" tabindex="0" aria-label="Quotient"></span><span class="unit">R</span><span class="fld sm" data-k="${n}r" data-max="1" role="textbox" tabindex="0" aria-label="Remainder"></span></div>`;
+    else if(q.kind==='gw')body=gwHTML(n,q);
+    else if(q.kind==='brk'){const bl=(t,j)=>q.blanks.some(b=>b[0]===t&&b[1]===j),F=(t,j)=>`<span class="fld sm" data-k="${n}${t}${j}" data-max="4" role="textbox" tabindex="0" aria-label="${t==='t'?'Top number':'Product'}, column ${j+1}"></span>`;
+      body=`<div class="brkw"><table class="brk"><tr><td class="bc">×</td>${q.parts.map((x,j)=>`<td class="bt">${bl('t',j)?F('t',j):f(x)}</td>`).join('')}</tr><tr><td class="bd">${q.d}</td>${q.parts.map((x,j)=>`<td class="bx">${bl('x',j)?F('x',j):f(q.d*x)}</td>`).join('')}</tr></table></div><div class="ansrow brka"><span class="unit">${f(q.N)} ÷ ${q.d} =</span><span class="fld sm" data-k="${n}" data-max="4" role="textbox" tabindex="0" aria-label="Quotient"></span></div>`}
     else if(q.kind==='ld')body=`<div class="big">${f(q.N)} ÷ ${q.d}</div>`+ldGrid(n,q.N,q.d);
     else body=`<div class="chips">${q.choices.map(c=>`<button type="button" data-i="${n}" data-v="${c}" class="${a===c?'on':''}">${c}</button>`).join('')}</div>`;
     return `<div class="q" id="q${n}"><div class="qt"><span class="n">${n+1}.</span>${q.q}</div>${q.vis||''}${body}${HK(q)?`<button type="button" class="qhelp" data-help="h:${HK(q)}">${QI}How to do this</button>`:''}<div class="fb"></div></div>`}).join('')).join('');
   document.querySelectorAll('#test .fld').forEach(paint);
   document.querySelectorAll('#test .dd[data-p="0"]').forEach(x=>paintDD(+x.dataset.q));
+  setTimeout(ldAssistAll);
 }
 const T=v=>String(v??'').trim();
 const answered=i=>!!T(S.ans[i]);
 function count(){const n=S.qs.filter((_,i)=>answered(i)).length;if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
+$('test').addEventListener('click',e=>{const b=e.target.closest('.gch button');if(!b)return;setTimeout(()=>document.querySelectorAll(`[data-op="${b.dataset.i}"]`).forEach(x=>x.textContent=S.ans[b.dataset.i]||'?'))});
 $('test').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b||S.checked)return;const i=b.dataset.i;S.ans[i]=S.ans[i]===b.dataset.v?'':b.dataset.v;
   b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===S.ans[i]));save();count()});
 
@@ -484,7 +563,7 @@ function padOpen(el,pos){if(!el||el.classList.contains('off'))return;
   requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),ph=pad.offsetHeight,lim=innerHeight-ph-(dock?0:bh+16)-24;if(r.bottom>lim||r.top<60)window.scrollBy({top:r.bottom>lim?r.bottom-lim+24:r.top-120,behavior:'smooth'})})}
 function padClose(){const was=cur;if(cur)cur.classList.remove('act');cur=null;if(was)paint(was);markTops();pad.classList.remove('on');document.body.classList.remove('padon')}
 /* long division: Next goes quotient → multiply → subtract → quotient … → remainder */
-function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)(p|d)?(\d+)?(r)?$/),i=+m[1],q=S.qs[i];
+function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)([pdtxg])?(\d+)?(r)?$/),i=+m[1],q=S.qs[i];
   if(q.kind==='ld'){const steps=ldSteps(q.N,q.d).st.length;
     if(!m[2]&&!m[4]){const done=T(S.ans[i]).length;const k2=Math.max(0,Math.min(steps-1,done-1));return byKey(`${i}p${k2}`)}
     if(m[2]==='p')return byKey(`${i}d${m[3]}`);
@@ -503,7 +582,7 @@ pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)
   if(k==='go'){const nx=nextOf(cur);if(nx)padOpen(nx);else padClose();return}
   if(cur.classList.contains('cells')){const c=cellsOf(cur),n=c.length;
     if(k==='del'){if(c[curPos]===' '&&curPos>0)curPos--;c[curPos]=' '}else{c[curPos]=k;if(curPos<n-1)curPos++}
-    S.ans[cur.dataset.k]=c.join('');paint(cur);save();count();pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done';return}
+    S.ans[cur.dataset.k]=c.join('');paint(cur);save();count();ldAssistAll();pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done';return}
   let v=S.ans[cur.dataset.k]||'';const mx=+cur.dataset.max||4;v=k==='del'?v.slice(0,-1):(v.length<mx?v+k:v);S.ans[cur.dataset.k]=v;paint(cur);save();count();
   pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done'});
 document.addEventListener('keydown',e=>{if(!cur)return;if(/^\d$/.test(e.key)){e.preventDefault();pad.querySelector('[data-k="'+e.key+'"]').click()}else if(e.key==='Backspace'){e.preventDefault();pad.querySelector('[data-k="del"]').click()}else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();pad.querySelector('.k-go').click()}else if(e.key==='Escape')padClose();else if(cur.classList.contains('cells')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();curPos=Math.max(0,Math.min(+cur.dataset.n-1,curPos+(e.key==='ArrowLeft'?-1:1)));paint(cur)}});
@@ -512,7 +591,7 @@ document.addEventListener('keydown',e=>{if(!cur)return;if(/^\d$/.test(e.key)){e.
 const score=$('score'),check=$('check'),reset=$('reset'),fresh=$('fresh'),saved=$('saved');
 let lastWrong=[];
 const same=(a,b)=>{a=T(a);return a!==''&&!/\s/.test(a)&&Number(a)===Number(b)};
-function lock(on){if(on)padClose();document.querySelectorAll('#test .fld').forEach(x=>x.classList.toggle('off',on));document.querySelectorAll('#test .chips button').forEach(x=>x.disabled=on)}
+function lock(on){if(on)padClose();setTimeout(ldAssistAll);document.querySelectorAll('#test .fld').forEach(x=>x.classList.toggle('off',on));document.querySelectorAll('#test .chips button').forEach(x=>x.disabled=on)}
 function stepMsg(i,q){const {st}=ldSteps(q.N,q.d),qv=S.ans[i]||'';
   for(let k=0;k<st.length;k++){const s=st[k];
     if(qv[k]!==undefined&&qv[k]!==' '&&+qv[k]!==s.q)return `Look at step ${k+1}: how many ${q.d}s fit in ${s.cur}? ${s.q}, because ${s.q} × ${q.d} = ${s.prod}${s.q<9?` and ${s.q+1} × ${q.d} = ${(s.q+1)*q.d} is too big`:''}.`;
@@ -524,15 +603,21 @@ function doCheck(){
   S.checked=true;let right=0;const wrong=[];
   S.qs.forEach((q,i)=>{const el=$('q'+i),a=S.ans[i]||'';let ok;
     if(q.kind==='qr'||q.kind==='ld')ok=same(a,q.ans)&&Number(S.ans[i+'r']||0)===Number(q.rans);
-    else if(q.kind==='num')ok=same(a,q.ans);else ok=a===q.ans;
+    else if(q.kind==='num')ok=same(a,q.ans);
+    else if(q.kind==='gw'){ok=same(a,q.ans);
+      q.steps.forEach((st,si)=>{if(!st.op)return;const ok2=S.ans[`${i}o${si}`]===st.op;el.querySelectorAll(`[data-i="${i}o${si}"]`).forEach(x=>x.classList.toggle('right',x.dataset.v===st.op));if(!ok2)ok=false});
+      const fs=gwFields(i,q),pool={};fs.forEach(x=>{if(x.t.g)(pool[x.si]=pool[x.si]||[]).push(x.t.v)});
+      fs.forEach(x=>{const u=S.ans[x.key];let g;if(x.t.g){const P=pool[x.si],k=P.findIndex(v=>same(u,v));g=k>=0;if(g)P.splice(k,1)}else g=same(u,x.t.v)||(x.t.v===0&&!T(u));const fe=byKey(x.key);if(fe)fe.classList.add(g?'ok':'bad');if(!g)ok=false})}
+    else if(q.kind==='brk'){ok=same(a,q.ans);q.blanks.forEach(([t,j])=>{const v=t==='t'?q.parts[j]:q.parts[j]*q.d,g=same(S.ans[`${i}${t}${j}`],v),x=byKey(`${i}${t}${j}`);if(x)x.classList.add(g?'ok':'bad');if(!g)ok=false})}
+    else ok=a===q.ans;
     if(ok)right++;else wrong.push(i+1);el.className='q '+(ok?'ok':'bad');const fb=el.querySelector('.fb');
     let why=q.why||'';
     if(q.kind==='ld'){why=ldWhy(q.N,q.d);const {st}=ldSteps(q.N,q.d);
       st.forEach((s,k)=>{[['p',s.prod],['d',s.next]].forEach(([t,v])=>{const x=byKey(`${i}${t}${k}`),u=T(S.ans[`${i}${t}${k}`]);if(x&&u)x.classList.add(same(u,v)?'ok':'bad')})})}
     const fq=byKey(String(i)),fr=byKey(i+'r');if(fq){fq.classList.add(same(a,q.ans)?'ok':'bad')}if(fr){fr.classList.add(Number(S.ans[i+'r']||0)===Number(q.rans)?'ok':'bad')}
-    const ansTxt=q.rans!=null?`${f(q.ans)}${q.rans!=='0'?` R ${q.rans}`:''}`:(q.kind==='num'?f(q.ans):q.ans);
+    const ansTxt=q.rans!=null?`${f(q.ans)}${q.rans!=='0'?` R ${q.rans}`:''}`:(/^(num|brk|gw)$/.test(q.kind)?f(q.ans):q.ans);
     const sm=!ok&&q.kind==='ld'?stepMsg(i,q):'';
-    fb.innerHTML=ok?`✓ Correct!${q.kind==='ld'?`<span class="why">${why}</span>`:''}`:`✗ The answer is ${ansTxt}${q.unit&&q.kind==='num'?' '+q.unit:''}.${sm?`<span class="stepmsg">${sm}</span>`:''}<span class="why">${why}</span>`});
+    fb.innerHTML=ok?`✓ Correct!${q.kind==='ld'?`<span class="why">${why}</span>`:''}`:`✗ The answer is ${ansTxt}${q.unit&&/^(num|gw)$/.test(q.kind)?' '+q.unit:''}.${sm?`<span class="stepmsg">${sm}</span>`:''}<span class="why">${why}</span>`});
   showScore(right,wrong);lock(true);check.hidden=true;reset.hidden=false;fresh.hidden=false;save();
   window.__saveAttempt&&window.__saveAttempt({score:right,total:total(),at:Date.now(),missed:wrong.join(', ')});window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -668,7 +753,7 @@ show();
 }
 
 /* question-type help: one section per kind of question */
-const HK=q=>q.kind==='ld'?'ld':q.kind==='qr'?'qr':/basic fact/.test(q.q)?'zeros':/blank/.test(q.q)?'missDiv':/best estimate/.test(q.q)?'est':/between which/.test(q.q)?'between':/are needed/.test(q.q)?'up':/<b>fill<\/b>|left over/.test(q.q)?'left':/partial quotients/.test(q.q)?'pq':/left to divide/.test(q.q)?'pqLeft':/<b>check<\/b>/.test(q.q)?'checkIt':/boxes of beads/.test(q.q)?'multi':/ packs /.test(q.q)?'eggs':/same amount each time/.test(q.q)?'pages':null;
+const HK=q=>q.kind==='brk'?'brk':q.kind==='ld'?'ld':q.kind==='qr'?'qr':/basic fact/.test(q.q)?'zeros':/blank/.test(q.q)?'missDiv':/best estimate/.test(q.q)?'est':/between which/.test(q.q)?'between':/are needed/.test(q.q)?'up':/<b>fill<\/b>|left over/.test(q.q)?'left':/partial quotients/.test(q.q)?'pq':/left to divide/.test(q.q)?'pqLeft':/<b>check<\/b>/.test(q.q)?'checkIt':/ It takes \d+ /.test(q.q)?'addDiv':/boxes of beads/.test(q.q)?'multi':/ packs /.test(q.q)?'eggs':/same amount each time/.test(q.q)?'pages':null;
 const QI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.590 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>';
 const CUB='<button type="button" class="tab" data-help="p">Stuck on the words? Use CUBES</button>';
 const HELP=[
@@ -706,6 +791,10 @@ const HELP=[
   s:['Start with tens. How many tens of the divisor fit? Try 4 × 10, 4 × 20, 4 × 30…','Subtract that part.','Divide what’s left with a basic fact.','The numbers you multiplied by are the partial quotients. Add them for the answer.'],
   e:['156 ÷ 4',['4 × <b>30</b> = 120  (4 × 40 = 160 is too big)','156 − 120 = 36','4 × <b>9</b> = 36'],'Partial quotients: 30 and 9. 30 + 9 = 39'],
   tip:['One partial quotient usually ends in 0 (tens) and the other is a ones number. Check: 120 + 36 = 156 ✓']},
+ {k:'brk',t:'Break-apart table',x:'Like 936 ÷ 4 in a table',
+  s:['The number on the left is the divisor. Each top number is part of the answer.','Multiply the left number by the top number. Write it in the box below.','Missing a top number? Ask: left number × <b>what</b> = the box below?','Add the top numbers to get the quotient. The boxes below should add up to the dividend.'],
+  e:['936 ÷ 4.  Top: 200, 30, ___.  Below: 800, ___, 16',['4 × 30 = <b>120</b>','4 × <b>4</b> = 16','Check: 800 + 120 + 16 = 936 ✓'],'936 ÷ 4 = 200 + 30 + 4 = 234'],
+  tip:['A blank on top? Use a basic fact: 4 × ? = 16 is 4 × 4. For 120, cover the zero: 4 × 3 = 12, so 4 × 30 = 120.']},
  {k:'pqLeft',t:'What’s left to divide?',x:'Like 347 ÷ 5',
   s:['Find the part already divided. It’s the product, like 5 × 60 = 300.','Subtract it from the dividend.','That’s the answer. You don’t need to finish dividing.'],
   e:['To find 347 ÷ 5, Ava starts with 5 × 60 = 300. How much is left to divide?',['347 − 300 = 47'],'47 is left to divide'],
@@ -720,6 +809,10 @@ const HELP=[
  {k:'eggs',t:'Packing into groups',x:'Cartons, bags, boxes',
   s:['Find the total and how many go in each group.','Divide: total ÷ number in each.','Use long division for big numbers.','Check with multiplication.'],
   e:['A farm packs 1,248 eggs into cartons of 6. How many cartons does it fill?',['1,248 ÷ 6','12 ÷ 6 = 2. Bring down 4: 4 ÷ 6 doesn’t fit, write 0. Bring down 8: 48 ÷ 6 = 8.'],'208 cartons. Check: 208 × 6 = 1,248 ✓'],more:CUB},
+ {k:'addDiv',t:'Add, then divide',x:'Fabric, ribbon, yarn',
+  s:['Find every amount the person has.','Step 1, <b>add</b> them all to find the total.','Step 2, <b>divide</b> the total by how much one thing takes.','Is there a remainder? It isn’t enough for another one, so use just the quotient.'],
+  e:['Ana has 11 yards of red fabric and 15 yards of blue fabric. It takes 9 yards to make one dress. How many dresses can Ana make?',['Step 1, add: 11 + 15 = 26 yards','Step 2, divide: 26 ÷ 9 = 2 R 8','8 yards is not enough for another dress'],'Ana can make 2 dresses.'],
+  tip:['Don’t divide just one of the amounts! Add them <b>all</b> first, then divide.'],more:CUB},
  {k:'multi',t:'Two-step problems',x:'Find the total, then share it',
   s:['Step 1, find the total. Same-size groups? Multiply.','Step 2, share the total. Divide.','Write the label.'],
   e:['4 boxes have 120 beads each. All the beads are shared equally among 6 friends.',['Step 1: 4 × 120 = 480 beads in all','Step 2: 480 ÷ 6 = 80'],'Each friend gets 80 beads.'],
@@ -733,8 +826,10 @@ const HELP=[
   e:['Mia reads 168 pages in 7 days, the same amount each day.',['168 ÷ 7','16 ÷ 7 = 2. 2 × 7 = 14. 16 − 14 = 2. Bring down 8 to make 28.','28 ÷ 7 = 4.'],'24 pages each day. Check: 24 × 7 = 168 ✓'],more:CUB}]]];
 $('tab-h').innerHTML='<p class="hint hintro">Tap the kind of question you’re stuck on to see the steps, an example, and a practice problem. On the test, tap <b>How to do this</b> under any question to jump right to its help.</p>'+HELP.map(([g,items])=>`<h3 class="hgrp">${g}</h3>`+items.map(h=>`<details class="hs" id="hs-${h.k}"><summary><span class="ht">${h.t}<span class="hx">${h.x}</span></span></summary><div class="hb"><ol class="hsteps">${h.s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><div class="hex"><div class="hlab">Example</div><div class="hq">${h.e[0]}</div>${h.e[1].map(l=>`<div class="hl">${l}</div>`).join('')}${h.e[2]?`<div class="ha">${h.e[2]}</div>`:''}</div>${(h.tip||[]).map(t=>`<p class="htip">${t}</p>`).join('')}<div class="hrow"><button type="button" class="btn alt" data-try="${h.k}">Try one</button>${h.more||''}</div><div class="htry"></div></div></details>`).join('')).join('');
 function hTry(k,box){let q;
-  if(k==='ld'){q=Gen.ld(pick(['a','b','c','d','e','f','g']));q.why=ldWhy(q.N,q.d);q.vis=`<div class="big">${f(q.N)} ÷ ${q.d}</div>`}else q=Gen[k]();
-  const at=q.rans!=null?`${f(q.ans)}${String(q.rans)!=='0'?` R ${q.rans}`:''}`:(q.kind==='num'?f(q.ans)+(q.unit?' '+q.unit:''):q.ans);
+  if(k==='brk'){q=Gen.brk();const bl=(t,j)=>q.blanks.some(b=>b[0]===t&&b[1]===j);
+    q.vis=`<div class="brkw"><table class="brk"><tr><td class="bc">×</td>${q.parts.map((x,j)=>`<td class="bt">${bl('t',j)?'?':f(x)}</td>`).join('')}</tr><tr><td class="bd">${q.d}</td>${q.parts.map((x,j)=>`<td class="bx">${bl('x',j)?'?':f(q.d*x)}</td>`).join('')}</tr></table></div>`}
+  else if(k==='ld'){q=Gen.ld(pick(['a','b','c','d','e','f','g']));q.why=ldWhy(q.N,q.d);q.vis=`<div class="big">${f(q.N)} ÷ ${q.d}</div>`}else q=Gen[k]();
+  const at=q.rans!=null?`${f(q.ans)}${String(q.rans)!=='0'?` R ${q.rans}`:''}`:(/^(num|gw)$/.test(q.kind)?f(q.ans)+(q.unit?' '+q.unit:''):q.ans);
   box.innerHTML=`<div class="hex"><div class="hlab">Your turn</div><div class="hq">${q.q}</div>${q.vis||''}${q.choices?`<div class="hch">${q.choices.map(c=>`<span>${c}</span>`).join('')}</div>`:''}<div class="hrow"><button type="button" class="btn" data-show>Show how</button><button type="button" class="tab" data-try="${k}">Another one</button></div><div class="hans" hidden><div class="ha">Answer: ${at}</div><div class="hl">${q.why}</div></div></div>`}
 $('tab-h').addEventListener('click',e=>{const t=e.target.closest('[data-try]');if(t){const box=t.closest('.hb').querySelector('.htry');hTry(t.dataset.try,box);return}
   const s=e.target.closest('[data-show]');if(s){const a=s.closest('.hex').querySelector('.hans');a.hidden=!a.hidden;s.textContent=a.hidden?'Show how':'Hide'}});
