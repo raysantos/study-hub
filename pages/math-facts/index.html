@@ -88,12 +88,18 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
 .fci{min-height:clamp(180px,40vw,240px)}
 .fcs{box-shadow:none;border-radius:20px}
 .fcs::before{display:none}
-.fcf{flex-direction:row;flex-wrap:nowrap;gap:.25em;font-size:min(80px,10.5cqi)}
+.fcf{flex-direction:row;flex-wrap:nowrap;gap:.3em;font-size:min(72px,10cqi)}
 .fc .fcf .fact{font-size:1em;margin:0;white-space:nowrap;flex:none;width:auto}
 .fc .fcf .ans{flex:none;font-size:1em;margin:0;min-width:2em;min-height:1.35em;line-height:1.35em;padding:0 .2em;border-radius:12px;box-sizing:content-box}
 .fcb{border-color:var(--bad)}
 .fc.ok .fcs{border-color:var(--ok)}
 .tm{margin-top:-4px;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* breathing room: content never reaches the card edges */
+.fc{container-type:inline-size}
+.fcs{padding:24px clamp(20px,6%,40px)}
+.fcb .big{font-size:min(68px,9.5cqi);white-space:nowrap}
+.fcb .lab,.fcb .you{text-align:center}
 </style>
 </head><body>
 <main class="wrap">
