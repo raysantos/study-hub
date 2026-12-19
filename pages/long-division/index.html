@@ -300,21 +300,56 @@ body.padon .wrap{padding-bottom:460px}
 .bar:not(.end):not(.hopen) #score{text-align:center}
 @media(max-width:599px){.pad{left:0;bottom:0;width:100%;border:0;border-top:1px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:20px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px))}.pad.on{transform:none}}
 @media(max-width:380px){.ld{--cw:38px;font-size:24px}}
+/* picture hints (tap a picture for a quick hint) */
+.bossbtn{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px auto;border:0;background:transparent;cursor:pointer;color:var(--acc);font-size:15px;font-weight:500;padding:0}
+.bossbtn img{width:min(240px,70vw);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:20px;padding:8px}
+.pop{position:fixed;inset:0;background:#0006;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.pop.on{display:flex}
+.popcard{position:relative;background:var(--bg);color:var(--ink);border-radius:28px;padding:24px 20px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 8px 32px #0005}
+.popcard img{width:160px;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:16px;padding:6px}
+.popcard h3{margin:10px 0 4px;font-size:20px;font-weight:500}
+.popcard p{font-size:17px;line-height:1.6;margin:6px 0 12px}
+.pophint{margin-top:8px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.popex{background:var(--card);border-radius:14px;padding:10px 14px;margin:0 0 16px;font-size:16px;line-height:1.5}
+.popex .lab{display:block;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.popcard .ok{color:var(--ok);font-weight:500}.popcard .no{color:var(--bad);font-weight:500}
+.popx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px;cursor:pointer}
+.popok{min-height:44px;padding:0 28px;border-radius:22px;border:0;background:var(--acc);color:var(--onacc);font-size:15px;font-weight:500;cursor:pointer}
+.qpic button{border:0;background:transparent;padding:0;cursor:pointer}
+.qpic{display:flex;justify-content:center;margin:0 0 20px}
+.qpic img{width:min(240px,70%);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:20px;padding:8px}
+.qhelp .qic{width:32px;height:32px;margin-left:-6px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.hs summary .hic{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.prog{max-width:720px;height:8px;margin:0 auto 14px;border-radius:4px;background:var(--pc);overflow:hidden}
+.prog u{display:block;height:100%;width:0;border-radius:4px;background:var(--acc);transition:width .3s ease}
+.prog u.done{background:var(--ok)}
+@media(prefers-reduced-motion:reduce){.prog u{transition:none}}
+#types{background:var(--card);border-radius:20px;padding:4px 18px 14px;margin:20px 0 8px}
+#types h2{margin:16px 0 4px}
+.tw,.ts{font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:14px 0 6px}.tw{color:var(--bad)}.ts{color:var(--ok)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tl li{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:6px 14px 6px 6px}
+.tl img,.tl .tl-i{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover;flex:none}.tl .tl-i{background:var(--pc)}
+.tl .tn{flex:1;font-size:15px}
+.tl .tc{font-weight:500;font-variant-numeric:tabular-nums}
+.tl .tc.g{color:var(--ok)}.tl .tc.m{color:var(--acc)}.tl .tc.b{color:var(--bad)}
+.tsum{font-size:13px;padding:2px 0}.tsum.tw,.tsum.ts{text-transform:none;letter-spacing:0;font-weight:400;margin:0}
+.ovr{display:block!important;padding:8px 0 14px}
+.ovh{font-size:14px;font-weight:500;margin:0 0 8px}
 </style><style>#mode{display:none!important}</style>
 </head><body>
 <div class="wrap">
-<div class="top"><button class="hbtn" id="helpbtn" type="button" data-help="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>Help</button><button id="mode" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
+<div class="top"><button id="mode" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
 <p class="eyebrow">Topic 5</p>
 <h1>Long Division Practice Test</h1>
-<p class="sub">Dividing by 1-digit numbers. Take your time and check your work.</p>
 
 
 
 
-<div id="test"></div>
+<div id="types" hidden></div><div id="test"></div>
 </div>
 <div class="bar"><div class="hist" id="hist" hidden><div class="hin"><h2>Past tries</h2><p class="hint" id="hnone">No scores yet.</p><ol id="hlist"></ol></div></div>
-<div class="in"><div id="score">0 of 7 answered</div><button class="tab" id="htab" type="button" aria-expanded="false">Past tries</button><button class="btn" id="check" type="button">Check answers</button><button class="btn alt" id="reset" type="button" hidden>Try again</button><button class="btn" id="fresh" type="button" hidden>New questions</button><div id="saved"></div></div></div>
+<div class="prog" role="progressbar" aria-label="Answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><u id="progf"></u></div><div class="in"><div id="score">0 of 7 answered</div><button class="tab" id="htab" type="button" aria-expanded="false">Past tries</button><button class="btn" id="check" type="button">Check answers</button><button class="btn alt" id="reset" type="button" hidden>Try again</button><button class="btn" id="fresh" type="button" hidden>New questions</button><div id="saved"></div></div></div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="sheet" id="sheet" aria-hidden="true" aria-label="Help">
 <div class="shead"><h2>Help</h2><button class="xbtn" id="sclose" type="button" aria-label="Close help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
@@ -482,7 +517,7 @@ const PARTS=[
  ['Part A: Mental math & estimating','Use basic facts and zeros. Tap a box to type with the number pad.',[['zeros'],['missDiv'],['est'],['between']],true],
  ['Part B: Remainders','Read carefully: does the question want the quotient, the remainder, or one more?',[['qr'],['up'],['left']],true],
  ['Part C: Partial quotients','',[['pq'],['pqLeft'],['brk']],true],
- ['Part D: Long division','Divide, Multiply, Subtract, Bring down. Put 0 in the R box if nothing is left over (or leave it empty). <button type="button" class="helpl" data-help="h:ld">Long division help</button>',[['ld','a'],['ld','b'],['ld','c'],['ld','d'],['ld','g'],['ld','e'],['ld','f']],false],
+ ['Part D: Long division','Divide, Multiply, Subtract, Bring down. <button type="button" class="bossbtn" data-help="h:ld"><img src="img/boss.webp?v=1797646688" alt="The Boss: a grumpy number 4 with a crown and a necktie"></button>Put 0 in the R box if nothing is left over (or leave it empty). <button type="button" class="helpl" data-help="h:ld">Long division help</button>',[['ld','a'],['ld','b'],['ld','c'],['ld','d'],['ld','g'],['ld','e'],['ld','f']],false],
  ['Part E: Word problems','Stuck? Use CUBES. <button type="button" class="helpl" data-help="p">Word problem help</button>',[['eggs'],['addDiv'],['multi'],['checkIt'],['pages']],true]];
 const mk=([k,v])=>{const q=Gen[k](v);q.ans=String(q.ans);if(q.rans!=null)q.rans=String(q.rans);return q};
 const LETTERS='ABCDE';
@@ -543,7 +578,7 @@ const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
 function markTops(){ldAssistAll();document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
 function render(){
   let i=0;
-  $('test').innerHTML=S.parts.map(p=>`<h2>${p[0]}</h2>${p[1]?`<p class="hint">${p[1]}</p>`:''}`+[...Array(p[2])].map(()=>{const n=i++,q=S.qs[n],a=S.ans[n]??'';
+  $('test').innerHTML=S.parts.map(p=>`<h2>${p[0]}</h2>${(p[1].match(/<button type="button" class="bossbtn"[\s\S]*?<\/button>/)||[''])[0]}`+[...Array(p[2])].map(()=>{const n=i++,q=S.qs[n],a=S.ans[n]??'';
     let body='';
     if(q.kind==='num')body=`<div class="ansrow"><span class="fld" data-k="${n}" data-max="4" role="textbox" tabindex="0" aria-label="Answer to question ${n+1}"></span>${q.unit?`<span class="unit">${q.unit}</span>`:''}</div>`;
     else if(q.kind==='qr')body=`<div class="ansrow"><span class="fld sm" data-k="${n}" data-max="3" role="textbox" tabindex="0" aria-label="Quotient"></span><span class="unit">R</span><span class="fld sm" data-k="${n}r" data-max="1" role="textbox" tabindex="0" aria-label="Remainder"></span></div>`;
@@ -552,14 +587,21 @@ function render(){
       body=`<div class="brkw"><table class="brk"><tr><td class="bc">×</td>${q.parts.map((x,j)=>`<td class="bt">${bl('t',j)?F('t',j):f(x)}</td>`).join('')}</tr><tr><td class="bd">${q.d}</td>${q.parts.map((x,j)=>`<td class="bx">${bl('x',j)?F('x',j):f(q.d*x)}</td>`).join('')}</tr></table></div><div class="ansrow brka"><span class="unit">${f(q.N)} ÷ ${q.d} =</span><span class="fld sm" data-k="${n}" data-max="4" role="textbox" tabindex="0" aria-label="Quotient"></span></div>`}
     else if(q.kind==='ld')body=`<div class="big">${f(q.N)} ÷ ${q.d}</div>`+ldGrid(n,q.N,q.d);
     else body=`<div class="chips">${q.choices.map(c=>`<button type="button" data-i="${n}" data-v="${c}" class="${a===c?'on':''}">${c}</button>`).join('')}</div>`;
-    return `<div class="q" id="q${n}"><div class="qt"><span class="n">${n+1}.</span>${q.q}</div>${q.vis||''}${body}${HK(q)?`<button type="button" class="qhelp" data-help="h:${HK(q)}">${QI}How to do this</button>`:''}<div class="fb"></div></div>`}).join('')).join('');
+    return `<div class="q" id="q${n}">${HPIC.has(HK(q))?`<div class="qpic"><button type="button" data-help="h:${HK(q)}" aria-label="How to do this"><img src="${HIMG(HK(q))}" alt="" loading="lazy"></button></div>`:''}<div class="qt"><span class="n">${n+1}.</span>${q.kind==='ld'&&S.qs[n-1]&&S.qs[n-1].kind==='ld'?'':q.q}</div>${q.vis||''}${body}${HK(q)&&HK(q)!=='ld'&&!HPIC.has(HK(q))?`<button type="button" class="qhelp" data-help="h:${HK(q)}">${QI}How to do this</button>`:''}<div class="fb"></div></div>`}).join('')).join('');
   document.querySelectorAll('#test .fld').forEach(paint);
   document.querySelectorAll('#test .dd[data-p="0"]').forEach(x=>paintDD(+x.dataset.q));
   setTimeout(ldAssistAll);
 }
 const T=v=>String(v??'').trim();
 const answered=i=>!!T(S.ans[i]);
-function count(){const n=S.qs.filter((_,i)=>answered(i)).length;if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
+const TNAME={"zeros": "Divide with zeros", "missDiv": "Missing number", "est": "Best estimate", "between": "Between which numbers", "qr": "Quotient & remainder", "up": "How many are needed", "left": "Fill or left over", "pq": "Partial quotients", "pqLeft": "Partial quotients", "ld": "Long division", "checkIt": "Checking your answer", "multi": "Two-step problems", "eggs": "Packing into groups", "pages": "Same amount each time", "brk": "Break-apart table", "addDiv": "Add, then divide"};
+const TIMG=k=>HIMG(k);
+function typeStats(){const T={};S.qs.forEach((q,i)=>{let k=HK(q)||'other';if(k==='pqLeft')k='pq';if(!T[k])T[k]=[0,0];T[k][1]++;if($('q'+i).classList.contains('ok'))T[k][0]++});return T}
+function showTypes(T){const box=$('types');const ks=Object.keys(T).filter(k=>TNAME[k]);if(!ks.length){box.hidden=true;return}
+ const row=k=>{const [r,t]=T[k];return `<li>${HPIC.has(k)||k==='ld'?`<img src="${TIMG(k)}" alt="">`:'<span class="tl-i"></span>'}<span class="tn">${TNAME[k]}</span><span class="tc">${r}/${t}</span></li>`};
+ const strong=ks.filter(k=>T[k][0]===T[k][1]),weak=ks.filter(k=>T[k][0]<T[k][1]).sort((a,b)=>T[a][0]/T[a][1]-T[b][0]/T[b][1]);
+ box.innerHTML=`<h2>How you did</h2>${weak.length?`<h3 class="tw">Practice more</h3><ul class="tl">${weak.map(row).join('')}</ul>`:''}${strong.length?`<h3 class="ts">Strong</h3><ul class="tl">${strong.map(row).join('')}</ul>`:''}`;box.hidden=false}
+function count(){if(!S.checked&&$('types'))$('types').hidden=true;const n=S.qs.filter((_,i)=>answered(i)).length;{const pc=total()?Math.round(100*n/total()):0,f=document.getElementById('progf');if(f){f.style.width=pc+'%';f.parentNode.setAttribute('aria-valuenow',pc);f.classList.toggle('done',pc===100)}}if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
 $('test').addEventListener('click',e=>{const m=e.target.closest('.monk');if(!m)return;const t=m.nextElementSibling,open=t.hidden;t.hidden=!open;m.setAttribute('aria-expanded',open)});
 $('test').addEventListener('click',e=>{const b=e.target.closest('.gch button');if(!b)return;setTimeout(()=>document.querySelectorAll(`[data-op="${b.dataset.i}"]`).forEach(x=>x.textContent=S.ans[b.dataset.i]||'?'))});
 $('test').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b||S.checked)return;const i=b.dataset.i;S.ans[i]=S.ans[i]===b.dataset.v?'':b.dataset.v;
@@ -637,8 +679,8 @@ function doCheck(){
     const ansTxt=q.rans!=null?`${f(q.ans)}${q.rans!=='0'?` R ${q.rans}`:''}`:(/^(num|brk|gw)$/.test(q.kind)?f(q.ans):q.ans);
     const sm=!ok&&q.kind==='ld'?stepMsg(i,q):'';
     fb.innerHTML=ok?`✓ Correct!${q.kind==='ld'?`<span class="why">${why}</span>`:''}`:`✗ The answer is ${ansTxt}${q.unit&&/^(num|gw)$/.test(q.kind)?' '+q.unit:''}.${sm?`<span class="stepmsg">${sm}</span>`:''}<span class="why">${why}</span>`});
-  showScore(right,wrong);lock(true);check.hidden=true;reset.hidden=false;fresh.hidden=false;save();
-  window.__saveAttempt&&window.__saveAttempt({score:right,total:total(),at:Date.now(),missed:wrong.join(', ')});window.scrollTo({top:0,behavior:'smooth'});
+  showScore(right,wrong);const TS=typeStats();showTypes(TS);lock(true);check.hidden=true;reset.hidden=false;fresh.hidden=false;save();
+  window.__saveAttempt&&window.__saveAttempt({score:right,total:total(),at:Date.now(),missed:wrong.join(', '),types:TS});window.scrollTo({top:0,behavior:'smooth'});
 }
 function showScore(right,wrong){const pct=right/total(),pp=Math.round(pct*100);lastWrong=wrong.slice();
   score.innerHTML=`<span class="pct">${pp}%</span> ${right} of ${total()} · ${pct===1?'Perfect! \u{1F389}':pct>=.8?'Great job!':pct>=.6?'Good try!':'Keep practicing!'}${wrong.length?' <button class="seew" id="seew">See what’s wrong</button>':''}`}
@@ -773,6 +815,8 @@ show();
 
 /* question-type help: one section per kind of question */
 const HK=q=>q.kind==='brk'?'brk':q.kind==='ld'?'ld':q.kind==='qr'?'qr':/basic fact/.test(q.q)?'zeros':/blank/.test(q.q)?'missDiv':/best estimate/.test(q.q)?'est':/between which/.test(q.q)?'between':/are needed/.test(q.q)?'up':/<b>fill<\/b>|left over/.test(q.q)?'left':/partial quotients/.test(q.q)?'pq':/left to divide/.test(q.q)?'pqLeft':/<b>check<\/b>/.test(q.q)?'checkIt':/ It takes \d+ /.test(q.q)?'addDiv':/boxes of beads/.test(q.q)?'multi':/ packs /.test(q.q)?'eggs':/same amount each time/.test(q.q)?'pages':null;
+const HPIC=new Set(['zeros','missDiv','est','between','qr','up','left','pq','pqLeft','checkIt','multi','eggs','pages']);
+const HIMG=k=>(k==='ld'?'img/boss.webp':k==='pqLeft'?'img/h-pq.webp':'img/h-'+k+'.webp')+'?v=2';
 const QI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.590 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>';
 const CUB='<button type="button" class="tab" data-help="p">Stuck on the words? Use CUBES</button>';
 const HELP=[
@@ -822,7 +866,7 @@ const HELP=[
  {k:'ld',t:'Long division',x:'Like 832 ÷ 4',
   s:['<b>Divide:</b> how many times does the divisor fit? Write it on top.','<b>Multiply:</b> top number × divisor. Write it underneath.','<b>Subtract.</b> The answer must be smaller than the divisor.','<b>Bring down</b> the next digit. Then start again with Divide.','When there are no digits left, what’s left is the remainder.'],
   e:['832 ÷ 4',['8 ÷ 4 = 2. 2 × 4 = 8. 8 − 8 = 0. Bring down the 3.','3 ÷ 4 doesn’t fit, so write <b>0</b> on top. 0 × 4 = 0. 3 − 0 = 3. Bring down the 2 to make 32.','32 ÷ 4 = 8. 8 × 4 = 32. 32 − 32 = 0. Nothing left.'],'832 ÷ 4 = 208. Check: 208 × 4 = 832 ✓'],
-  tip:['<b>First digit too small?</b> In 236 ÷ 4, 2 is smaller than 4, so start with 23. The first answer digit goes above the 3.','<b>Don’t skip the 0.</b> If the divisor doesn’t fit after you bring down, write 0 on top, then bring down the next digit.','<b>Leftover too big?</b> If what you subtract to is as big as the divisor, your top digit was too small. Try one more.','<b>On this test:</b> the box under each line is your subtraction answer with the next digit already brought down, like 32 above. Put 0 in the R box if nothing is left. Need to borrow? Tap a number on top to take 1 away.'],
+  tip:['<b>First digit too small?</b> In 236 ÷ 4, 2 is smaller than 4, so start with 23. The first answer digit goes above the 3.','<b>Don’t skip the 0.</b> If the divisor doesn’t fit after you bring down, write 0 on top, then bring down the next digit.','<b>The divisor is the boss!</b> What’s left after you subtract can never be as big as the boss. If it is, your top digit was too small. Bump it up one and try again. Like 92 ÷ 4: try 1, and 9 − 4 = 5. 5 is bigger than the boss (4), so bump it to 2. 9 − 8 = 1 ✓','<b>On this test:</b> the box under each line is your subtraction answer with the next digit already brought down, like 32 above. Put 0 in the R box if nothing is left. Need to borrow? Tap a number on top to take 1 away.'],
   more:'<button type="button" class="tab" data-help="w:ldsteps">Watch it step by step</button>'}]],
 ['Word problems',[
  {k:'eggs',t:'Packing into groups',x:'Cartons, bags, boxes',
@@ -843,7 +887,7 @@ const HELP=[
  {k:'pages',t:'Same amount each time',x:'Pages a day, laps a week',
   s:['Find the total and the number of days (or weeks, or months).','Divide: total ÷ number of days.','Check: answer × days = total.'],
   e:['Mia reads 168 pages in 7 days, the same amount each day.',['168 ÷ 7','16 ÷ 7 = 2. 2 × 7 = 14. 16 − 14 = 2. Bring down 8 to make 28.','28 ÷ 7 = 4.'],'24 pages each day. Check: 24 × 7 = 168 ✓'],more:CUB}]]];
-$('tab-h').innerHTML='<p class="hint hintro">Tap the kind of question you’re stuck on to see the steps, an example, and a practice problem. On the test, tap <b>How to do this</b> under any question to jump right to its help.</p>'+HELP.map(([g,items])=>`<h3 class="hgrp">${g}</h3>`+items.map(h=>`<details class="hs" id="hs-${h.k}"><summary><span class="ht">${h.t}<span class="hx">${h.x}</span></span></summary><div class="hb"><ol class="hsteps">${h.s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><div class="hex"><div class="hlab">Example</div><div class="hq">${h.e[0]}</div>${h.e[1].map(l=>`<div class="hl">${l}</div>`).join('')}${h.e[2]?`<div class="ha">${h.e[2]}</div>`:''}</div>${(h.tip||[]).map(t=>`<p class="htip">${t}</p>`).join('')}<div class="hrow"><button type="button" class="btn alt" data-try="${h.k}">Try one</button>${h.more||''}</div><div class="htry"></div></div></details>`).join('')).join('');
+$('tab-h').innerHTML='<p class="hint hintro">Tap the kind of question you’re stuck on to see the steps, an example, and a practice problem. On the test, tap <b>How to do this</b> under any question to jump right to its help.</p>'+HELP.map(([g,items])=>`<h3 class="hgrp">${g}</h3>`+items.map(h=>`<details class="hs" id="hs-${h.k}"><summary>${HPIC.has(h.k)||h.k==='ld'?`<img class="hic" src="${HIMG(h.k)}" alt="">`:''}<span class="ht">${h.t}<span class="hx">${h.x}</span></span></summary><div class="hb">${h.pic||''}<ol class="hsteps">${h.s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><div class="hex"><div class="hlab">Example</div><div class="hq">${h.e[0]}</div>${h.e[1].map(l=>`<div class="hl">${l}</div>`).join('')}${h.e[2]?`<div class="ha">${h.e[2]}</div>`:''}</div>${(h.tip||[]).map(t=>`<p class="htip">${t}</p>`).join('')}<div class="hrow"><button type="button" class="btn alt" data-try="${h.k}">Try one</button>${h.more||''}</div><div class="htry"></div></div></details>`).join('')).join('');
 function hTry(k,box){let q;
   if(k==='brk'){q=Gen.brk();const bl=(t,j)=>q.blanks.some(b=>b[0]===t&&b[1]===j);
     q.vis=`<div class="brkw"><table class="brk"><tr><td class="bc">×</td>${q.parts.map((x,j)=>`<td class="bt">${bl('t',j)?'?':f(x)}</td>`).join('')}</tr><tr><td class="bd">${q.d}</td>${q.parts.map((x,j)=>`<td class="bx">${bl('x',j)?'?':f(q.d*x)}</td>`).join('')}</tr></table></div>`}
@@ -883,9 +927,12 @@ count();
 const hist=$('hist'),hlist=$('hlist');
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db=null,local=[],uid=null;
+function tsum(T){if(!T||typeof T!=='object')return '';const ks=Object.keys(T).filter(k=>TNAME[k]),w=ks.filter(k=>T[k][0]<T[k][1]),g=ks.filter(k=>T[k][0]===T[k][1]);return `${w.length?`<div class="tsum tw">Practice: ${w.map(k=>esc(TNAME[k])).join(', ')}</div>`:''}${g.length?`<div class="tsum ts">Strong: ${g.map(k=>esc(TNAME[k])).join(', ')}</div>`:''}`}
+function overall(rows){const A={};rows.forEach(r=>{const T=r.types;if(T&&typeof T==='object')Object.keys(T).forEach(k=>{if(!TNAME[k])return;A[k]=A[k]||[0,0];A[k][0]+=+T[k][0]||0;A[k][1]+=+T[k][1]||0})});const ks=Object.keys(A).filter(k=>A[k][1]);if(!ks.length)return '';ks.sort((a,b)=>A[a][0]/A[a][1]-A[b][0]/A[b][1]);
+ return `<li class="ovr"><div class="ovh">All tries by question type</div><ul class="tl">${ks.map(k=>{const p=Math.round(100*A[k][0]/A[k][1]);return `<li>${HPIC.has(k)||k==='ld'?`<img src="${TIMG(k)}" alt="">`:'<span class="tl-i"></span>'}<span class="tn">${esc(TNAME[k])}</span><span class="tc ${p>=80?'g':p>=60?'m':'b'}">${p}%</span></li>`}).join('')}</ul></li>`}
 function showHist(rows){$('htab').textContent=rows.length?`Past tries (${Math.min(rows.length,15)})`:'Past tries';$('hnone').hidden=!!rows.length;
-  hlist.innerHTML=rows.slice(0,15).map(r=>{const d=new Date(r.at),pp=Math.round((+r.score||0)/(+r.total||1)*100),when=`${+r.total===5?'Quick 5 · ':''}${esc(d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} ${esc(d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}`,rm=uid&&r._id===uid?`<button class="rm" data-at="${esc(r.at)}" aria-label="Remove this score" title="Remove this score">✕</button>`:'';
-    return `<li>${r.missed?`<details><summary><span class="s">${pp}%</span><span class="t">${when}</span></summary><div class="miss">Missed #${esc(r.missed)}</div></details>`:`<div class="row1"><span class="s">${pp}%</span><span class="t">All right! · ${when}</span></div>`}${rm}</li>`}).join('')}
+  hlist.innerHTML=overall(rows)+rows.slice(0,15).map(r=>{const d=new Date(r.at),pp=Math.round((+r.score||0)/(+r.total||1)*100),when=`${+r.total===5?'Quick 5 · ':''}${esc(d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} ${esc(d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}`,rm=uid&&r._id===uid?`<button class="rm" data-at="${esc(r.at)}" aria-label="Remove this score" title="Remove this score">✕</button>`:'';
+    return `<li>${r.missed?`<details><summary><span class="s">${pp}%</span><span class="t">${when}</span></summary><div class="miss">Missed #${esc(r.missed)}</div>${tsum(r.types)}</details>`:`<div class="row1"><span class="s">${pp}%</span><span class="t">All right! · ${when}</span></div>`}${rm}</li>`}).join('')}
 try{local=JSON.parse(localStorage.getItem('t5-attempts')||'[]')}catch(e){}
 showHist(local);
 const flat=q=>{const rows=[];q.docs.forEach(d=>{const t=d.data().tries;if(Array.isArray(t))t.forEach(r=>rows.push({...r,_id:d.id}))});return rows.sort((a,b)=>(b.at||0)-(a.at||0))};
@@ -910,5 +957,6 @@ const barEl=document.querySelector('.bar');
 function atEnd(){const d=document.documentElement;barEl.classList.toggle('end',scrollY+innerHeight>=d.scrollHeight-120)}
 addEventListener('scroll',atEnd,{passive:true});addEventListener('resize',atEnd);setTimeout(atEnd,0);
 </script>
+<div id="pop" class="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="popcard"><button type="button" class="popx" data-popx aria-label="Close">✕</button><img id="popimg" alt=""><div class="pophint">💡 Hint</div><h3 id="popt"></h3><p id="poptxt"></p><div id="popex" class="popex"></div><button type="button" class="popok" data-popx>Got it</button></div></div><script>(function(){var P={"zeros": ["Divide with zeros", "Hide the zeros. Do the easy fact. Put the zeros back.", "2,400 ÷ 6 → 24 ÷ 6 = 4 → <b>400</b>"], "missDiv": ["Find the missing number", "Think: what times the answer makes the big number?", "2,800 ÷ ___ = 400 → 400 × 7 = 2,800 → <b>7</b>"], "est": ["Best estimate", "Change the big number to one that’s easy to divide. Then divide.", "283 ÷ 7 → 280 ÷ 7 = <b>40</b>"], "between": ["Between which two numbers?", "Multiply the divisor by the hundreds. See where the big number fits.", "2,350 ÷ 6 → 6 × 300 = 1,800 and 6 × 400 = 2,400 → between <b>300 and 400</b>"], "qr": ["Quotient and remainder", "Make as many equal groups as you can. What’s left is the remainder. It must be smaller than the divisor.", "47 ÷ 6 → 6 × 7 = 42, 47 − 42 = 5 → <b>7 R 5</b>"], "up": ["How many are needed?", "Nobody gets left behind! If there’s a remainder, add one more.", "26 kids, 6 in each van → 4 R 2 → <b>5 vans</b>"], "left": ["Fill or left over?", "Only full groups count. The extras are left over.", "26 marbles, 6 in each bag → <b>4 full bags</b>, 2 left over"], "pq": ["Partial quotients", "Take away easy chunks like 10s. Then add up the chunks.", "156 ÷ 4 → 4 × 30 = 120, 4 × 9 = 36 → 30 + 9 = <b>39</b>"], "ld": ["The divisor is the boss!", "Divide, Multiply, Subtract, Bring down. What’s left after you subtract has to be <b>smaller than the boss</b>. If it isn’t, bump your top number up one.", "92 ÷ 4: try 1 → 9 − 4 = <span class=\"no\">5 ✗ too big</span>. Try 2 → 9 − 8 = <span class=\"ok\">1 ✓</span>"], "eggs": ["Packing into groups", "Total ÷ how many go in each group = how many groups.", "1,248 eggs, 6 in each carton → 1,248 ÷ 6 = <b>208 cartons</b>"], "multi": ["Two-step problems", "Step 1: find the total. Step 2: divide it up.", "3 boxes of 48 crayons for 4 kids → 3 × 48 = 144 → 144 ÷ 4 = <b>36 each</b>"], "pages": ["Same amount each time", "Total ÷ number of days = how much each day.", "168 pages in 7 days → 168 ÷ 7 = <b>24 a day</b>"], "pqLeft": ["Partial quotients", "Subtract the chunk you already used. Then find how many more fit.", "156 ÷ 4 → 4 × 30 = 120, 156 − 120 = 36 left → 4 × 9 = 36 → <b>9 more</b>"], "checkIt": ["Check your answer", "Multiply the answer by the divisor, then add the remainder. You should get the big number back.", "302 ÷ 7 = 43 R 1 → 43 × 7 + 1 = <b>302 ✓</b>"], "p": ["Stuck on the words? Use CUBES", "<b>C</b>ircle the numbers. <b>U</b>nderline the question. <b>B</b>ox the key words. <b>E</b>liminate extra info. <b>S</b>olve and check.", ""]};var V="1797646688";function img(k){return k==='ld'?'img/boss.webp?v='+V:k==='p'?'':k==='pqLeft'?'img/h-pq.webp?v='+V:'img/h-'+k+'.webp?v='+V}var pop=document.getElementById('pop');function show(k){var d=P[k];if(!d)return false;var i=document.getElementById('popimg'),u=img(k);i.style.display=u?'':'none';if(u)i.src=u;document.getElementById('popt').innerHTML=d[0];document.getElementById('poptxt').innerHTML=d[1];var ex=document.getElementById('popex');ex.innerHTML=d[2]?'<span class="lab">Example</span>'+d[2]:'';ex.style.display=d[2]?'':'none';pop.classList.add('on');return true}document.addEventListener('click',function(e){var b=e.target.closest('[data-help]');if(b){var h=b.dataset.help,k=h.indexOf('h:')===0?h.slice(2):h;if(show(k)||h==='w'){e.preventDefault();e.stopImmediatePropagation()}return}if(e.target.closest('[data-popx]')||e.target===pop)pop.classList.remove('on')},true);document.addEventListener('keydown',function(e){if(e.key==='Escape')pop.classList.remove('on')})})();</script>
 <script src="../../hub.js"></script>
 </body></html>
