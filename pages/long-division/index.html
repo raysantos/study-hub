@@ -132,7 +132,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
 .mbadge{position:absolute;top:0;right:0;width:22px;height:22px;border-radius:50%;background:#a1470f;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
 .mtip{position:relative;max-width:420px;padding:10px 14px;border-radius:16px;background:var(--new);color:var(--ink);font-size:15px;line-height:1.45;text-align:center;animation:afade .2s}
-.mtip::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--new)}
+.mtip::before{display:none;content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--new)}
 .ldhint .mtip{display:flex;flex-direction:column;gap:6px;font-size:14px}.ldhint .mtip[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.monk.alert img{animation:none}}
 .lnudge svg{flex:none;width:20px;height:20px;fill:#a1470f;margin-top:1px}
@@ -380,7 +380,17 @@ body.padon .wrap{padding-bottom:340px}
 .tsum{font-size:13px;padding:2px 0}.tsum.tw,.tsum.ts{text-transform:none;letter-spacing:0;font-weight:400;margin:0}
 .ovr{display:block!important;padding:8px 0 14px}
 .ovh{font-size:14px;font-weight:500;margin:0 0 8px}
-</style><style>#mode{display:none!important}</style>
+</style><style>#mode{display:none!important}
+/* tidy number boxes: spacing lives inside each row so nothing touches */
+.ld{--rh:72px;row-gap:0}
+.ld .fld.cells{height:calc(100% - 12px);align-self:center;gap:6px;padding:0 3px}
+.ld .fld.cells:focus-visible,.ld .fld.cells:focus{outline:none}
+.ld .fld.prod{box-shadow:none;position:relative;overflow:visible}
+.ld .fld.prod::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:2px;background:var(--ink)}
+.ld .rbox{padding-left:14px;gap:8px}
+.ld .rbox .fld{min-height:48px}
+@media(max-width:420px){.ld{--rh:64px}.ld .fld.cells{height:calc(100% - 10px);gap:4px;padding:0 2px}.ld .fld.prod::after{bottom:-6px}.ld .rbox{padding-left:8px;gap:5px}}
+</style>
 </head><body>
 <div class="wrap">
 <div class="top"><button id="mode" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
@@ -502,7 +512,7 @@ function ldReveal(){S.qs.forEach((q,i)=>{if(q.kind!=='ld')return;const {st}=ldSt
   let rows=2;st.forEach((s,k)=>{const has=x=>T(S.ans[`${i}${x}${k}`])!=='',showP=S.checked||(qa[k]&&qa[k]!==' ')||has('p'),showD=S.checked||(showP&&full(`${i}p${k}`))||has('d');
     document.querySelectorAll(`[data-lr="${i}p${k}"]`).forEach(x=>x.classList.toggle('lh',!showP));
     document.querySelectorAll(`[data-lr="${i}d${k}"]`).forEach(x=>x.classList.toggle('lh',!showD));if(showP)rows=3+2*k;if(showD)rows=4+2*k});
-  const ld=(document.querySelector(`#test .ld .dd[data-q="${i}"]`)||{}).parentNode;if(ld){const tot=2+2*st.length;ld.style.gridTemplateRows=`repeat(${rows},var(--rh))`+(tot>rows?` repeat(${tot-rows},0px)`:'');ld.style.rowGap=tot>rows?'0':''}})}
+  const ld=(document.querySelector(`#test .ld .dd[data-q="${i}"]`)||{}).parentNode;if(ld){const tot=2+2*st.length;ld.style.gridTemplateRows=`repeat(${rows},var(--rh))`+(tot>rows?` repeat(${tot-rows},0px)`:'');ld.style.rowGap='0'}})}
 /* guided word problems: each step he picks the operation, then fills in the numbers */
 const OPS=[['+','Add'],['−','Subtract'],['×','Multiply'],['÷','Divide']];
 function gwFields(i,q){let j=0;const out=[];q.steps.forEach((st,si)=>{const add=t=>out.push({key:t.main?String(i):`${i}g${j++}`,t,si});
