@@ -68,6 +68,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 /* answer boxes (typed with the number pad) */
 .fld{display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;color:var(--ink);background:var(--card);border-bottom:2px solid var(--out);border-radius:4px 4px 0 0;padding:0 12px;min-height:52px;min-width:6.5em;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .fld.sm{min-width:3.2em}
+.fld,.fld i{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .fld:empty::before{content:"?";color:var(--mut);font-weight:400}
 .fld.act{border-bottom-color:var(--acc);background:var(--pc)}
 .fld.off{cursor:default}
@@ -552,7 +553,7 @@ $('test').addEventListener('click',e=>{const b=e.target.closest('.chips button')
   b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===S.ans[i]));save();count()});
 
 /* number pad */
-const pad=$('pad');let cur=null,curPos=0;
+const pad=$('pad');let cur=null,curPos=0;let lastTap=null;
 const cellsOf=el=>{const n=+el.dataset.n,v=S.ans[el.dataset.k]||'';return (v.length>=n?v.slice(0,n):(el.dataset.al==='r'?v.padStart(n):v.padEnd(n))).split('')};
 const flds=()=>[...document.querySelectorAll('#test .fld:not(.off)')];
 const byKey=k=>document.querySelector(`#test .fld[data-k="${k}"]`);
@@ -574,7 +575,12 @@ function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)([pdtxg])?(\d+)?(r)?$/
   return all[ix+1]||null}
 $('test').addEventListener('click',e=>{const dd=e.target.closest('.dd[data-q]');if(dd){borrow(+dd.dataset.q,0,+dd.dataset.p,dd);return}
   const t=e.target.closest('.fld');if(!t)return;const d=e.target.closest('i[data-pos]');
-  const dm=t.dataset.k.match(/^(\d+)d(\d+)$/);if(d&&dm&&isTop(+dm[1],+dm[2]+1)&&d.textContent.trim()){borrow(+dm[1],+dm[2]+1,+d.dataset.pos,d);return}padOpen(t,d&&t.classList.contains('cells')?+d.dataset.pos:null)});
+  const dm=t.dataset.k.match(/^(\d+)d(\d+)$/);if(d&&dm&&isTop(+dm[1],+dm[2]+1)&&d.textContent.trim()){borrow(+dm[1],+dm[2]+1,+d.dataset.pos,d);return}
+  // double tap clears the box: one digit box in the work rows, the whole box elsewhere
+  const now=Date.now(),pos=d?+d.dataset.pos:-1,dbl=lastTap&&lastTap.el===t&&lastTap.pos===pos&&now-lastTap.at<450;lastTap={el:t,pos,at:now};
+  if(dbl&&!t.classList.contains('off')){lastTap=null;const k=t.dataset.k;
+    if(t.classList.contains('cells')&&pos>=0){const c=cellsOf(t);c[pos]=' ';S.ans[k]=c.join('').trim()?c.join(''):''}else S.ans[k]='';
+    if(!S.ans[k])delete S.ans[k];padOpen(t,pos>=0?pos:null);paint(t);save();count();ldAssistAll();return}padOpen(t,d&&t.classList.contains('cells')?+d.dataset.pos:null)});
 $('test').addEventListener('keydown',e=>{const t=e.target.closest('.fld');if(t&&!cur&&(e.key==='Enter'||e.key===' ')){e.preventDefault();padOpen(t)}});
 document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld')&&!e.target.closest('.dd[data-q]'))padClose()});
 pad.addEventListener('pointerdown',e=>e.preventDefault());
