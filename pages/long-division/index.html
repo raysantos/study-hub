@@ -611,10 +611,10 @@ function doCheck(){
     if(q.kind==='qr'||q.kind==='ld')ok=same(a,q.ans)&&Number(S.ans[i+'r']||0)===Number(q.rans);
     else if(q.kind==='num')ok=same(a,q.ans);
     else if(q.kind==='gw'){ok=same(a,q.ans);
-      q.steps.forEach((st,si)=>{if(!st.op)return;const ok2=S.ans[`${i}o${si}`]===st.op;el.querySelectorAll(`[data-i="${i}o${si}"]`).forEach(x=>x.classList.toggle('right',x.dataset.v===st.op));if(!ok2)ok=false});
+      q.steps.forEach((st,si)=>{if(!st.op)return;if(S.ans[`${i}o${si}`])el.querySelectorAll(`[data-i="${i}o${si}"]`).forEach(x=>x.classList.toggle('right',x.dataset.v===st.op));});
       const fs=gwFields(i,q),pool={};fs.forEach(x=>{if(x.t.g)(pool[x.si]=pool[x.si]||[]).push(x.t.v)});
-      fs.forEach(x=>{const u=S.ans[x.key];let g;if(x.t.g){const P=pool[x.si],k=P.findIndex(v=>same(u,v));g=k>=0;if(g)P.splice(k,1)}else g=same(u,x.t.v)||(x.t.v===0&&!T(u));const fe=byKey(x.key);if(fe)fe.classList.add(g?'ok':'bad');if(!g)ok=false})}
-    else if(q.kind==='brk'){ok=same(a,q.ans);q.blanks.forEach(([t,j])=>{const v=t==='t'?q.parts[j]:q.parts[j]*q.d,g=same(S.ans[`${i}${t}${j}`],v),x=byKey(`${i}${t}${j}`);if(x)x.classList.add(g?'ok':'bad');if(!g)ok=false})}
+      fs.forEach(x=>{const u=S.ans[x.key];let g;if(x.t.g){const P=pool[x.si],k=P.findIndex(v=>same(u,v));g=k>=0;if(g)P.splice(k,1)}else g=same(u,x.t.v)||(x.t.v===0&&!T(u));const fe=byKey(x.key);if(fe&&T(u))fe.classList.add(g?'ok':'bad')})}
+    else if(q.kind==='brk'){ok=same(a,q.ans);q.blanks.forEach(([t,j])=>{const v=t==='t'?q.parts[j]:q.parts[j]*q.d,g=same(S.ans[`${i}${t}${j}`],v),x=byKey(`${i}${t}${j}`);if(x&&T(S.ans[`${i}${t}${j}`]))x.classList.add(g?'ok':'bad')})}
     else ok=a===q.ans;
     if(ok)right++;else wrong.push(i+1);el.className='q '+(ok?'ok':'bad');const fb=el.querySelector('.fb');
     let why=q.why||'';
