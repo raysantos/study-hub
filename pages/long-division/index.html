@@ -415,7 +415,7 @@ function ldGrid(i,N,d){
     h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
     const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
     h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
-  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><button type="button" class="monk" aria-expanded="false" aria-label="Tips"><img src="monkey.png" alt=""></button><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
+  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><button type="button" class="monk" aria-expanded="false" aria-label="Tips"><img src="monkey.png?v=2" alt=""></button><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
 }
 
 /* guided word problems: each step he picks the operation, then fills in the numbers */
@@ -537,7 +537,7 @@ function ldNudge(i){const q=S.qs[i],{st}=ldSteps(q.N,q.d),d=q.d,qa=S.ans[i]||'';
 function ldAssist(i){const box=$('lda'+i);if(!box)return;const q=S.qs[i];if(S.checked){box.innerHTML='';return}
   const m=cur&&cur.dataset.k.match(/^(\d+)(p\d+|d\d+)?$/),on=!!m&&+m[1]===i,n=ldNudge(i);
   const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9].map(x=>`<span><small>${x} ×</small>${x*q.d}</span>`).join('')}</div>`:'';
-  const nh=n?`<div class="lnudge"><button type="button" class="monk alert" aria-expanded="false" aria-label="Something’s not right. Tap for a hint"><img src="monkey.png" alt=""><span class="mbadge">!</span></button><div class="mtip" role="status" hidden>${n}</div></div>`:'';
+  const nh=n?`<div class="lnudge"><button type="button" class="monk alert" aria-expanded="false" aria-label="Something’s not right. Tap for a hint"><img src="monkey.png?v=2" alt=""><span class="mbadge">!</span></button><div class="mtip" role="status" hidden>${n}</div></div>`:'';
   const key=(on?'f':'')+n;if(box.dataset.key===key)return;box.dataset.key=key;box.innerHTML=facts+nh}
 const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
 function markTops(){ldAssistAll();document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
