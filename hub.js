@@ -29,5 +29,5 @@ window.HubSubjects = {math:["#0b57d0","#dce8ff","#041e49","#c7d9ff"],science:["#
   bar.innerHTML = `<a class="hub-back" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Study Hub</a><button type="button" class="hub-rf" aria-label="Refresh to the latest version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>Refresh</button>`;
   bar.querySelector(".hub-rf").addEventListener("click", hubRefresh);
   document.body.prepend(bar);
-  function hubRefresh(){ const u = location.href.split("#")[0].replace(/([?&])r=\d+&?/, "$1").replace(/[?&]$/, ""); location.replace(u + (u.indexOf("?") < 0 ? "?" : "&") + "r=" + Date.now()); }
+  function hubRefresh(){ try { sessionStorage.setItem("hub-refresh", "1"); } catch (e) {} const u = location.href.split("#")[0].replace(/([?&])r=\d+&?/, "$1").replace(/[?&]$/, ""); location.replace(u + (u.indexOf("?") < 0 ? "?" : "&") + "r=" + Date.now()); }
 })();

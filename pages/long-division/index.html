@@ -121,11 +121,11 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .lfacts small{font-size:11px;font-weight:500;color:var(--mut)}
 .lnudge{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:520px;animation:afade .25s}
 /* thinking monkey: tap to see the words */
-.monk{border:0;background:transparent;padding:0;cursor:pointer;position:relative;width:64px;height:64px;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.monk img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.monk{border:0;background:var(--pc);color:var(--acc);padding:0;cursor:pointer;position:relative;width:48px;height:48px;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.monk svg{width:26px;height:26px;fill:currentColor;display:block;margin:auto;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .monk:active img{transform:scale(.92)}
 .monk[aria-expanded=true] img{transform:rotate(-6deg)}
-.monk.alert{width:76px;height:76px}.monk.alert img{animation:wig 1.2s ease-in-out 2}
+.monk.alert{width:52px;height:52px;background:var(--new);color:#a1470f}.monk.alert svg{animation:wig 1.2s ease-in-out 2}
 @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
 .mbadge{position:absolute;top:0;right:0;width:22px;height:22px;border-radius:50%;background:#a1470f;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
 .mtip{position:relative;max-width:420px;padding:10px 14px;border-radius:16px;background:var(--new);color:var(--ink);font-size:15px;line-height:1.45;text-align:center;animation:afade .2s}
@@ -450,7 +450,7 @@ function ldGrid(i,N,d){
     h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
     const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
     h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
-  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><button type="button" class="monk" aria-expanded="false" aria-label="Tips"><img src="img/boss.webp?v=2" alt=""></button><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
+  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><button type="button" class="monk" aria-expanded="false" aria-label="Tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></button><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
 }
 
 /* guided word problems: each step he picks the operation, then fills in the numbers */
@@ -542,7 +542,7 @@ const fresh_=n=>({...makeTest(n),ans:{},checked:false});
 let S=fresh_(SIZE);
 const total=()=>S.qs.length;
 const save=()=>{try{localStorage.setItem(PK,JSON.stringify(S))}catch(e){}};
-const restore=()=>{try{const d=JSON.parse(localStorage.getItem(PK));if(d&&Array.isArray(d.qs)&&Array.isArray(d.parts)&&d.parts.reduce((a,p)=>a+p[2],0)===d.qs.length&&d.qs.length===7&&!d.checked&&Object.values(d.ans).some(v=>T(v)!=='')){S=d;return true}}catch(e){}return false};
+const restore=()=>{try{if(sessionStorage.getItem('hub-refresh')){sessionStorage.removeItem('hub-refresh');return false}const d=JSON.parse(localStorage.getItem(PK));if(d&&Array.isArray(d.qs)&&Array.isArray(d.parts)&&d.parts.reduce((a,p)=>a+p[2],0)===d.qs.length&&d.qs.length===7&&!d.checked&&Object.values(d.ans).some(v=>T(v)!=='')){S=d;return true}}catch(e){}return false};
 
 function paint(el){const v=S.ans[el.dataset.k]||'';
   if(el.classList.contains('cells')){const n=+el.dataset.n,s=v.length>=n?v.slice(0,n):(el.dataset.al==='r'?v.padStart(n):v.padEnd(n));const m=el.dataset.k.match(/^(\d+)d(\d+)$/),bt=m&&isTop(+m[1],+m[2]+1),bv=m?bInfo(+m[1],+m[2]+1):null;
@@ -575,7 +575,7 @@ function ldNudge(i){const q=S.qs[i],{st}=ldSteps(q.N,q.d),d=q.d,qa=S.ans[i]||'';
 function ldAssist(i){const box=$('lda'+i);if(!box)return;const q=S.qs[i];if(S.checked){box.innerHTML='';return}
   const m=cur&&cur.dataset.k.match(/^(\d+)(p\d+|d\d+)?$/),on=!!m&&+m[1]===i,n=ldNudge(i);
   const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9].map(x=>`<span><small>${x} ×</small>${x*q.d}</span>`).join('')}</div>`:'';
-  const nh=n?`<div class="lnudge"><button type="button" class="monk alert" aria-expanded="false" aria-label="Something’s not right. Tap for a hint"><img src="img/boss.webp?v=2" alt=""><span class="mbadge">!</span></button><div class="mtip" role="status" hidden>${n}</div></div>`:'';
+  const nh=n?`<div class="lnudge"><button type="button" class="monk alert" aria-expanded="false" aria-label="Something’s not right. Tap for a hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span class="mbadge">!</span></button><div class="mtip" role="status" hidden>${n}</div></div>`:'';
   const key=(on?'f':'')+n;if(box.dataset.key===key)return;box.dataset.key=key;box.innerHTML=facts+nh}
 const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
 function markTops(){ldAssistAll();document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
@@ -922,7 +922,7 @@ const setMode=m=>{if(m)root.dataset.mode=m;const d=isDark(),t=d?'Light mode':'Da
 setMode('light')
 mode.addEventListener('click',()=>{const m=isDark()?'light':'dark';setMode(m);try{localStorage.setItem('zm-mode',m)}catch(e){}});
 
-const back=restore();render();sizeShow();
+const back=restore();render();sizeShow();save();
 if(S.checked){S.checked=false;doCheck()}else if(back)saved.textContent='Welcome back! Your answers were saved.';
 count();
 
