@@ -236,6 +236,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .gch{margin-top:10px;gap:8px}.gch button{min-height:44px;min-width:0;padding:0 14px;font-size:16px;background:var(--bg)}
 .gch button.right{outline:2px solid var(--ok);outline-offset:2px}
 .gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.gr[hidden],.gs[hidden]{display:none!important}
+.ld .lh{visibility:hidden;opacity:0}.ld [data-lr]{transition:opacity .25s}
 .gt,.gop{font-size:26px;font-weight:500;color:var(--mut);min-width:14px;text-align:center}
 .gop{color:var(--acc)}
 .gs .fld{min-width:2.2em;min-height:52px;background:var(--bg)}
@@ -447,13 +448,18 @@ function ldGrid(i,N,d){
   h+=`<span class="c rbox" style="grid-row:1;grid-column:${G(n-1)+1}">R <span class="fld" data-k="${i}r" data-max="1" role="textbox" tabindex="0" aria-label="Remainder"></span></span>`;
   h+=`<span class="c dv" style="grid-row:2;grid-column:1">${d}</span>`+dig.map((x,p)=>`<span class="c dd${p===0?' first':''}"${p<=p0?` data-q="${i}" data-p="${p}"`:''} style="grid-row:2;grid-column:${G(p)}">${x}</span>`).join('');
   st.forEach((s,k)=>{const r1=3+2*k,r2=4+2*k,a=G(s.p)-s.L+1;
-    h+=`<span class="c sign" style="grid-row:${r1};grid-column:${a-1}">−</span>`;
-    h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
+    h+=`<span class="c sign" data-lr="${i}p${k}" style="grid-row:${r1};grid-column:${a-1}">−</span>`;
+    h+=`<span class="fld cells prod" data-lr="${i}p${k}" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
     const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
-    h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
+    h+=`<span class="fld cells dif" data-lr="${i}d${k}" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
   return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
 }
 
+/* long division rows appear one at a time: multiply row after its quotient digit, subtract row after the multiply row */
+function ldReveal(){S.qs.forEach((q,i)=>{if(q.kind!=='ld')return;const {st}=ldSteps(q.N,q.d),qa=S.ans[i]||'',full=k=>{const v=S.ans[k]||'';return v.length&&!/\s/.test(v)};
+  st.forEach((s,k)=>{const has=x=>T(S.ans[`${i}${x}${k}`])!=='',showP=S.checked||(qa[k]&&qa[k]!==' ')||has('p'),showD=S.checked||(showP&&full(`${i}p${k}`))||has('d');
+    document.querySelectorAll(`[data-lr="${i}p${k}"]`).forEach(x=>x.classList.toggle('lh',!showP));
+    document.querySelectorAll(`[data-lr="${i}d${k}"]`).forEach(x=>x.classList.toggle('lh',!showD))})})}
 /* guided word problems: each step he picks the operation, then fills in the numbers */
 const OPS=[['+','Add'],['−','Subtract'],['×','Multiply'],['÷','Divide']];
 function gwFields(i,q){let j=0;const out=[];q.steps.forEach((st,si)=>{const add=t=>out.push({key:t.main?String(i):`${i}g${j++}`,t,si});
@@ -606,7 +612,7 @@ function showTypes(T){const box=$('types');const ks=Object.keys(T).filter(k=>TNA
  const row=k=>{const [r,t]=T[k];return `<li>${HPIC.has(k)||k==='ld'?`<img src="${TIMG(k)}" alt="">`:'<span class="tl-i"></span>'}<span class="tn">${TNAME[k]}</span><span class="tc">${r}/${t}</span></li>`};
  const strong=ks.filter(k=>T[k][0]===T[k][1]),weak=ks.filter(k=>T[k][0]<T[k][1]).sort((a,b)=>T[a][0]/T[a][1]-T[b][0]/T[b][1]);
  box.innerHTML=`<h2>How you did</h2>${weak.length?`<h3 class="tw">Practice more</h3><ul class="tl">${weak.map(row).join('')}</ul>`:''}${strong.length?`<h3 class="ts">Strong</h3><ul class="tl">${strong.map(row).join('')}</ul>`:''}`;box.hidden=false}
-function count(){gwReveal();if(!S.checked&&$('types'))$('types').hidden=true;const n=S.qs.filter((_,i)=>answered(i)).length;{const pc=total()?Math.round(100*n/total()):0,f=document.getElementById('progf');if(f){f.style.width=pc+'%';f.parentNode.setAttribute('aria-valuenow',pc);f.classList.toggle('done',pc===100)}}if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
+function count(){gwReveal();ldReveal();if(!S.checked&&$('types'))$('types').hidden=true;const n=S.qs.filter((_,i)=>answered(i)).length;{const pc=total()?Math.round(100*n/total()):0,f=document.getElementById('progf');if(f){f.style.width=pc+'%';f.parentNode.setAttribute('aria-valuenow',pc);f.classList.toggle('done',pc===100)}}if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
 $('test').addEventListener('click',e=>{const m=e.target.closest('.monk');if(!m)return;const t=m.nextElementSibling,open=t.hidden;t.hidden=!open;m.setAttribute('aria-expanded',open)});
 $('test').addEventListener('click',e=>{const b=e.target.closest('.gch button');if(!b)return;setTimeout(()=>document.querySelectorAll(`[data-op="${b.dataset.i}"]`).forEach(x=>x.textContent=S.ans[b.dataset.i]||'?'))});
 $('test').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b||S.checked)return;const i=b.dataset.i;S.ans[i]=S.ans[i]===b.dataset.v?'':b.dataset.v;
@@ -659,7 +665,7 @@ document.addEventListener('keydown',e=>{if(!cur)return;if(/^\d$/.test(e.key)){e.
 const score=$('score'),check=$('check'),reset=$('reset'),fresh=$('fresh'),saved=$('saved');
 let lastWrong=[];
 const same=(a,b)=>{a=T(a);return a!==''&&!/\s/.test(a)&&Number(a)===Number(b)};
-function lock(on){if(on)padClose();setTimeout(gwReveal);setTimeout(ldAssistAll);document.querySelectorAll('#test .fld').forEach(x=>x.classList.toggle('off',on));document.querySelectorAll('#test .chips button').forEach(x=>x.disabled=on)}
+function lock(on){if(on)padClose();setTimeout(()=>{gwReveal();ldReveal()});setTimeout(ldAssistAll);document.querySelectorAll('#test .fld').forEach(x=>x.classList.toggle('off',on));document.querySelectorAll('#test .chips button').forEach(x=>x.disabled=on)}
 function stepMsg(i,q){const {st}=ldSteps(q.N,q.d),qv=S.ans[i]||'';
   for(let k=0;k<st.length;k++){const s=st[k];
     if(qv[k]!==undefined&&qv[k]!==' '&&+qv[k]!==s.q)return `Look at step ${k+1}: how many ${q.d}s fit in ${s.cur}? ${s.q}, because ${s.q} × ${q.d} = ${s.prod}${s.q<9?` and ${s.q+1} × ${q.d} = ${(s.q+1)*q.d} is too big`:''}.`;
