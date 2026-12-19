@@ -59,18 +59,19 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.prog u{transition:none}}
 /* flash cards */
-.deck{position:relative;margin:22px auto 0;max-width:420px}
+.deck{position:relative;margin:22px auto 0;max-width:560px}
 .deck+.msg{margin-top:30px}
 .deck::before,.deck::after{content:"";position:absolute;left:14px;right:14px;top:10px;bottom:-10px;border-radius:24px;background:var(--card);border:1px solid var(--line);z-index:0}
 .deck::after{left:28px;right:28px;top:20px;bottom:-20px;z-index:-1;opacity:.6}
 .fc{position:relative;z-index:1;perspective:1200px}
-.fci{position:relative;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);min-height:250px}
+.fci{position:relative;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);min-height:clamp(260px,62vw,340px)}
 .fc.flip .fci{transform:rotateY(180deg)}
-.fcs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;color:#1f1f1f;border:1px solid var(--line);border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.fcs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;color:#1f1f1f;border:1px solid var(--line);border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;container-type:inline-size}
 .fcs::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:24px 24px 0 0;background:var(--acc)}
 .fcb{transform:rotateY(180deg)}
 .fcb::before{background:var(--bad)}
-.fc .fact{margin:0 0 14px}
+.fc .fact{margin:0 0 16px;white-space:nowrap;font-size:min(104px,18cqi)}
+.fc .ans{font-size:min(60px,12cqi);min-height:1.5em;padding:4px 20px}
 .fc .ans{border:0;border-radius:12px;background:var(--card);border-bottom:0}
 .fc.ok .fcf{background:var(--okc)}.fc.ok .ans{background:#fff;color:var(--ok)}
 .fcb .big{font-size:clamp(40px,12vw,60px);font-weight:500;color:var(--bad);font-variant-numeric:tabular-nums}
