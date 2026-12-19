@@ -621,6 +621,8 @@ function padOpen(el,pos){if(!el||el.classList.contains('off'))return;
   pad.querySelector('.k-go').textContent=nextOf(el)?'Next':'Done';markTops();
   requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),ph=pad.offsetHeight,lim=innerHeight-ph-(dock?0:bh+16)-24;if(r.bottom>lim||r.top<60)window.scrollBy({top:r.bottom>lim?r.bottom-lim+24:r.top-120,behavior:'smooth'})})}
 function padClose(){const was=cur;if(cur)cur.classList.remove('act');cur=null;if(was)paint(was);markTops();pad.classList.remove('on');document.body.classList.remove('padon')}
+/* scroll the problem off screen and the pad slides away */
+{let tk=0;addEventListener('scroll',()=>{if(!cur||tk)return;tk=requestAnimationFrame(()=>{tk=0;if(!cur)return;const q=cur.closest('.q')||cur,r=q.getBoundingClientRect(),ph=pad.getBoundingClientRect().height||0;if(r.bottom<0||r.top>innerHeight-ph)padClose()})},{passive:true})}
 /* long division: Next goes quotient → multiply → subtract → quotient … → remainder */
 function nextOf(el){const k=el.dataset.k,m=k.match(/^(\d+)([pdtxg])?(\d+)?(r)?$/),i=+m[1],q=S.qs[i];
   if(q.kind==='ld'){const steps=ldSteps(q.N,q.d).st.length;
