@@ -66,7 +66,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .ansrow{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .unit{font-size:18px;color:var(--mut)}
 /* answer boxes (typed with the number pad) */
-.fld{display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;color:var(--ink);background:var(--card);border-bottom:2px solid var(--out);border-radius:4px 4px 0 0;padding:0 12px;min-height:52px;min-width:6.5em;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.fld{display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;color:var(--ink);background:var(--card);border-bottom:2px solid var(--out);border-radius:4px 4px 0 0;padding:0 12px;min-height:52px;min-width:6.5em;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .fld.sm{min-width:3.2em}
 .fld,.fld i{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .fld:empty::before{content:"?";color:var(--mut);font-weight:400}
@@ -90,12 +90,12 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .fb ol{margin:6px 0 0;padding-left:22px;color:var(--ink)}.fb li{margin:2px 0}
 /* long division house */
 .ldw{display:flex;justify-content:center;margin:18px 0 4px;overflow-x:auto}
-.ld{--cw:42px;display:grid;grid-auto-rows:46px;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;align-items:center;row-gap:4px}
+.ld{--cw:52px;display:grid;grid-auto-rows:58px;font-size:34px;font-weight:500;font-variant-numeric:tabular-nums;align-items:center;row-gap:4px}
 .ld>.c{display:flex;align-items:center;justify-content:center;height:100%}
 .ld .dv{justify-content:flex-end;padding-right:10px;color:var(--dvs)}
 .ld .dd{border-top:3px solid var(--ink);color:var(--dvd)}
 .ld .dd.first{border-left:3px solid var(--ink);border-top-left-radius:14px}
-.ld .sign{color:var(--mut);justify-content:flex-end;padding-right:4px;font-size:22px}
+.ld .sign{color:var(--mut);justify-content:flex-end;padding-right:4px;font-size:28px}
 .ld .fld.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:stretch;gap:4px;min-width:0;padding:0 2px;height:100%;min-height:0;background:transparent!important;border:0!important;border-radius:0}
 .ld .fld.cells:empty::before{content:none}
 .ld .fld.cells i{font-style:normal;display:flex;align-items:center;justify-content:center;background:var(--card);border-bottom:2px solid var(--out);border-radius:6px 6px 0 0;min-width:0;cursor:pointer}
@@ -107,7 +107,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .ld .fld.quo{color:var(--quo)}.ld .fld.quo i{background:var(--pc)}
 
 .ld .rbox{display:flex;align-items:center;gap:6px;padding-left:10px;font-size:20px;color:var(--rem);white-space:nowrap}
-.ld .rbox .fld{min-width:2.4em;min-height:42px;font-size:22px;padding:0 6px}
+.ld .rbox .fld{min-width:2em;min-height:52px;font-size:30px;padding:0 6px}
 .fld.ok{background:var(--okc)!important;border-bottom-color:var(--ok)!important}
 .fld.bad{background:var(--badc)!important;border-bottom-color:var(--bad)!important}
 .ldhint{text-align:center;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:13px;color:var(--mut)}
@@ -117,7 +117,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .lda:empty{display:none}
 .lfacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;animation:afade .2s}
 .lfacts .lt{font-size:13px;font-weight:500;color:var(--mut);margin-right:4px}
-.lfacts span{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px 6px;border-radius:8px;background:var(--card);font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15}
+.lfacts span{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:4px 6px;border-radius:8px;background:var(--card);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15}
 .lfacts small{font-size:11px;font-weight:500;color:var(--mut)}
 .lnudge{display:flex;gap:10px;align-items:flex-start;max-width:520px;padding:10px 14px;border-radius:12px;background:var(--new);color:var(--ink);font-size:15px;line-height:1.45;animation:afade .25s}
 .lnudge svg{flex:none;width:20px;height:20px;fill:#a1470f;margin-top:1px}
@@ -126,7 +126,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 /* borrowing: tap a top digit to take one away and give the next digit ten */
 .ld .bw{position:relative;display:inline-block;line-height:1}
 .ld .bw s{text-decoration:none;color:var(--mut);background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--acc) calc(50% - 1.5px),var(--acc) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
-.ld .bw b{position:absolute;bottom:72%;left:62%;font-size:16px;font-weight:700;color:var(--acc);background:var(--bg);border-radius:4px;padding:0 2px;line-height:1.1;animation:bpop .25s cubic-bezier(.2,.8,.2,1)}
+.ld .bw b{position:absolute;bottom:72%;left:62%;font-size:19px;font-weight:700;color:var(--acc);background:var(--bg);border-radius:4px;padding:0 2px;line-height:1.1;animation:bpop .25s cubic-bezier(.2,.8,.2,1)}
 @keyframes bpop{from{transform:translateY(6px) scale(.6);opacity:0}}
 .ld .dd[data-p]{cursor:pointer}
 .ld .dd.bt,.ld .fld.cells i.bt{outline:1.5px dashed var(--acc);outline-offset:-3px;border-radius:6px}
@@ -223,22 +223,22 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .gch{margin-top:10px;gap:8px}.gch button{min-height:44px;min-width:0;padding:0 14px;font-size:16px;background:var(--bg)}
 .gch button.right{outline:2px solid var(--ok);outline-offset:2px}
 .gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-.gt,.gop{font-size:22px;font-weight:500;color:var(--mut);min-width:14px;text-align:center}
+.gt,.gop{font-size:26px;font-weight:500;color:var(--mut);min-width:14px;text-align:center}
 .gop{color:var(--acc)}
-.gs .fld{min-width:2.6em;min-height:46px;background:var(--bg)}
-@media(max-width:420px){.gch button{padding:0 10px;font-size:15px}.gt,.gop{font-size:19px}.gr{gap:6px}}
+.gs .fld{min-width:2.2em;min-height:52px;background:var(--bg)}
+@media(max-width:420px){.gs{padding:12px 10px}.gch button{padding:0 10px;font-size:15px}.gt,.gop{font-size:20px;min-width:10px}.gr{gap:4px;flex-wrap:nowrap}.gs .fld{min-width:1.9em;font-size:26px;padding:0 4px;flex:1 1 0;max-width:3.2em}}
 /* break-apart table: left number × top number = the box below */
 .brkw{display:flex;justify-content:center;margin:18px 0 4px;overflow-x:auto}
-.brk{border-collapse:separate;border-spacing:0;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.brk{border-collapse:separate;border-spacing:0;font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}
 .brk td{min-width:92px;height:60px;padding:6px 8px;text-align:center;border:1.5px solid var(--out);border-left:0;border-top:0}
 .brk td:first-child{min-width:56px}
 .brk tr:first-child td{border-top:1.5px solid var(--out)}.brk td:first-child{border-left:1.5px solid var(--out)}
 .brk tr:first-child td:first-child{border-top-left-radius:12px}.brk tr:first-child td:last-child{border-top-right-radius:12px}
 .brk tr:last-child td:first-child{border-bottom-left-radius:12px}.brk tr:last-child td:last-child{border-bottom-right-radius:12px}
 .brk .bc{color:var(--mut);font-size:20px;background:var(--card)}.brk .bt{background:var(--card);color:var(--quo)}.brk .bd{background:var(--card);color:var(--dvs)}.brk .bx{background:var(--bg)}
-.brk .fld{min-width:2.8em;min-height:44px;font-size:22px;padding:0 6px}
+.brk .fld{min-width:2.4em;min-height:50px;font-size:28px;padding:0 6px}
 .brka{justify-content:center}.brka .unit{font-size:22px;font-weight:500;color:var(--ink)}
-@media(max-width:420px){.brk{font-size:20px}.brk td{min-width:72px;padding:4px}.brk td:first-child{min-width:44px}.brk .fld{min-width:2.4em}}
+@media(max-width:420px){.ld{--cw:44px;grid-auto-rows:52px;font-size:30px}.ld .rbox{padding-left:6px}.brk{font-size:24px}.brk td{min-width:72px;padding:4px}.brk td:first-child{min-width:44px}.brk .fld{min-width:2.4em}}
 .hch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .hch span{border:1px solid var(--out);border-radius:8px;padding:6px 12px;font-weight:500;font-variant-numeric:tabular-nums}
 .htip{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:10px 0;line-height:1.55}
@@ -286,7 +286,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 body.padon .wrap{padding-bottom:460px}
 .bar:not(.end):not(.hopen) .in>button,.bar:not(.end):not(.hopen) #saved{display:none}
 .bar:not(.end):not(.hopen) #score{text-align:center}
-@media(max-width:599px){.pad{left:0;bottom:0;width:100%;border:0;border-top:1px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:20px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px))}.pad.on{transform:none}}
+@media(max-width:599px){.pad{left:0;bottom:0;width:100%;border:0;border-top:1px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:20px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px))}.pad.on{transform:none}.pad button{height:64px;font-size:32px}}
 @media(max-width:380px){.ld{--cw:38px;font-size:24px}}
 </style><style>#mode{display:none!important}</style>
 </head><body>
