@@ -237,6 +237,8 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .gch{margin-top:10px;gap:8px}.gch button{min-height:44px;min-width:0;padding:0 14px;font-size:16px;background:var(--bg)}
 .gch button.right{outline:2px solid var(--ok);outline-offset:2px}
 .gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.gr[hidden],.gs[hidden]{display:none!important}
+/* no underline under answer boxes: rounded boxes, active one outlined */
+.fld,.ld .fld.cells i{border-bottom-color:transparent!important;border-radius:8px}.fld.act:not(.cells){outline:2px solid var(--acc);outline-offset:-2px}
 .ld .lh{visibility:hidden;opacity:0}.ld [data-lr]{transition:opacity .25s}
 .gt,.gop{font-size:26px;font-weight:500;color:var(--mut);min-width:14px;text-align:center}
 .gop{color:var(--acc)}
