@@ -115,10 +115,10 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 /* while working a house: the divisor's facts, and a nudge when a guess is too big or too small */
 .lda{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
 .lda:empty{display:none}
-.lfacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;animation:afade .2s}
-.lfacts .lt{font-size:13px;font-weight:500;color:var(--mut);margin-right:4px}
-.lfacts span{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:4px 6px;border-radius:8px;background:var(--card);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15}
-.lfacts small{font-size:11px;font-weight:500;color:var(--mut)}
+.lfacts{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,460px);border:1px solid var(--line);border-radius:12px;overflow:hidden;animation:afade .2s}
+.lfacts .lt{grid-column:1/-1;padding:4px 10px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);background:var(--pc);text-align:center}
+.lfacts span:not(.lt){display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2;background:var(--bg)}.lfacts span:not(.lt)+span{border-left:1px solid var(--line)}
+.lfacts small{font-size:11px;font-weight:500;color:var(--mut);white-space:nowrap}
 .lnudge{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:520px;animation:afade .25s}
 /* thinking monkey: tap to see the words */
 .monk{border:0;background:var(--pc);color:var(--acc);padding:0;cursor:pointer;position:relative;width:48px;height:48px;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -133,7 +133,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .ldhint .mtip{display:flex;flex-direction:column;gap:6px;font-size:14px}.ldhint .mtip[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.monk.alert img{animation:none}}
 .lnudge svg{flex:none;width:20px;height:20px;fill:#a1470f;margin-top:1px}
-@media(max-width:420px){.lfacts{gap:4px}.lfacts span{min-width:36px;font-size:17px;padding:4px}}
+@media(max-width:420px){.lfacts span:not(.lt){font-size:16px}.lfacts small{font-size:10px}}
 @keyframes afade{from{opacity:0;transform:translateY(-4px)}}
 /* borrowing: tap a top digit to take one away and give the next digit ten */
 .ld .bw{position:relative;display:inline-block;line-height:1}
@@ -287,18 +287,18 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .flash{background:var(--pc)!important;border-radius:8px;transition:background .3s}
 .seew{border:0;background:transparent;color:var(--acc);font-size:14px;font-weight:500;cursor:pointer;padding:8px 6px;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.chips button{transition:background .2s}}
-.pad{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;width:min(380px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.12);border-radius:28px;padding:16px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .22s ease,visibility 0s .22s;touch-action:manipulation}
+.pad{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;width:min(300px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.12);border-radius:24px;padding:12px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .22s ease,visibility 0s .22s;touch-action:manipulation}
 .pad.on{transform:translate(-50%,0);visibility:visible;transition:transform .22s ease}
-.pad .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pad button{height:60px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font-size:28px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.pad .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{height:48px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font-size:24px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .pad button:active{background:var(--pc);color:var(--onpc)}
-.pad .k-del svg{width:28px;height:28px;fill:currentColor}
-.pad .k-go{background:var(--acc);color:var(--onacc);font-size:19px}
+.pad .k-del svg{width:24px;height:24px;fill:currentColor}
+.pad .k-go{background:var(--acc);color:var(--onacc);font-size:17px}
 .pad .k-go:active{background:var(--acc);color:var(--onacc);opacity:.85}
-body.padon .wrap{padding-bottom:460px}
+body.padon .wrap{padding-bottom:340px}
 .bar:not(.end):not(.hopen) .in>button,.bar:not(.end):not(.hopen) #saved{display:none}
 .bar:not(.end):not(.hopen) #score{text-align:center}
-@media(max-width:599px){.pad{left:0;bottom:0;width:100%;border:0;border-top:1px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:20px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px))}.pad.on{transform:none}}
+@media(max-width:599px){.pad{left:0;bottom:0;width:100%;border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:10px max(16px,calc((100% - 320px)/2)) calc(12px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px))}.pad button{height:42px;font-size:22px}.pad.on{transform:none}}
 @media(max-width:380px){.ld{--cw:38px;font-size:24px}}
 /* picture hints (tap a picture for a quick hint) */
 .bossbtn{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px auto;border:0;background:transparent;cursor:pointer;color:var(--acc);font-size:15px;font-weight:500;padding:0}
@@ -450,7 +450,7 @@ function ldGrid(i,N,d){
     h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
     const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
     h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
-  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><button type="button" class="monk" aria-expanded="false" aria-label="Tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></button><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
+  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
 }
 
 /* guided word problems: each step he picks the operation, then fills in the numbers */
@@ -574,8 +574,8 @@ function ldNudge(i){const q=S.qs[i],{st}=ldSteps(q.N,q.d),d=q.d,qa=S.ans[i]||'';
   return ''}
 function ldAssist(i){const box=$('lda'+i);if(!box)return;const q=S.qs[i];if(S.checked){box.innerHTML='';return}
   const m=cur&&cur.dataset.k.match(/^(\d+)(p\d+|d\d+)?$/),on=!!m&&+m[1]===i,n=ldNudge(i);
-  const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9].map(x=>`<span><small>${x} ×</small>${x*q.d}</span>`).join('')}</div>`:'';
-  const nh=n?`<div class="lnudge"><button type="button" class="monk alert" aria-expanded="false" aria-label="Something’s not right. Tap for a hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span class="mbadge">!</span></button><div class="mtip" role="status" hidden>${n}</div></div>`:'';
+  const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9].map(x=>`<span><small>${x} × ${q.d}</small>${x*q.d}</span>`).join('')}</div>`:'';
+  const nh=n?`<div class="lnudge"><div class="mtip" role="status">${n}</div></div>`:'';
   const key=(on?'f':'')+n;if(box.dataset.key===key)return;box.dataset.key=key;box.innerHTML=facts+nh}
 const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
 function markTops(){ldAssistAll();document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
