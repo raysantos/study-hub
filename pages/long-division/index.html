@@ -581,7 +581,7 @@ const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
 function markTops(){ldAssistAll();document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
 function render(){
   let i=0;
-  $('test').innerHTML=S.parts.map(p=>`<h2>${p[0]}</h2>${(p[1].match(/<button type="button" class="bossbtn"[\s\S]*?<\/button>/)||[''])[0]}`+[...Array(p[2])].map(()=>{const n=i++,q=S.qs[n],a=S.ans[n]??'';
+  const seenPic=new Set();$('test').innerHTML=S.parts.map(p=>`<h2>${p[0]}</h2>${(p[1].match(/<button type="button" class="bossbtn"[\s\S]*?<\/button>/)||[''])[0]}`+[...Array(p[2])].map(()=>{const n=i++,q=S.qs[n],a=S.ans[n]??'';
     let body='';
     if(q.kind==='num')body=`<div class="ansrow"><span class="fld" data-k="${n}" data-max="4" role="textbox" tabindex="0" aria-label="Answer to question ${n+1}"></span>${q.unit?`<span class="unit">${q.unit}</span>`:''}</div>`;
     else if(q.kind==='qr')body=`<div class="ansrow"><span class="fld sm" data-k="${n}" data-max="3" role="textbox" tabindex="0" aria-label="Quotient"></span><span class="unit">R</span><span class="fld sm" data-k="${n}r" data-max="1" role="textbox" tabindex="0" aria-label="Remainder"></span></div>`;
@@ -590,7 +590,8 @@ function render(){
       body=`<div class="brkw"><table class="brk"><tr><td class="bc">×</td>${q.parts.map((x,j)=>`<td class="bt">${bl('t',j)?F('t',j):f(x)}</td>`).join('')}</tr><tr><td class="bd">${q.d}</td>${q.parts.map((x,j)=>`<td class="bx">${bl('x',j)?F('x',j):f(q.d*x)}</td>`).join('')}</tr></table></div><div class="ansrow brka"><span class="unit">${f(q.N)} ÷ ${q.d} =</span><span class="fld sm" data-k="${n}" data-max="4" role="textbox" tabindex="0" aria-label="Quotient"></span></div>`}
     else if(q.kind==='ld')body=`<div class="big">${f(q.N)} ÷ ${q.d}</div>`+ldGrid(n,q.N,q.d);
     else body=`<div class="chips">${q.choices.map(c=>`<button type="button" data-i="${n}" data-v="${c}" class="${a===c?'on':''}">${c}</button>`).join('')}</div>`;
-    return `<div class="q" id="q${n}">${HPIC.has(HK(q))?`<div class="qpic"><button type="button" data-help="h:${HK(q)}" aria-label="How to do this"><img src="${HIMG(HK(q))}" alt="" loading="lazy"></button></div>`:''}<div class="qt"><span class="n">${n+1}.</span>${q.kind==='ld'&&S.qs[n-1]&&S.qs[n-1].kind==='ld'?'':q.q}</div>${q.vis||''}${body}${HK(q)&&HK(q)!=='ld'&&!HPIC.has(HK(q))?`<button type="button" class="qhelp" data-help="h:${HK(q)}">${QI}How to do this</button>`:''}<div class="fb"></div></div>`}).join('')).join('');
+    const pic=HPIC.has(HK(q))&&!seenPic.has(HIMG(HK(q)));if(pic)seenPic.add(HIMG(HK(q)));
+    return `<div class="q" id="q${n}">${pic?`<div class="qpic"><button type="button" data-help="h:${HK(q)}" aria-label="How to do this"><img src="${HIMG(HK(q))}" alt="" loading="lazy"></button></div>`:''}<div class="qt"><span class="n">${n+1}.</span>${q.kind==='ld'&&S.qs[n-1]&&S.qs[n-1].kind==='ld'?'':q.q}</div>${q.vis||''}${body}${HK(q)&&HK(q)!=='ld'&&!HPIC.has(HK(q))?`<button type="button" class="qhelp" data-help="h:${HK(q)}">${QI}How to do this</button>`:''}<div class="fb"></div></div>`}).join('')).join('');
   document.querySelectorAll('#test .fld').forEach(paint);
   document.querySelectorAll('#test .dd[data-p="0"]').forEach(x=>paintDD(+x.dataset.q));
   setTimeout(ldAssistAll);
