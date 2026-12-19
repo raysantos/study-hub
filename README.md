@@ -56,6 +56,7 @@ No build step. The files are:
 | `url` | yes | `pages/<id>/`, or an outside link. |
 | `thumb` | no | Image path, if not `thumbs/<id>.svg`. 1200×630 fits the card exactly. |
 | `scoreKey` | no | The localStorage key the page saves tries under (an array of `{score, total, at}`). The hub reads it live on the same device. |
+| `hidden` | no | `true` keeps the item and its page but leaves its card off the hub. Delete the flag to show it again. |
 | `score` | no | Earlier tries from before the move (`{best, total, tries}`), added to the live ones. `{"tries": 0}` shows "Not tried yet" for a test with no `scoreKey` tries yet. |
 
 ## Scores
