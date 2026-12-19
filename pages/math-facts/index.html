@@ -60,6 +60,28 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
 .empty{color:var(--mut);font-size:15px;margin:8px 0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.prog u{transition:none}}
+/* flash cards */
+.deck{position:relative;margin:22px auto 0;max-width:420px}
+.deck+.msg{margin-top:30px}
+.deck::before,.deck::after{content:"";position:absolute;left:14px;right:14px;top:10px;bottom:-10px;border-radius:24px;background:var(--card);border:1px solid var(--line);z-index:0}
+.deck::after{left:28px;right:28px;top:20px;bottom:-20px;z-index:-1;opacity:.6}
+.fc{position:relative;z-index:1;perspective:1200px}
+.fci{position:relative;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);min-height:250px}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;color:#1f1f1f;border:1px solid var(--line);border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.fcs::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:24px 24px 0 0;background:var(--acc)}
+.fcb{transform:rotateY(180deg)}
+.fcb::before{background:var(--bad)}
+.fc .fact{margin:0 0 14px}
+.fc .ans{border:0;border-radius:12px;background:var(--card);border-bottom:0}
+.fc.ok .fcf{background:var(--okc)}.fc.ok .ans{background:#fff;color:var(--ok)}
+.fcb .big{font-size:clamp(40px,12vw,60px);font-weight:500;color:var(--bad);font-variant-numeric:tabular-nums}
+.fcb .lab{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.fcb .you{margin-top:8px;color:var(--mut);font-size:15px}
+.fc.out{animation:fcout .35s ease-in forwards}.fc.in{animation:fcin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes fcout{to{transform:translateX(-120%) rotate(-8deg);opacity:0}}
+@keyframes fcin{from{transform:translateY(14px) scale(.96);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.fci{transition:none}.fc.out,.fc.in{animation:none}}
 </style>
 </head><body>
 <main class="wrap">
@@ -80,8 +102,7 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
   <section id="play" hidden>
     <div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><u id="pf"></u></div>
     <div class="cnt" id="cnt"></div>
-    <div class="fact" id="fact" aria-live="polite"></div>
-    <div class="ans" id="ans" aria-label="Your answer"></div>
+    <div class="deck"><div class="fc" id="fc"><div class="fci"><div class="fcs fcf"><div class="fact" id="fact" aria-live="polite"></div><div class="ans" id="ans" aria-label="Your answer"></div></div><div class="fcs fcb" id="fcb"></div></div></div></div>
     <div class="msg" id="msg" aria-live="polite"></div>
     <div class="pad" id="pad"></div>
   </section>
@@ -99,11 +120,11 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
 {
 const $=id=>document.getElementById(id);
 const KEY='mf-tries',SET='mf-set';
-let set={op:'m',t:[2,3,4,5,6,7,8,9],n:20};
-try{Object.assign(set,JSON.parse(localStorage.getItem(SET)||'{}'))}catch(e){}
+let set={op:'m',t:[2,3,4,5,6,7,8,9,10,11,12],n:20};
+try{const s=JSON.parse(localStorage.getItem(SET)||'{}');if(s.v===2)Object.assign(set,s)}catch(e){}set.v=2;
 let Q=[],i=0,typed='',res=[],locked=false;
 
-$('tbl').innerHTML=[2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
+$('tbl').innerHTML=[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
 function paint(){
   document.querySelectorAll('#op button').forEach(b=>b.classList.toggle('on',b.dataset.v===set.op));
   document.querySelectorAll('#len button').forEach(b=>b.classList.toggle('on',+b.dataset.v===set.n));
@@ -119,10 +140,10 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function make(){
   const out=[];let last='';
   while(out.length<set.n){
-    const t=rnd(set.t),o=1+Math.floor(Math.random()*10),op=set.op==='m'?rnd(['x','d']):set.op;
+    const t=rnd(set.t),o=1+Math.floor(Math.random()*12),op=set.op==='m'?rnd(['x','d']):set.op;
     const q=op==='x'?(Math.random()<.5?{a:t,b:o}:{a:o,b:t}):{a:t*o,b:t};
     q.op=op;q.ans=op==='x'?q.a*q.b:o;q.fam=t;q.txt=`${q.a} ${op==='x'?'×':'÷'} ${q.b}`;
-    if(q.txt===last)continue;last=q.txt;out.push(q)}
+    if(out.some(x=>x.txt===q.txt)&&out.length<set.t.length*12)continue;if(q.txt===last)continue;last=q.txt;out.push(q)}
   return out}
 
 const keys=['1','2','3','4','5','6','7','8','9','del','0','go'];
@@ -130,7 +151,7 @@ $('pad').innerHTML=keys.map(k=>k==='del'?`<button type="button" data-k="del" ari
 
 function show(){
   const q=Q[i];typed='';locked=false;
-  $('fact').textContent=q.txt+' =';$('ans').textContent='';$('ans').className='ans';$('msg').textContent='';$('msg').className='msg';
+  const fc=$('fc');fc.className='fc in';$('fact').textContent=q.txt+' =';$('ans').textContent='';$('ans').className='ans';$('msg').textContent='';$('msg').className='msg';
   $('cnt').textContent=`${i+1} of ${Q.length}`;
   const pc=Math.round(100*i/Q.length);$('pf').style.width=pc+'%';$('pf').parentNode.setAttribute('aria-valuenow',pc)}
 function key(k){
@@ -141,10 +162,9 @@ function key(k){
   $('ans').textContent=typed}
 function submit(){
   locked=true;const q=Q[i],ok=+typed===q.ans;res.push({q,ok,given:+typed});
-  $('ans').classList.add(ok?'ok':'bad');
-  $('msg').className='msg '+(ok?'ok':'bad');
-  $('msg').textContent=ok?'Correct!':`${q.txt} = ${q.ans}`;
-  setTimeout(()=>{i++;i<Q.length?show():finish()},ok?600:1600)}
+  const fc=$('fc');$('msg').className='msg '+(ok?'ok':'bad');$('msg').textContent=ok?'Correct!':'Not quite. Remember this one:';
+  if(ok)fc.classList.add('ok');else{$('fcb').innerHTML=`<div class="lab">The answer</div><div class="big">${q.txt} = ${q.ans}</div><div class="you">You wrote ${typed}</div>`;fc.classList.add('flip')}
+  setTimeout(()=>{fc.classList.add('out');setTimeout(()=>{i++;i<Q.length?show():finish()},330)},ok?550:1900)}
 $('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
 document.addEventListener('keydown',e=>{if($('play').hidden)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('go')});
 
