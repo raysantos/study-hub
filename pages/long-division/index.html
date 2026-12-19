@@ -391,6 +391,14 @@ body.padon .wrap{padding-bottom:340px}
 .ld .rbox{padding-left:14px;gap:8px}
 .ld .rbox .fld{min-height:48px}
 @media(max-width:420px){.ld{--rh:64px}.ld .fld.cells{height:calc(100% - 10px);gap:4px;padding:0 2px}.ld .fld.prod::after{bottom:-6px}.ld .rbox{padding-left:8px;gap:5px}}
+
+/* tablet: drag the number pad by its handle; position is remembered */
+.pgrip{display:flex;align-items:center;justify-content:center;height:22px;margin:-6px 0 6px;cursor:grab;touch-action:none}
+.pgrip i{width:40px;height:5px;border-radius:3px;background:var(--out);opacity:.7}
+.pad.drag .pgrip{cursor:grabbing}.pad.drag{transition:none!important}
+.pad.moved{left:var(--px);top:var(--py);bottom:auto!important;transform:translateY(12px);opacity:0;transition:transform .18s ease,opacity .18s ease,visibility 0s .18s}
+.pad.moved.on{transform:none;opacity:1;transition:transform .18s ease,opacity .18s ease}
+@media(max-width:599px){.pgrip{display:none}.pad.moved{left:0;top:auto;bottom:0!important}}
 </style>
 </head><body>
 <div class="wrap">
@@ -466,7 +474,7 @@ body.padon .wrap{padding-bottom:340px}
 </div>
 </aside>
 <div class="dlg" id="dlg" hidden><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p id="dm"></p><div class="dl" id="dl"></div><div class="dact"><button class="btn alt" id="dno" type="button"></button><button class="btn" id="dok" type="button"></button></div></div></div>
-<div class="pad" id="pad" aria-hidden="true"><div class="g"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="k-del" data-k="del" aria-label="Delete"><svg viewBox="0 0 24 24"><path d="M22 3H7c-.7 0-1.2.3-1.6.9L0 12l5.4 8.1c.4.5.9.9 1.6.9h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.6L17.6 17 14 13.4 10.4 17 9 15.6 12.6 12 9 8.4 10.4 7 14 10.6 17.6 7 19 8.4 15.4 12 19 15.6z"/></svg></button><button type="button" data-k="0">0</button><button type="button" class="k-go" data-k="go">Next</button></div></div>
+<div class="pad" id="pad" aria-hidden="true"><div class="pgrip" id="pgrip" title="Drag to move" aria-hidden="true"><i></i></div><div class="g"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="k-del" data-k="del" aria-label="Delete"><svg viewBox="0 0 24 24"><path d="M22 3H7c-.7 0-1.2.3-1.6.9L0 12l5.4 8.1c.4.5.9.9 1.6.9h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.6L17.6 17 14 13.4 10.4 17 9 15.6 12.6 12 9 8.4 10.4 7 14 10.6 17.6 7 19 8.4 15.4 12 19 15.6z"/></svg></button><button type="button" data-k="0">0</button><button type="button" class="k-go" data-k="go">Next</button></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -716,6 +724,18 @@ $('test').addEventListener('click',e=>{const c=e.target.closest('.lfacts [data-x
   else if(cur.classList.contains('prod')){const n=+cur.dataset.n,v=c.dataset.pr;if(v.length>n)return;S.ans[k]=v.padStart(n)}else return;
   paint(cur);save();count();ldAssistAll();pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done'});
 pad.addEventListener('pointerdown',e=>e.preventDefault());
+/* draggable pad (tablet/desktop only) */
+(()=>{const g=$('pgrip'),K='pad-pos',big=()=>innerWidth>=600;
+  const place=(x,y)=>{const w=pad.offsetWidth,h=pad.offsetHeight;x=Math.max(8,Math.min(innerWidth-w-8,x));y=Math.max(8,Math.min(innerHeight-h-8,y));pad.style.setProperty('--px',x+'px');pad.style.setProperty('--py',y+'px');pad.classList.add('moved');return [x,y]};
+  const load=()=>{if(!big()){pad.classList.remove('moved');return}try{const p=JSON.parse(localStorage.getItem(K));if(p)place(p[0],p[1])}catch(e){}};
+  let d=null;
+  g.addEventListener('pointerdown',e=>{if(!big())return;e.preventDefault();e.stopPropagation();const r=pad.getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top};g.setPointerCapture(e.pointerId);pad.classList.add('drag');place(r.left,r.top)});
+  g.addEventListener('pointermove',e=>{if(d)place(e.clientX-d.dx,e.clientY-d.dy)});
+  const end=()=>{if(!d)return;d=null;pad.classList.remove('drag');const r=pad.getBoundingClientRect();try{localStorage.setItem(K,JSON.stringify([Math.round(r.left),Math.round(r.top)]))}catch(e){}};
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('dblclick',()=>{pad.classList.remove('moved');try{localStorage.removeItem(K)}catch(e){}});
+  addEventListener('resize',load);load()})();
+
 pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
   if(k==='go'){const nx=nextOf(cur);if(nx)padOpen(nx);else padClose();return}
   if(cur.classList.contains('cells')){const c=cellsOf(cur),n=c.length;
