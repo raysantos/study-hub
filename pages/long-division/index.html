@@ -380,6 +380,7 @@ body.padon .wrap{padding-bottom:340px}
 .tsum{font-size:13px;padding:2px 0}.tsum.tw,.tsum.ts{text-transform:none;letter-spacing:0;font-weight:400;margin:0}
 .ovr{display:block!important;padding:8px 0 14px}
 .ovh{font-size:14px;font-weight:500;margin:0 0 8px}
+.tmv{white-space:nowrap;color:var(--mut)}
 </style><style>#mode{display:none!important}
 /* tidy number boxes: spacing lives inside each row so nothing touches */
 .ld{--rh:72px;row-gap:0}
@@ -598,10 +599,15 @@ function makeTest(n){
 /* state */
 const PK='t5-prog';
 let SIZE=7;
-const fresh_=n=>({...makeTest(n),ans:{},checked:false});
+let tStart=Date.now();
+const fresh_=n=>{tStart=Date.now();return {...makeTest(n),ans:{},checked:false,el:0}};
+const elapsed=()=>(S.el||0)+(document.hidden||S.checked?0:Date.now()-tStart);
+const tick=()=>{S.el=elapsed();tStart=Date.now()};
+const dur=ms=>{const t=Math.max(1,Math.round(ms/1000)),m=Math.floor(t/60),x=t%60;return m?`${m} min ${x} sec`:`${x} sec`};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){S.el=(S.el||0)+(S.checked?0:Date.now()-tStart);try{localStorage.setItem(PK,JSON.stringify(S))}catch(e){}}else tStart=Date.now()});
 let S=fresh_(SIZE);
 const total=()=>S.qs.length;
-const save=()=>{try{localStorage.setItem(PK,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(!document.hidden&&!S.checked)tick();try{localStorage.setItem(PK,JSON.stringify(S))}catch(e){}};
 const restore=()=>{try{if(sessionStorage.getItem('hub-refresh')){sessionStorage.removeItem('hub-refresh');return false}const d=JSON.parse(localStorage.getItem(PK));if(d&&Array.isArray(d.qs)&&Array.isArray(d.parts)&&d.parts.reduce((a,p)=>a+p[2],0)===d.qs.length&&d.qs.length===7&&!d.checked&&Object.values(d.ans).some(v=>T(v)!=='')){S=d;return true}}catch(e){}return false};
 
 function paint(el){const v=S.ans[el.dataset.k]||'';
@@ -732,7 +738,7 @@ function stepMsg(i,q){const {st}=ldSteps(q.N,q.d),qv=S.ans[i]||'';
       return `Look at step ${k+1}, subtract: ${s.cur} − ${s.prod} = ${s.rem}.${need?' You need to borrow here: tap a number on top to take 1 away.':''}${s.last?'':` Then bring down the ${s.bd} to make ${s.next}.`}`}}
   return ''}
 function doCheck(){
-  S.checked=true;let right=0;const wrong=[];
+  tick();S.ms=S.el;S.checked=true;let right=0;const wrong=[];
   S.qs.forEach((q,i)=>{const el=$('q'+i),a=S.ans[i]||'';let ok;
     if(q.kind==='qr'||q.kind==='ld')ok=same(a,q.ans)&&Number(S.ans[i+'r']||0)===Number(q.rans);
     else if(q.kind==='num')ok=same(a,q.ans);
@@ -751,10 +757,10 @@ function doCheck(){
     const sm=!ok&&q.kind==='ld'?stepMsg(i,q):'';
     fb.innerHTML=ok?`✓ Correct!${q.kind==='ld'?`<span class="why">${why}</span>`:''}`:`✗ The answer is ${ansTxt}${q.unit&&/^(num|gw)$/.test(q.kind)?' '+q.unit:''}.${sm?`<span class="stepmsg">${sm}</span>`:''}<span class="why">${why}</span>`});
   showScore(right,wrong);const TS=typeStats();showTypes(TS);lock(true);check.hidden=true;reset.hidden=false;fresh.hidden=false;save();
-  window.__saveAttempt&&window.__saveAttempt({score:right,total:total(),at:Date.now(),missed:wrong.join(', '),types:TS});window.scrollTo({top:0,behavior:'smooth'});
+  window.__saveAttempt&&window.__saveAttempt({score:right,total:total(),at:Date.now(),ms:S.ms||0,missed:wrong.join(', '),types:TS});window.scrollTo({top:0,behavior:'smooth'});
 }
 function showScore(right,wrong){const pct=right/total(),pp=Math.round(pct*100);lastWrong=wrong.slice();
-  score.innerHTML=`<span class="pct">${pp}%</span> ${right} of ${total()} · ${pct===1?'Perfect! \u{1F389}':pct>=.8?'Great job!':pct>=.6?'Good try!':'Keep practicing!'}${wrong.length?' <button class="seew" id="seew">See what’s wrong</button>':''}`}
+  score.innerHTML=`<span class="pct">${pp}%</span> ${right} of ${total()} · ${pct===1?'Perfect! \u{1F389}':pct>=.8?'Great job!':pct>=.6?'Good try!':'Keep practicing!'}${S.ms?` <span class="tmv">· ⏱ ${dur(S.ms)}</span>`:''}${wrong.length?' <button class="seew" id="seew">See what’s wrong</button>':''}`}
 
 const dlg=$('dlg');
 function openDlg(t,msg,nums,ok,no){$('dt').textContent=t;$('dm').textContent=msg;$('dl').innerHTML=nums.map(n=>`<button data-go="q${n-1}">#${n}</button>`).join('');
@@ -772,7 +778,7 @@ $('dno').addEventListener('click',()=>{dlgAct=null});
 $('dl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;closeD();const el=$(b.dataset.go);
   el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
   const fl=el.querySelector('.fld:not(.off)');if(fl)setTimeout(()=>padOpen(fl),500)});
-function restart(newQs){padClose();S=newQs?fresh_(SIZE):{...S,ans:{},checked:false};sizeShow();save();render();count();check.hidden=false;reset.hidden=true;fresh.hidden=true;saved.textContent='';window.scrollTo({top:0})}
+function restart(newQs){padClose();S=newQs?fresh_(SIZE):{...S,ans:{},checked:false,el:0,ms:0};tStart=Date.now();sizeShow();save();render();count();check.hidden=false;reset.hidden=true;fresh.hidden=true;saved.textContent='';window.scrollTo({top:0})}
 reset.addEventListener('click',()=>restart(false));
 /* 20 or quick 5 */
 function sizeShow(){document.querySelectorAll('#size button').forEach(b=>b.classList.toggle('on',+b.dataset.n===(S.n||S.qs.length)))}
@@ -1003,7 +1009,7 @@ function overall(rows){const A={};rows.forEach(r=>{const T=r.types;if(T&&typeof 
  return `<li class="ovr"><div class="ovh">All tries by question type</div><ul class="tl">${ks.map(k=>{const p=Math.round(100*A[k][0]/A[k][1]);return `<li>${HPIC.has(k)||k==='ld'?`<img src="${TIMG(k)}" alt="">`:'<span class="tl-i"></span>'}<span class="tn">${esc(TNAME[k])}</span><span class="tc ${p>=80?'g':p>=60?'m':'b'}">${p}%</span></li>`}).join('')}</ul></li>`}
 function showHist(rows){$('htab').textContent=rows.length?`Past tries (${Math.min(rows.length,15)})`:'Past tries';$('hnone').hidden=!!rows.length;
   hlist.innerHTML=overall(rows)+rows.slice(0,15).map(r=>{const d=new Date(r.at),pp=Math.round((+r.score||0)/(+r.total||1)*100),when=`${+r.total===5?'Quick 5 · ':''}${esc(d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} ${esc(d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}`,rm=uid&&r._id===uid?`<button class="rm" data-at="${esc(r.at)}" aria-label="Remove this score" title="Remove this score">✕</button>`:'';
-    return `<li>${r.missed?`<details><summary><span class="s">${pp}%</span><span class="t">${when}</span></summary><div class="miss">Missed #${esc(r.missed)}</div>${tsum(r.types)}</details>`:`<div class="row1"><span class="s">${pp}%</span><span class="t">All right! · ${when}</span></div>`}${rm}</li>`}).join('')}
+    return `<li>${r.missed?`<details><summary><span class="s">${pp}%</span><span class="t">${when}${r.ms?' · ⏱ '+dur(+r.ms):''}</span></summary><div class="miss">Missed #${esc(r.missed)}</div>${tsum(r.types)}</details>`:`<div class="row1"><span class="s">${pp}%</span><span class="t">All right! · ${when}${r.ms?' · ⏱ '+dur(+r.ms):''}</span></div>`}${rm}</li>`}).join('')}
 try{local=JSON.parse(localStorage.getItem('t5-attempts')||'[]')}catch(e){}
 showHist(local);
 const flat=q=>{const rows=[];q.docs.forEach(d=>{const t=d.data().tries;if(Array.isArray(t))t.forEach(r=>rows.push({...r,_id:d.id}))});return rows.sort((a,b)=>(b.at||0)-(a.at||0))};
