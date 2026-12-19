@@ -120,6 +120,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .lfacts .lt{grid-column:1/-1;padding:4px 10px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);background:var(--pc);text-align:center}
 .lfacts span:not(.lt){display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2;background:var(--bg)}.lfacts span:not(.lt)+span{border-left:1px solid var(--line)}
 @media(max-width:599px){.lfacts{grid-template-columns:repeat(6,minmax(0,1fr))}.lfacts span:nth-child(n+8){border-top:1px solid var(--line)}.lfacts span:nth-child(8){border-left:0!important}}
+.lfacts [data-x]{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.lfacts [data-x]:active{background:var(--pc)!important}
 .lfacts small{font-size:11px;font-weight:500;color:var(--mut);white-space:nowrap}
 .lnudge{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:520px;animation:afade .25s}
 /* thinking monkey: tap to see the words */
@@ -584,7 +585,7 @@ function ldNudge(i){const q=S.qs[i],{st}=ldSteps(q.N,q.d),d=q.d,qa=S.ans[i]||'';
   return ''}
 function ldAssist(i){const box=$('lda'+i);if(!box)return;const q=S.qs[i];if(S.checked){box.innerHTML='';return}
   const m=cur&&cur.dataset.k.match(/^(\d+)(p\d+|d\d+)?$/),on=!!m&&+m[1]===i,n=ldNudge(i);
-  const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<span><small>${x} × ${q.d}</small>${x*q.d}</span>`).join('')}</div>`:'';
+  const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<span role="button" tabindex="-1" data-x="${x}" data-pr="${x*q.d}"><small>${x} × ${q.d}</small>${x*q.d}</span>`).join('')}</div>`:'';
   const nh=n?`<div class="lnudge"><div class="mtip" role="status">${n}</div></div>`:'';
   const key=(on?'f':'')+n;if(box.dataset.key===key)return;box.dataset.key=key;box.innerHTML=facts+nh}
 const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
@@ -653,7 +654,12 @@ $('test').addEventListener('click',e=>{const dd=e.target.closest('.dd[data-q]');
     if(t.classList.contains('cells')&&pos>=0){const c=cellsOf(t);c[pos]=' ';S.ans[k]=c.join('').trim()?c.join(''):''}else S.ans[k]='';
     if(!S.ans[k])delete S.ans[k];padOpen(t,pos>=0?pos:null);paint(t);save();count();ldAssistAll();return}padOpen(t,d&&t.classList.contains('cells')?+d.dataset.pos:null)});
 $('test').addEventListener('keydown',e=>{const t=e.target.closest('.fld');if(t&&!cur&&(e.key==='Enter'||e.key===' ')){e.preventDefault();padOpen(t)}});
-document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld')&&!e.target.closest('.dd[data-q]')&&!e.target.closest('.monk'))padClose()});
+document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld')&&!e.target.closest('.dd[data-q]')&&!e.target.closest('.monk')&&!e.target.closest('.lfacts'))padClose()});
+/* tap a fact in the chart: the times number goes in a top box, the product goes in a multiply box */
+$('test').addEventListener('click',e=>{const c=e.target.closest('.lfacts [data-x]');if(!c||!cur||S.checked)return;const k=cur.dataset.k;
+  if(cur.classList.contains('quo')){const a=cellsOf(cur);if(c.dataset.x.length>1)return;a[curPos]=c.dataset.x;S.ans[k]=a.join('');if(curPos<a.length-1)curPos++}
+  else if(cur.classList.contains('prod')){const n=+cur.dataset.n,v=c.dataset.pr;if(v.length>n)return;S.ans[k]=v.padStart(n)}else return;
+  paint(cur);save();count();ldAssistAll();pad.querySelector('.k-go').textContent=nextOf(cur)?'Next':'Done'});
 pad.addEventListener('pointerdown',e=>e.preventDefault());
 pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
   if(k==='go'){const nx=nextOf(cur);if(nx)padOpen(nx);else padClose();return}
