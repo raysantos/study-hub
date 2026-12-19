@@ -253,6 +253,27 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .wkb button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--out);background:transparent;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
 .wkb button.on{background:var(--pc);border-color:var(--pc);color:var(--onpc)}
 .wkdone{min-height:40px;padding:0 20px;border-radius:20px;border:0;background:var(--acc);color:var(--onacc);font-size:15px;font-weight:500;cursor:pointer}
+.wkm{display:flex;margin:8px 12px 0;border:1px solid var(--out);border-radius:20px;overflow:hidden;align-self:flex-start}
+.wkm button{min-height:40px;padding:0 18px;border:0;background:transparent;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.wkm button+button{border-left:1px solid var(--out)}.wkm button.on{background:var(--pc);color:var(--onpc)}
+.wk.ldm .wkb,.wk.ldm .wkc{display:none}
+.wkl{flex:1;overflow:auto;padding:16px 12px calc(24px + env(safe-area-inset-bottom))}
+.wkin{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.wkin label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--mut)}
+.wkin input{width:7.5em;height:52px;border:0;border-radius:8px;background:var(--card);font-family:inherit;font-size:26px;font-weight:500;text-align:center;color:var(--ink)}
+.wkin #wkD{width:3em}.wkdiv{font-size:26px;color:var(--mut);padding-bottom:10px}
+.wkin input:focus,.wkh input:focus{outline:2px solid var(--acc);outline-offset:-2px}
+.wkmsg{font-size:14px;color:var(--mut);margin:10px 0 0;min-height:1.2em}
+.wkhw{display:flex;justify-content:center;margin-top:12px;overflow-x:auto}
+.wkh{display:grid;grid-auto-rows:54px;row-gap:4px;align-items:center;font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}
+.wkh>*{display:flex;align-items:center;justify-content:center}
+.wkh input{width:44px;height:50px;border:0;border-radius:8px;background:var(--card);font-family:inherit;font-size:28px;font-weight:500;text-align:center;color:var(--ink);padding:0}
+.wkh .wq input{background:var(--pc)}
+.wkh input.ok{background:var(--okc);color:var(--ok)}.wkh input.no{background:var(--badc);color:var(--bad)}
+.wkh .wl{box-shadow:0 3px 0 var(--ink)}
+.wkh .wdv{color:var(--dvs)}.wkh .wdd{color:var(--dvd);border-top:3px solid var(--ink)}.wkh .wdd.f{border-left:3px solid var(--ink);border-top-left-radius:14px}
+.wkh .wr{font-size:16px;color:var(--rem);gap:4px}.wkh .wr input{width:52px}
+.wkh .wm{color:var(--mut);font-size:24px}
 .wkc{flex:1;position:relative;touch-action:none;background-color:#fff;background-image:linear-gradient(#e8eef8 1px,transparent 1px),linear-gradient(90deg,#e8eef8 1px,transparent 1px);background-size:32px 32px}
 .wkc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .ld .lh{visibility:hidden;opacity:0}.ld [data-lr]{transition:opacity .25s}
@@ -995,7 +1016,7 @@ function atEnd(){const d=document.documentElement;barEl.classList.toggle('end',s
 addEventListener('scroll',atEnd,{passive:true});addEventListener('resize',atEnd);setTimeout(atEnd,0);
 </script>
 <div id="pop" class="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="popcard"><button type="button" class="popx" data-popx aria-label="Close">✕</button><img id="popimg" alt=""><div class="pophint">💡 Hint</div><h3 id="popt"></h3><p id="poptxt"></p><div id="popex" class="popex"></div><button type="button" class="popok" data-popx>Got it</button></div></div><script>(function(){var P={"zeros": ["Divide with zeros", "Hide the zeros. Do the easy fact. Put the zeros back.", "2,400 ÷ 6 → 24 ÷ 6 = 4 → <b>400</b>"], "missDiv": ["Find the missing number", "Think: what times the answer makes the big number?", "2,800 ÷ ___ = 400 → 400 × 7 = 2,800 → <b>7</b>"], "est": ["Best estimate", "Change the big number to one that’s easy to divide. Then divide.", "283 ÷ 7 → 280 ÷ 7 = <b>40</b>"], "between": ["Between which two numbers?", "Multiply the divisor by the hundreds. See where the big number fits.", "2,350 ÷ 6 → 6 × 300 = 1,800 and 6 × 400 = 2,400 → between <b>300 and 400</b>"], "qr": ["Quotient and remainder", "Make as many equal groups as you can. What’s left is the remainder. It must be smaller than the divisor.", "47 ÷ 6 → 6 × 7 = 42, 47 − 42 = 5 → <b>7 R 5</b>"], "up": ["How many are needed?", "Nobody gets left behind! If there’s a remainder, add one more.", "26 kids, 6 in each van → 4 R 2 → <b>5 vans</b>"], "left": ["Fill or left over?", "Only full groups count. The extras are left over.", "26 marbles, 6 in each bag → <b>4 full bags</b>, 2 left over"], "pq": ["Partial quotients", "Take away easy chunks like 10s. Then add up the chunks.", "156 ÷ 4 → 4 × 30 = 120, 4 × 9 = 36 → 30 + 9 = <b>39</b>"], "ld": ["The divisor is the boss!", "Divide, Multiply, Subtract, Bring down. What’s left after you subtract has to be <b>smaller than the boss</b>. If it isn’t, bump your top number up one.", "92 ÷ 4: try 1 → 9 − 4 = <span class=\"no\">5 ✗ too big</span>. Try 2 → 9 − 8 = <span class=\"ok\">1 ✓</span>"], "eggs": ["Packing into groups", "Total ÷ how many go in each group = how many groups.", "1,248 eggs, 6 in each carton → 1,248 ÷ 6 = <b>208 cartons</b>"], "multi": ["Two-step problems", "Step 1: find the total. Step 2: divide it up.", "3 boxes of 48 crayons for 4 kids → 3 × 48 = 144 → 144 ÷ 4 = <b>36 each</b>"], "pages": ["Same amount each time", "Total ÷ number of days = how much each day.", "168 pages in 7 days → 168 ÷ 7 = <b>24 a day</b>"], "brk": ["Break-apart table", "Break the big number into easy parts. Multiply the divisor by each top number, then add up the top numbers.", "936 ÷ 4 → 4 × 200 = 800, 4 × 30 = 120, 4 × 4 = 16 → 200 + 30 + 4 = <b>234</b>"], "addDiv": ["Add, then divide", "Step 1: add the amounts to find the total. Step 2: divide the total into equal parts.", "26 + 38 = 64 inches, 9 inches each → 64 ÷ 9 = 7 R 1 → <b>7 bracelets</b>"], "pqLeft": ["Partial quotients", "Subtract the chunk you already used. Then find how many more fit.", "156 ÷ 4 → 4 × 30 = 120, 156 − 120 = 36 left → 4 × 9 = 36 → <b>9 more</b>"], "checkIt": ["Check your answer", "Multiply the answer by the divisor, then add the remainder. You should get the big number back.", "302 ÷ 7 = 43 R 1 → 43 × 7 + 1 = <b>302 ✓</b>"], "p": ["Stuck on the words? Use CUBES", "<b>C</b>ircle the numbers. <b>U</b>nderline the question. <b>B</b>ox the key words. <b>E</b>liminate extra info. <b>S</b>olve and check.", ""]};var V="1797646688";function img(k){return k==='ld'?'img/boss.webp?v='+V:k==='p'?'':k==='pqLeft'||k==='brk'?'img/h-pq.webp?v='+V:k==='addDiv'?'img/h-multi.webp?v='+V:'img/h-'+k+'.webp?v='+V}var pop=document.getElementById('pop');function show(k){var d=P[k];if(!d)return false;var i=document.getElementById('popimg'),u=img(k);i.style.display=u?'':'none';if(u)i.src=u;document.getElementById('popt').innerHTML=d[0];document.getElementById('poptxt').innerHTML=d[1];var ex=document.getElementById('popex');ex.innerHTML=d[2]?'<span class="lab">Example</span>'+d[2]:'';ex.style.display=d[2]?'':'none';pop.classList.add('on');return true}document.addEventListener('click',function(e){var b=e.target.closest('[data-help]');if(b){var h=b.dataset.help,k=h.indexOf('h:')===0?h.slice(2):h;if(show(k)||h==='w'){e.preventDefault();e.stopImmediatePropagation()}return}if(e.target.closest('[data-popx]')||e.target===pop)pop.classList.remove('on')},true);document.addEventListener('keydown',function(e){if(e.key==='Escape')pop.classList.remove('on')})})();</script>
-<div class="wk" id="wk" role="dialog" aria-modal="true" aria-label="Work it out"><div class="wkt"><div class="wkq" id="wkq"></div><button type="button" class="wkdone" id="wkdone">Done</button></div><div class="wkb"><button type="button" class="on" data-tool="pen">Pencil</button><button type="button" data-tool="erase">Eraser</button><button type="button" data-tool="undo">Undo</button><button type="button" data-tool="clear">Clear</button></div><div class="wkc" id="wkc"><canvas id="wkcv"></canvas></div></div>
+<div class="wk" id="wk" role="dialog" aria-modal="true" aria-label="Work it out"><div class="wkt"><div class="wkq" id="wkq"></div><button type="button" class="wkdone" id="wkdone">Done</button></div><div class="wkm" role="tablist"><button type="button" class="on" data-mode="pad">Scratch pad</button><button type="button" data-mode="ld">Long division</button></div><div class="wkb"><button type="button" class="on" data-tool="pen">Pencil</button><button type="button" data-tool="erase">Eraser</button><button type="button" data-tool="undo">Undo</button><button type="button" data-tool="clear">Clear</button></div><div class="wkc" id="wkc"><canvas id="wkcv"></canvas></div><div class="wkl" id="wkl" hidden><div class="wkin"><label>Number <input id="wkN" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off"></label><span class="wkdiv">÷</span><label>Divide by <input id="wkD" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off"></label><button type="button" class="wkdone" id="wkgo">Make it</button></div><p class="wkmsg" id="wkmsg"></p><div class="wkhw"><div class="wkh" id="wkh"></div></div></div></div>
 <script>
 /* Work it out: draw with a finger or pencil. Each question keeps its own page until new questions. */
 (function(){const wk=document.getElementById('wk'),cv=document.getElementById('wkcv'),box=document.getElementById('wkc'),ctx=cv.getContext('2d');let qn=null,tool='pen',strokes=[],cur=null;const pages={};
@@ -1011,8 +1032,34 @@ addEventListener('scroll',atEnd,{passive:true});addEventListener('resize',atEnd)
   tool=t;wk.querySelectorAll('[data-tool=pen],[data-tool=erase]').forEach(x=>x.classList.toggle('on',x===b))});
  function open(n){qn=n;const q=document.getElementById('q'+n),key=n+'|'+q.querySelector('.qt').textContent+(q.querySelector('.big')||{}).textContent;pages[key]=pages[key]||[];strokes=pages[key];
   const qt=q.querySelector('.qt'),vis=q.querySelector('.big');document.getElementById('wkq').innerHTML=(qt?qt.innerHTML:'')+(vis?'<div class="big">'+vis.innerHTML+'</div>':'');
-  wk.classList.add('on');document.body.style.overflow='hidden';document.body.click();requestAnimationFrame(size)}
+  wk.classList.add('on');document.body.style.overflow='hidden';{const t=(q.textContent||'').replace(/,/g,''),m=t.match(/(\d+)\s*÷\s*(\d)\b/);document.getElementById('wkN').value=m?m[1]:'';document.getElementById('wkD').value=m?m[2]:'';wh.innerHTML='';msg.textContent=''}document.body.click();requestAnimationFrame(size)}
  function close(){wk.classList.remove('on');document.body.style.overflow='';const b=document.querySelector(`[data-work="${qn}"]`);if(b)b.classList.toggle('has',strokes.length>0)}
+
+ /* Long division tab: he types the numbers, then fills the house; each box turns green or red */
+ const wl=document.getElementById('wkl'),wh=document.getElementById('wkh'),msg=document.getElementById('wkmsg');
+ wk.querySelector('.wkm').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMode(b.dataset.mode)});
+ function setMode(m){wk.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));wk.classList.toggle('ldm',m==='ld');wl.hidden=m!=='ld';if(m==='pad')requestAnimationFrame(size)}
+ function steps(N,d){const D=String(N).split('').map(Number);let p=0,cur=D[0];while(cur<d&&p<D.length-1){p++;cur=cur*10+D[p]}const out=[];
+  for(;p<D.length;p++){if(out.length)cur=cur;const q=Math.floor(cur/d),pr=q*d,r=cur-pr,last=p===D.length-1,nx=last?r:r*10+D[p+1];out.push({p,q,pr,r,nx,last,cur});cur=nx}return {D,out}}
+ function make(){const N=parseInt(document.getElementById('wkN').value,10),d=parseInt(document.getElementById('wkD').value,10);
+  if(!(N>0)||!(d>=2&&d<=9)){msg.textContent='Type a number, then a divisor from 2 to 9.';wh.innerHTML='';return}
+  if(N<d){msg.textContent='The number has to be bigger than the divisor.';wh.innerHTML='';return}
+  msg.textContent='Fill in the boxes. Green means right.';const {D,out}=steps(N,d),n=D.length,C=p=>p+2;
+  let h='';wh.style.gridTemplateColumns=`44px repeat(${n},48px) auto`;
+  let o=0;const ord={};const box=(v,cls,k)=>`<input class="${cls||''}" data-o="${k}" data-a="${v}" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off">`;
+  out.forEach((s,k)=>{h+=`<span class="wq" style="grid-row:1;grid-column:${C(s.p)}">${box(s.q,'',k*100)}</span>`});
+  const R=out[out.length-1].r;h+=`<span class="wr" style="grid-row:1;grid-column:${C(n-1)+1}">R ${box(R,'',99999)}</span>`;
+  h+=`<span class="wdv" style="grid-row:2;grid-column:1">${d}</span>`+D.map((x,p)=>`<span class="wdd${p===0?' f':''}" style="grid-row:2;grid-column:${C(p)}">${x}</span>`).join('');
+  out.forEach((s,k)=>{const r1=3+2*k,r2=4+2*k,ps=String(s.pr),L=ps.length;
+   h+=`<span class="wm" style="grid-row:${r1};grid-column:${C(s.p)-L}">−</span>`;
+   [...ps].forEach((c,j)=>{h+=`<span class="wl" style="grid-row:${r1};grid-column:${C(s.p-L+1+j)}">${box(c,'',k*100+1+j)}</span>`});
+   const ns=String(s.nx),e=s.last?s.p:s.p+1,W=ns.length;
+   [...ns].forEach((c,j)=>{h+=`<span style="grid-row:${r2};grid-column:${C(e-W+1+j)}">${box(c,'',k*100+50+j)}</span>`})});
+  wh.innerHTML=h;const f=[...wh.querySelectorAll('input')].sort((a,b)=>a.dataset.o-b.dataset.o)[0];if(f)f.focus()}
+ document.getElementById('wkgo').addEventListener('click',make);
+ ['wkN','wkD'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')make()}));
+ wh.addEventListener('input',e=>{const t=e.target;t.value=t.value.replace(/\D/g,'').slice(-1);t.classList.toggle('ok',t.value!==''&&t.value===t.dataset.a);t.classList.toggle('no',t.value!==''&&t.value!==t.dataset.a);
+  if(t.value){const all=[...wh.querySelectorAll('input')].sort((a,b)=>a.dataset.o-b.dataset.o),i=all.indexOf(t),nx=all.slice(i+1).find(x=>!x.value);if(nx)nx.focus()}});
  document.getElementById('wkdone').addEventListener('click',close);addEventListener('resize',()=>{if(wk.classList.contains('on'))size()});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-work]');if(b){e.preventDefault();open(+b.dataset.work)}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wk.classList.contains('on'))close()});
