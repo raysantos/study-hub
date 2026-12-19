@@ -110,7 +110,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .ld .rbox .fld{min-width:2em;min-height:52px;font-size:30px;padding:0 6px}
 .fld.ok{background:var(--okc)!important;border-bottom-color:var(--ok)!important}
 .fld.bad{background:var(--badc)!important;border-bottom-color:var(--bad)!important}
-.ldhint{text-align:center;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:13px;color:var(--mut)}
+.ldhint{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--mut)}
 .ldhint b{font-weight:500;color:var(--ink)}
 /* while working a house: the divisor's facts, and a nudge when a guess is too big or too small */
 .lda{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
@@ -119,7 +119,19 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .lfacts .lt{font-size:13px;font-weight:500;color:var(--mut);margin-right:4px}
 .lfacts span{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:4px 6px;border-radius:8px;background:var(--card);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15}
 .lfacts small{font-size:11px;font-weight:500;color:var(--mut)}
-.lnudge{display:flex;gap:10px;align-items:flex-start;max-width:520px;padding:10px 14px;border-radius:12px;background:var(--new);color:var(--ink);font-size:15px;line-height:1.45;animation:afade .25s}
+.lnudge{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:520px;animation:afade .25s}
+/* thinking monkey: tap to see the words */
+.monk{border:0;background:transparent;padding:0;cursor:pointer;position:relative;width:64px;height:64px;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.monk img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.monk:active img{transform:scale(.92)}
+.monk[aria-expanded=true] img{transform:rotate(-6deg)}
+.monk.alert{width:76px;height:76px}.monk.alert img{animation:wig 1.2s ease-in-out 2}
+@keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+.mbadge{position:absolute;top:0;right:0;width:22px;height:22px;border-radius:50%;background:#a1470f;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+.mtip{position:relative;max-width:420px;padding:10px 14px;border-radius:16px;background:var(--new);color:var(--ink);font-size:15px;line-height:1.45;text-align:center;animation:afade .2s}
+.mtip::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--new)}
+.ldhint .mtip{display:flex;flex-direction:column;gap:6px;font-size:14px}.ldhint .mtip[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.monk.alert img{animation:none}}
 .lnudge svg{flex:none;width:20px;height:20px;fill:#a1470f;margin-top:1px}
 @media(max-width:420px){.lfacts{gap:4px}.lfacts span{min-width:36px;font-size:17px;padding:4px}}
 @keyframes afade{from{opacity:0;transform:translateY(-4px)}}
@@ -403,7 +415,7 @@ function ldGrid(i,N,d){
     h+=`<span class="fld cells prod" data-k="${i}p${k}" data-n="${s.L}" data-al="r" data-max="${s.L}" role="textbox" tabindex="0" aria-label="Multiply, step ${k+1}" style="--n:${s.L};grid-row:${r1};grid-column:${a}/${G(s.p)+1}"></span>`;
     const w=s.last?s.L:s.L+1,e=s.last?G(s.p):G(s.p)+1;
     h+=`<span class="fld cells dif" data-k="${i}d${k}" data-n="${w}" data-al="r" data-max="${w}" role="textbox" tabindex="0" aria-label="${s.last?'Subtract, last step':`Subtract and bring down, step ${k+1}`}" style="--n:${w};grid-row:${r2};grid-column:${e-w+1}/${e+1}"></span>`});
-  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div>`;
+  return `<div class="lda" id="lda${i}"></div><div class="ldw">${h}</div></div><div class="ldhint"><button type="button" class="monk" aria-expanded="false" aria-label="Tips"><img src="monkey.png" alt=""></button><div class="mtip" hidden><span><b>Optional:</b> fill in your work below the house. If you make a mistake, it can show you which step.</span><span>Need to borrow? Tap a number on top to take 1 away.</span></div></div>`;
 }
 
 /* guided word problems: each step he picks the operation, then fills in the numbers */
@@ -525,7 +537,7 @@ function ldNudge(i){const q=S.qs[i],{st}=ldSteps(q.N,q.d),d=q.d,qa=S.ans[i]||'';
 function ldAssist(i){const box=$('lda'+i);if(!box)return;const q=S.qs[i];if(S.checked){box.innerHTML='';return}
   const m=cur&&cur.dataset.k.match(/^(\d+)(p\d+|d\d+)?$/),on=!!m&&+m[1]===i,n=ldNudge(i);
   const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9].map(x=>`<span><small>${x} ×</small>${x*q.d}</span>`).join('')}</div>`:'';
-  const nh=n?`<div class="lnudge" role="status">${NUD}<div>${n}</div></div>`:'';
+  const nh=n?`<div class="lnudge"><button type="button" class="monk alert" aria-expanded="false" aria-label="Something’s not right. Tap for a hint"><img src="monkey.png" alt=""><span class="mbadge">!</span></button><div class="mtip" role="status" hidden>${n}</div></div>`:'';
   const key=(on?'f':'')+n;if(box.dataset.key===key)return;box.dataset.key=key;box.innerHTML=facts+nh}
 const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
 function markTops(){ldAssistAll();document.querySelectorAll('#test .ld').forEach(ld=>{const dd=ld.querySelector('.dd[data-q]');if(dd)paintDD(+dd.dataset.q)});document.querySelectorAll('#test .fld.dif').forEach(paint)}
@@ -548,6 +560,7 @@ function render(){
 const T=v=>String(v??'').trim();
 const answered=i=>!!T(S.ans[i]);
 function count(){const n=S.qs.filter((_,i)=>answered(i)).length;if(!S.checked)$('score').textContent=`${n} of ${total()} answered`}
+$('test').addEventListener('click',e=>{const m=e.target.closest('.monk');if(!m)return;const t=m.nextElementSibling,open=t.hidden;t.hidden=!open;m.setAttribute('aria-expanded',open)});
 $('test').addEventListener('click',e=>{const b=e.target.closest('.gch button');if(!b)return;setTimeout(()=>document.querySelectorAll(`[data-op="${b.dataset.i}"]`).forEach(x=>x.textContent=S.ans[b.dataset.i]||'?'))});
 $('test').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b||S.checked)return;const i=b.dataset.i;S.ans[i]=S.ans[i]===b.dataset.v?'':b.dataset.v;
   b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===S.ans[i]));save();count()});
@@ -582,7 +595,7 @@ $('test').addEventListener('click',e=>{const dd=e.target.closest('.dd[data-q]');
     if(t.classList.contains('cells')&&pos>=0){const c=cellsOf(t);c[pos]=' ';S.ans[k]=c.join('').trim()?c.join(''):''}else S.ans[k]='';
     if(!S.ans[k])delete S.ans[k];padOpen(t,pos>=0?pos:null);paint(t);save();count();ldAssistAll();return}padOpen(t,d&&t.classList.contains('cells')?+d.dataset.pos:null)});
 $('test').addEventListener('keydown',e=>{const t=e.target.closest('.fld');if(t&&!cur&&(e.key==='Enter'||e.key===' ')){e.preventDefault();padOpen(t)}});
-document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld')&&!e.target.closest('.dd[data-q]'))padClose()});
+document.addEventListener('click',e=>{if(cur&&e.target.isConnected&&!e.target.closest('#pad')&&!e.target.closest('.fld')&&!e.target.closest('.dd[data-q]')&&!e.target.closest('.monk'))padClose()});
 pad.addEventListener('pointerdown',e=>e.preventDefault());
 pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
   if(k==='go'){const nx=nextOf(cur);if(nx)padOpen(nx);else padClose();return}
