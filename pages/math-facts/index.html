@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta name="color-scheme" content="light only"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Math Fact Practice</title>
 <meta name="hub-subject" content="math">
@@ -7,8 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#f0f4f9;--ink:#1f1f1f;--mut:#444746;--acc:#0b57d0;--onacc:#fff;--pc:#d3e3fd;--onpc:#041e49;--line:#c4c7c5;--out:#747775;--ok:#146c2e;--bad:#b3261e;--okc:#c4eed0;--badc:#f9dedc}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--mut:#c4c7c5;--acc:#a8c7fa;--onacc:#062e6f;--pc:#0842a0;--onpc:#d3e3fd;--line:#444746;--out:#8e918f;--ok:#6dd58c;--bad:#f2b8b5;--okc:#0f5223;--badc:#8c1d18}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#131314;--card:#1e1f20;--ink:#e3e3e3;--mut:#c4c7c5;--acc:#a8c7fa;--onacc:#062e6f;--pc:#0842a0;--onpc:#d3e3fd;--line:#444746;--out:#8e918f;--ok:#6dd58c;--bad:#f2b8b5;--okc:#0f5223;--badc:#8c1d18}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Google Sans",Roboto,system-ui,sans-serif;overflow-x:clip}
 button{font-family:inherit}
@@ -38,8 +36,8 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
 .ans.ok{background:var(--okc);border-color:var(--ok)}.ans.bad{background:var(--badc);border-color:var(--bad)}
 .msg{text-align:center;min-height:28px;margin:10px 0 4px;font-weight:500}
 .msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:14px auto 0}
-.pad button{height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font-size:24px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:18px auto 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:24px}
+.pad button{height:52px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font-size:24px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pad button:active{background:var(--pc)}
 .pad .go{background:var(--acc);color:var(--onacc);font-size:17px}
 .pad svg{width:24px;height:24px;fill:currentColor}
@@ -88,12 +86,14 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
   <div class="top"><h1>Math fact practice</h1><button class="rf" id="rf" type="button" aria-label="Refresh to the latest version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button></div>
 
   <section id="setup">
-    <h2>Facts</h2>
+    <p class="sl" style="text-align:left;margin-top:16px">10 random × and ÷ facts, 2 through 12.</p>
+    <div hidden>
     <div class="seg" id="op"><button type="button" data-v="x">× Times</button><button type="button" data-v="d">÷ Divide</button><button type="button" data-v="m">Mix</button></div>
     <h2>Numbers</h2>
     <div class="chips" id="tbl"></div>
     <h2>How many</h2>
     <div class="seg" id="len"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button></div>
+    </div>
     <div class="row"><button class="btn" id="start" type="button">Start</button></div>
     <h2>Past tries</h2>
     <div class="box" id="past"></div>
@@ -121,7 +121,7 @@ h2{font-size:15px;font-weight:500;margin:24px 0 8px;color:var(--mut)}
 const $=id=>document.getElementById(id);
 const KEY='mf-tries',SET='mf-set';
 let set={op:'m',t:[2,3,4,5,6,7,8,9,10,11,12],n:20};
-try{const s=JSON.parse(localStorage.getItem(SET)||'{}');if(s.v===2)Object.assign(set,s)}catch(e){}set.v=2;
+set.n=10;/* always 10 random facts, all numbers, × and ÷ mixed */
 let Q=[],i=0,typed='',res=[],locked=false;
 
 $('tbl').innerHTML=[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
