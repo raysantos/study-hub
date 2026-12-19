@@ -148,6 +148,7 @@ section{margin-top:40px}
 <script>document.write('<script src="items.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (() => {
+  const fresh = u => /:\/\//.test(u) ? u : u + (u.includes("?") ? "&" : "?") + "r=" + Date.now();
   const {subjects} = window.HUB, items = window.HUB.items.filter(it => !it.hidden);
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -193,7 +194,7 @@ section{margin-top:40px}
   function card(it){
     const sub = subjects[it.subject];
     const isNew = daysFrom(it.date) >= -7, past = isPast(it);
-    return `<a class="card${past ? " past" : ""}" href="${esc(it.url)}" style="--c:${sub.ink};--t:${sub.tint}">
+    return `<a class="card${past ? " past" : ""}" href="${esc(fresh(it.url))}" style="--c:${sub.ink};--t:${sub.tint}">
       <img src="${esc(thumb(it))}" alt="" loading="lazy">
       <div class="b">
         <div class="kind">${isNew ? `<span class="new">New</span>` : ""}${esc(it.kind)}${it.tag ? ` · ${esc(it.tag)}` : ""}</div>
@@ -210,7 +211,7 @@ section{margin-top:40px}
     const when = n === 0 ? "Test today" : n === 1 ? "Test tomorrow"
       : n < 7 ? `Test ${day(upcoming.testDate).toLocaleDateString("en-US",{weekday:"long"})}`
       : `Test ${day(upcoming.testDate).toLocaleDateString("en-US",{month:"short",day:"numeric"})}`;
-    $("#next").innerHTML = `<a class="next" href="${esc(upcoming.url)}" >
+    $("#next").innerHTML = `<a class="next" href="${esc(fresh(upcoming.url))}" >
       <img src="${esc(thumb(upcoming))}" alt="">
       <div><div class="when"><span class="ms" aria-hidden="true">event</span>${when}</div>
       <h2>${esc(upcoming.title)}</h2><div class="sub">${esc(sub.name)}${upcoming.tag ? " · " + esc(upcoming.tag) : ""}</div></div>

@@ -234,7 +234,7 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:14px}
 .gch{margin-top:10px;gap:8px}.gch button{min-height:44px;min-width:0;padding:0 14px;font-size:16px;background:var(--bg)}
 .gch button.right{outline:2px solid var(--ok);outline-offset:2px}
-.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.gr[hidden],.gs[hidden]{display:none!important}
 .gt,.gop{font-size:26px;font-weight:500;color:var(--mut);min-width:14px;text-align:center}
 .gop{color:var(--acc)}
 .gs .fld{min-width:2.2em;min-height:52px;background:var(--bg)}
@@ -466,7 +466,7 @@ function gwHTML(n,q){const fs=gwFields(n,q);let c=0;const F=()=>{const x=fs[c++]
       <div class="gr">${st.nums.map(()=>F()).join(sym)}<span class="gt">=</span>${F()}${st.rem?`<span class="gt">R</span>${F()}`:''}${st.unit&&si===last?`<span class="gt">${st.unit}</span>`:''}</div></div>`}).join('')}</div>`}
 /* each step shows once the step before it is filled in (all steps show after checking) */
 function gwDone(i,q,si){const st=q.steps[si];if(!st.ans&&!T(S.ans[`${i}o${si}`]))return false;return gwFields(i,q).filter(x=>x.si===si).every(x=>T(S.ans[x.key])!=='')}
-function gwReveal(){S.qs.forEach((q,i)=>{if(!q.steps)return;let open=true;q.steps.forEach((_,si)=>{const el=document.querySelector(`.gs[data-gq="${i}"][data-gs="${si}"]`);if(!el)return;const was=el.hidden;el.hidden=!(S.checked||open);if(was&&!el.hidden)el.style.animation='afade .25s';open=open&&gwDone(i,q,si)})})}
+function gwReveal(){S.qs.forEach((q,i)=>{if(!q.steps)return;let open=true;q.steps.forEach((_,si)=>{const el=document.querySelector(`.gs[data-gq="${i}"][data-gs="${si}"]`);if(!el)return;const was=el.hidden;el.hidden=!(S.checked||open);if(was&&!el.hidden)el.style.animation='afade .25s';const st=q.steps[si],gr=el.querySelector('.gr');if(gr&&!st.ans){const g=gr.hidden;gr.hidden=!(S.checked||T(S.ans[`${i}o${si}`]));if(g&&!gr.hidden)gr.style.animation='afade .25s'}open=open&&gwDone(i,q,si)})})}
 /* question makers: plain data so a test can be saved and restored */
 const Gen={
 zeros(){const d=R(3,9),q=R(2,9),s=pick([10,100]),N=d*q*s,z=s===10?1:2;
