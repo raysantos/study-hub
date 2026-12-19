@@ -145,7 +145,7 @@ section{margin-top:40px}
   <div id="next"></div>
   <div id="sections"></div>
 </main>
-<script src="items.js"></script>
+<script>document.write('<script src="items.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (() => {
   const {subjects} = window.HUB, items = window.HUB.items.filter(it => !it.hidden);
