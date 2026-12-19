@@ -115,9 +115,10 @@ h3{font-size:18px;font-weight:500;margin:28px 0 8px}
 /* while working a house: the divisor's facts, and a nudge when a guess is too big or too small */
 .lda{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
 .lda:empty{display:none}
-.lfacts{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,460px);border:1px solid var(--line);border-radius:12px;overflow:hidden;animation:afade .2s}
+.lfacts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:min(100%,620px);border:1px solid var(--line);border-radius:12px;overflow:hidden;animation:afade .2s}
 .lfacts .lt{grid-column:1/-1;padding:4px 10px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);background:var(--pc);text-align:center}
 .lfacts span:not(.lt){display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2;background:var(--bg)}.lfacts span:not(.lt)+span{border-left:1px solid var(--line)}
+@media(max-width:599px){.lfacts{grid-template-columns:repeat(6,minmax(0,1fr))}.lfacts span:nth-child(n+8){border-top:1px solid var(--line)}.lfacts span:nth-child(8){border-left:0!important}}
 .lfacts small{font-size:11px;font-weight:500;color:var(--mut);white-space:nowrap}
 .lnudge{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:520px;animation:afade .25s}
 /* thinking monkey: tap to see the words */
@@ -574,7 +575,7 @@ function ldNudge(i){const q=S.qs[i],{st}=ldSteps(q.N,q.d),d=q.d,qa=S.ans[i]||'';
   return ''}
 function ldAssist(i){const box=$('lda'+i);if(!box)return;const q=S.qs[i];if(S.checked){box.innerHTML='';return}
   const m=cur&&cur.dataset.k.match(/^(\d+)(p\d+|d\d+)?$/),on=!!m&&+m[1]===i,n=ldNudge(i);
-  const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9].map(x=>`<span><small>${x} × ${q.d}</small>${x*q.d}</span>`).join('')}</div>`:'';
+  const facts=on?`<div class="lfacts"><span class="lt">Count by ${q.d}s</span>${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<span><small>${x} × ${q.d}</small>${x*q.d}</span>`).join('')}</div>`:'';
   const nh=n?`<div class="lnudge"><div class="mtip" role="status">${n}</div></div>`:'';
   const key=(on?'f':'')+n;if(box.dataset.key===key)return;box.dataset.key=key;box.innerHTML=facts+nh}
 const ldAssistAll=()=>S.qs.forEach((q,i)=>{if(q.kind==='ld')ldAssist(i)});
