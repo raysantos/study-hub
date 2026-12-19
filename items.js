@@ -9,6 +9,7 @@ window.HUB = {
     "spanish": {"icon": "translate", "name": "Spanish", "tint": "#cff0ec", "ink": "#00796b"}
   },
   "items": [
+    {"id": "math-facts", "title": "Math Fact Practice", "subject": "math", "kind": "Practice", "tag": "× and ÷ facts", "date": "2026-12-18", "url": "pages/math-facts/", "scoreKey": "mf-tries", "score": {"tries": 0}},
     {"id": "long-division", "title": "Long Division Practice Test", "subject": "math", "kind": "Test", "tag": "Topic 5", "date": "2026-12-14", "testDate": "2026-12-18", "url": "pages/long-division/", "score": {"tries": 0}, "thumb": "pages/long-division/thumb.png", "scoreKey": "t5-attempts"},
     {"id": "map-skills", "title": "Map Skills Test", "subject": "social", "kind": "Test", "tag": "Lesson 1", "date": "2026-12-14", "url": "pages/map-skills/", "score": {"best": 27, "last": 27, "total": 27, "tries": 4, "lastDate": "2026-12-14"}, "thumb": "pages/map-skills/thumb.jpg", "scoreKey": "ss1-attempts"},
     {"id": "earth-water-roots", "title": "Back to Earth Vocab Test", "subject": "ela", "kind": "Test", "tag": "geo · hydr · aqua", "date": "2026-12-10", "url": "pages/earth-water-roots/", "score": {"tries": 0}, "scoreKey": "v5-attempts"},
